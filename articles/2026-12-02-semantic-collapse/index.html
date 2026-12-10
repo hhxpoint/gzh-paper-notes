@@ -39,10 +39,10 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇论文问的是另一种情形。把靶子拿掉，没有题目，没有评分，也没有人告诉它们什么时候该停。这时候，互相说话还能不能带来新的东西。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">度量方式值得细看。每一轮生成的话留下来，按十轮切成一段，一段文本整体嵌入，向量由 OpenAI 的 text-embedding-3-large 给出。然后量四件事。累计词表是到这一段为止出现过多少个不同的词。同轨位移是当前段与第一段的余弦距离。相邻位移是这一段与上一段的距离。跨轨距离是几条独立轨迹在同一时刻彼此差多远。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">同轨位移写成式子是这样。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:222px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:222px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里的 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>e</i></span><span leaf=""> 是某一段文本的归一化嵌入，下标 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>t</i></span><span leaf=""> 是第几段。数值越大，说明离起点越远。它测的是这条轨迹还走不走得动。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">跨轨距离换个方向，量的是几条独立轨迹有没有分开。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:394px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:394px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>n</i></span><span leaf=""> 是独立轨迹的条数，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>e</i></span><span leaf=""> 带两个下标，前一个是第几条，后一个是第几段。几条轨迹如果只是同一件事的四种说法，这个数会很低。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这些指标靠不靠得住，作者做了一次盲评。从观测到的距离范围里抽两百对区间，去掉嵌入和距离值，交给两个前沿模型独立打两件事，整体意思像不像，主题是不是同一个。评分与余弦距离的 Spearman 相关为正，说明这个距离大体跟人读出来的差别同向。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果在图上。十五条千轮轨迹，最后五百轮与最初十轮的余弦距离平均 0.192，标准差 0.056，九成五区间 0.165 到 0.220。曲线形状是先抬一下，然后长时间贴着一条水平线。作者用的词是 plateau，平台。</span></p></section>
@@ -55,14 +55,14 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">人类那边有一个对照。六个 Reddit 开放讨论话题，按话题和 token 预算配对，人类讨论的同轨位移比模型高 0.140，区间 0.109 到 0.160。Vendi Score 高 0.313，区间 0.270 到 0.353。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/human.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Extended Data Fig 2 原图。六个 Reddit 话题按 token 预算配对。左为累计词表，中为同轨位移，右为 Vendi Score。红线是人类讨论，蓝线是四个模型的续写，阴影是九成五自助区间。人类三条线都更高，中间那条的差距在开口阶段就拉开了。小字点开可以放大。</span></p>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这组对照说明，塌缩不是对话这件事本身的属性。人聊久了也会收敛，但人的收敛有外面的东西托着，新的事实、新的经历、别人的反驳。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/loop.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">自绘示意图，非论文原图。三个同款模型各自发言，裁判只做分流，说过的话写进各自的记忆，下一轮再检索回来。每个智能体只能读到这条回路里出现过的东西。每十轮切一段做嵌入，三种读数各看一层。图上把三份记忆画成一条，实际是各自独立的。</span></p>
@@ -105,7 +105,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个附带发现。单个模型反复读自己说过的话，也会塌。多智能体不是必要条件。这条把责任从组队方式挪到了自回归生成本身。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1a.png" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1a 原图，截了对话部分。三个 DeepSeek-V3 实例在最初两轮里互相承接意象，水晶喷泉、发光岩石、彩色花瓣，句子越来越像同一个人写的。小字点开可以放大。</span></p>
@@ -122,13 +122,13 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">词这条是生存曲线。把每条轨迹前四段里出现频率最高的 10% 词叫头部，最低的 10% 叫尾部，之后固定这两组词，看它们还能活多久。头部几乎全活，跑满两百轮仍在九成以上。尾部掉得很快，四十轮就只剩一半，两百轮接近两成。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig4a.png" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4a 原图。词的生存曲线，蓝线为头部 10% 的高频词，粉线为尾部 10% 的低频词，横轴是互动轮次。头部几乎不动，尾部四十轮掉到一半，两百轮接近两成。</span></p>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig4b.png" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4b 原图。Llama-3-8B-Instruct 的注意力头变化图，横轴是头编号，纵轴是层，红为增强，蓝为减弱。圆圈标出的是 induction 头，星号标的是与身份强化相关的头。小字点开可以放大。</span></p>

@@ -41,14 +41,14 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这几家的差别主要在切段方式。BLT 按熵切，熵高的地方细切，熵低的地方粗切；H-Net 分层切；DTP 用动态池化。切法不同，后面接的还是同一个大 Transformer，思路是一致的，把便宜的计算放在字节上，把贵的计算放在压缩后的片段上。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1a.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1a 原图。从下往上看，字节先经局部编码器合成表示，边界预测器用未来 1 个字节决定切点，pool 成 patch 进 Transformer，再 depool 回字节，由局部解码器逐个吐出来。右侧一列是每一步的张量形状。字偏小，点开可以放大。</span></p>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">局部编码器和局部解码器都只用 mLSTM，编码器 1 层，解码器 4 层。整套结构里有两个细节值得记一下，边界预测器是非因果的，它能看到后面 1 个字节，但只在 prefill 阶段用；输出端把字节词表从 256 扩到 512，让每个字节多出一个带边界的版本，这样预测边界不需要额外位置。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1bcd.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1b/c/d 原图。三栏从左到右是子词模型、早期字节模型、改装后的模型，同一种颜色是同一个词块在三栏里的位置。看两个蓝框。最左和最右的左下角都是非因果边界，中间那栏是因果，只能看左边。早期字节模型丢掉的就是这条通道，切点定不准。改装后把它拿回来，右上角的输出边界预测也保住了。</span></p>
@@ -67,11 +67,11 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">STEM 这一类上，Bolmo 比 BLT 高 16.5 个百分点。论文把这个数写进了摘要，因为它是整篇文章里最直接的一次对照，同样大小的字节模型，一个从零训，一个改装，差出一大截。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">改装分两步。第一步冻结原来的大模型，只训新增的局部编码器、局部解码器、边界预测器和输出头，目标是精确复现原模型的行为。第二步放开全部参数，让它学会使用字节信息。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第一步的目标函数就是下面这个交叉熵。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:416px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:416px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里的 <i>b</i><sub>t</sub> 是原分词器在第 <i>t</i> 个字节后给出的边界，<i>p</i><sub>t</sub> 是新边界预测器给出的概率。两边对齐，新组件就学会了在原来的位置上切段。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一步不负责提分，它负责给第二步一个不坏的起点。论文做了消融，跳过第一步直接训第二阶段，1B 模型掉得比 7B 明显，说明小模型在换表示的那一瞬间更容易忘掉原来的能力。作者也留了一句，规模再大下去，第一步也许会变得不那么重要。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">让我停下来的是输入侧那一行。改装后的模型并没有把原子词嵌入扔掉。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">每个字节的表示，等于字节自己的嵌入，加上以这个位置结尾的最长子词嵌入。前一项是新的，后一项是从原模型搬过来的。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">也就是说，分词器的知识没有消失。它从一道必须经过的关口，变成了输入侧的一条提示。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我的判断是，这一步才是 byteification 能成立的关键。局部编码器只有 1 层 mLSTM，没有这条提示，它撑不起原模型几十层 Transformer 攒下的表示。论文自己也承认，把局部编码器做大可以达到同样效果，只是保留子词嵌入更便宜。</span></p></section>
@@ -129,7 +129,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个代价在效率上，方向却是反的。图 2 是每字节算力与任务分数的帕累托前沿。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2。横轴是每字节的算力，纵轴是核心任务平均分，越靠左上越好，黄色区域是帕累托最优的范围。两个黑色方块是扩词表之后的子词模型，20 万词表那个点 55.4 分，40 万词表那个点更贵，分数反而掉到 54.3，被左边直接支配。菱形和三角是字节模型调压缩率的结果，从 6.2 调到 8.5，速度一路往上，分数平滑下降。</span></p>
@@ -141,7 +141,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三个收益不在模型里，在生态里。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3c.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">非论文原图。按论文 Figure 3 的四个读数重绘。上面一对相减，得到指令跟随的差值。虚线框表示这个差值不是训练出来的，是算出来的。把它整体加到 Bolmo 基座上，IFEval 从 31 跳到 67，全程没有训练。</span></p>

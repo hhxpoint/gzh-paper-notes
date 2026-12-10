@@ -43,7 +43,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第一件事是确认吸引子。他们把网络放在 </span><span leaf=""><i>P</i><sub>+</sub></span><span leaf=""> 里训十万个 epoch，轨迹在约九万四千步之后突然发散。丢掉最后六千步，剩下一段很长的混沌暂态。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">判断混沌用李雅普诺夫指数。有限时间的横向指数在 T 取 32、128、512 时，取正值的比例分别是 25.3%、9.4%、0.8%。比例随 T 变小，说明不稳定点很稀疏，可它们确实存在。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更硬的一条是标度。有限时间指数的均方涨落满足下面这个式子，拟合出来的扩散系数 D 是 0.1797 加减 0.0003。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/" style="width:400px;max-width:100%;height:auto;display:inline-block;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/eq1.png" style="width:400px;max-width:100%;height:auto;display:inline-block;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这是 riddling 系统的一个指纹。普通的混沌吸引子不长这样，它的涨落不会随 T 按反比衰减。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">到这里，理论上的三个条件凑齐了。一个混沌吸引子，一组横向上不稳定的周期点，还有一个在别处的竞争吸引子。动力系统理论说，这三样东西同时出现，吸引盆的边界会变成千疮百孔的样子。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这三样东西彼此有依赖。对称性造出不变子空间，子空间里才可能有吸引子。大学习率和负曲率削弱横向稳定性，周期点才变得不稳定。竞争吸引子的数量则来自对称性本身的多重性，一个网络有多少组可以互换的神经元，就有多少个平行的终点。</span></p></section>
@@ -51,7 +51,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">剩下的是验证。他们在 </span><span leaf=""><i>P</i><sub>+</sub></span><span leaf=""> 与垂直方向张成的平面上撒了 2047 乘 2047 个初值，每个都训到底，看落在哪里。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig1.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1a。同一块参数平面连续放大的结果，放大倍率标在每个小方框的右下角，×10、×10³、×10⁵。蓝色是落进 P+ 的初值，橙色是落进 P− 的初值，白色是发散。左边大图里那个白叉是放大起点，右边四个方框是逐级放大的同一块区域。注意每一级放大之后条纹并没有变均匀，而是长出新一层的交错。这张图由论文 Figure 3c 逐级放大得到。</span></p>
@@ -72,7 +72,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">定义很直接。取两个距离不超过 </span><span leaf=""><i>ε</i></span><span leaf=""> 的初始化，分别训练，看终点是否相同。不同的比例记作 </span><span leaf=""><i>f</i>(<i>ε</i>)</span><span leaf="">，论文叫它不确定分数。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在边界光滑的盆地上，这个分数随 </span><span leaf=""><i>ε</i></span><span leaf=""> 减小而趋向零。精度翻倍，出错概率减半，这是可以用工程手段一路逼近的极限。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">他们量到的不是这样。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/" style="width:330px;max-width:100%;height:auto;display:inline-block;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/eq2.png" style="width:330px;max-width:100%;height:auto;display:inline-block;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">指数 </span><span leaf=""><i>φ</i><sub>p</sub></span><span leaf=""> 在最小模型里是 0.0126 加减 0.0002。这个数要换算一下才有感觉。它接近零，意味着 </span><span leaf=""><i>f</i></span><span leaf=""> 对 </span><span leaf=""><i>ε</i></span><span leaf=""> 几乎不敏感。按这个指数，把 </span><span leaf=""><i>ε</i></span><span leaf=""> 降低约二十四个数量级，</span><span leaf=""><i>f</i></span><span leaf=""> 才减半。二十四个数量级，比双精度浮点的全部有效位还多得多。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文原话很克制。因为这种敏感性在所有尺度上都存在，在控制其他因素的前提下提高初始化精度，并不能实质改善可复现性。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">这句话最容易被误读</span></span><span leaf="">。它没有说精度没用，它说的是精度不能把 </span><span leaf=""><i>f</i></span><span leaf=""> 压到零。降低噪声仍然让 </span><span leaf=""><i>f</i></span><span leaf=""> 变小，只是慢得离谱。</span></p></section>
@@ -86,7 +86,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最极端的一次测量，是把扰动缩到一个二进制位。</span><span leaf=""><i>f</i></span><span leaf=""> 等于 0.477。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig3a.png" style="max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3a。2047 乘 2047 个初值的归宿图，横轴是初值沿 P+ 方向的投影，纵轴是横向投影。蓝色落进 P+，橙色落进 P−，白色发散。两个黑框是 Figure 1 放大序列的起点，图里那对翅膀一样的轮廓来自网络的反射对称性。看的时候注意蓝色和橙色不是被一条线分开的两块，橙色是一片一片嵌在蓝色里面的。</span></p>
@@ -94,7 +94,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">深网上的定量结果在 Figure 5。这张图的读法只有一个要点。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig5a.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5a。横轴是初始化的不确定度 ε，从十的负十四次方到十的负六次方，跨十个数量级。纵轴是两个 ε 邻近的初值落到不同终点的比例 f(ε)。红点是 GPU 上测的，竖线是重采样得到的百分之九十五置信区间，红色虚线是幂律拟合。这条拟合线是水平的。对照组如果是瘦分形，它应该随 ε 减小一路往下掉。</span></p>
@@ -122,7 +122,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把整条推理链画下来是这样。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/struct.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">非论文原图，按正文三个必要条件与式 5 重绘。从上往下看。上面三块是 riddling 的三个条件，论文在最小模型上一一验证过。中间那块是结论，盆地被互相蛀穿。再往下是它的定量形式，不确定指数接近零。最下面两块是同一件事的两种量法，一个把精度推到极限，一个把扰动缩到最小，两种量法指向同一个结果。浅灰三块与白底方框是论文原有的推导环节，浅绿两块是实验后果。</span></p>

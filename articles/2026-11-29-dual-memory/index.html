@@ -54,14 +54,14 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">延迟网络那一行代入同样的数，最大延迟取四十，缓冲是 128 加 128 乘 40，五千二百四十八。两个数字摆在一起，差的是三十八倍。参数上延迟网络只多一百二十八个，缓冲上它多五千一百二十个。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这就是这篇论文真正的切口。它没有把注意力放在神经元模型上，也没有换更省电的器件，它换的是记忆放在哪里。放在连接里就是 N 的平方，放在时间轴里就是缓冲乘延迟，放在一个层共享的低维状态里才只有 d。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">记忆的更新是一步线性递推。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:255px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:255px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">A 和 B 由勒让德多项式的帕德近似给出，训练时冻结。x 是上一层脉冲压成的一个标量，m 是那一行十个状态。这个递推每拍只做十次乘加，写回十个寄存器。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">状态怎么进神经元，看第二式。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:366px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:366px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">膜电位还是那个漏电积分，第一项衰减，第三项是突触输入，唯一的新东西是中间那一项，从慢状态乘过来的额外电流。两条通路在这一行里会合，物理上却各走各的线。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/c1b.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1b 原图。左半是算法层，上一层的脉冲沿粗箭头走快通路直接进胞体，另一路先积成标量，再更新那个共享慢状态，慢状态的读数作为电流调制胞体。右半是硬件层，稀疏脉冲走权重存储与融合算子，稠密记忆走另一条通路，两边在片上会合。这张图把论文的主张画全了，两条通路从算法到芯片是同一个分法，小字点开可以放大。</span></p>
@@ -73,7 +73,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更稳的说法是这一句。在同样的精度下，双通路要搬的字节最少。参数只是权重，搬运还包括每拍的膜电位、慢状态和中间累加。把这三样加起来算，差距比参数表上大得多。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/c2c1.png" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2c 的原图，只取置换 MNIST 这一个面板。横轴是模型规模，单位百万参数，纵轴是准确率，红星是双通路的两档配置。看两颗星，横坐标不到六万个参数，纵坐标已经在 95% 以上。同一段横坐标上，延迟网络那个浅点只有 72.06%，循环网络的点要挪到十二万参数才有 71%。</span></p>
@@ -96,7 +96,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个发现关于更新频率。作者让慢状态的注入每若干个时间步才发生一次，中间那些拍只用膜电位自己演化。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/c3a.png" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3a 原图。横轴是跳步长度，也就是每隔几拍才更新一次慢状态，纵轴是准确率。粉绿两条是视觉任务，全程贴在百分之九十八以上。橙蓝两条是听觉任务，橙线从九十一掉到八十一，蓝线从七十掉到六十四。读法是看两组曲线的斜率差，不看绝对值。</span></p>
@@ -127,7 +127,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">效果摆出来。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/c4bc.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4b 与 4c 原图，同一个 SHD 任务。左图是相对实时的最大加速倍数，Loihi2 约四十七，ReckOn 九十三，ElfCore 一百二十，DMP 一百六十八。右图是每步的能耗，单位纳焦，Loihi2 约一百一十二，DenRAM 一百零二，ReckOn 八十三，ElfCore 五十三，DMP 十八。深蓝那根就是这篇的结构。</span></p>

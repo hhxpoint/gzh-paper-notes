@@ -58,7 +58,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还给了一张贯穿全流程的曲线，把 14B 思考模型在 LiveCodeBench v6 上每一步的位置都标了出来。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1_lcb.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。横轴是级联训练的各个阶段，纵轴是 LiveCodeBench v6 准确率。曲线从 SFT 起步，在第一步 RLHF 就抬升了一大截，随后各专精阶段继续爬升，最后越过虚线代表的 6710 亿参数老师。</span></p>
@@ -79,15 +79,15 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里我要停一下，因为这是全篇最容易被读漏的一层。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对齐阶段优化的对象是表达的效率，是每一份思考能换来多少有效信息。这跟塞进去多少知识无关，是一个更底层的东西。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">删掉废话，能力自己就露出来</span></span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套训练用的算法是组相对策略优化。它对同一个问题采一组回答，用组内奖励的均值与标准差做归一化，算出每个回答的优势，再据此更新模型。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:608px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:608px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">上面是它的目标函数。对一个问题的整组回答先求每组的平均长度，再在组内逐 token 累加归一化后的优势。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:319px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:319px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个式子决定了训练的方向。奖励高过组平均的回答被推高，低于组平均的被压低。一个又长又啰嗦的回答，哪怕最后蒙对了，因为摊薄了每个 token 的得分，也拿不到高优势。模型学到的第一件事，是把话说明白。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文里有个细节印证了这个判断。对齐阶段把最长回答限制在一万二千 token，而且不做超长过滤。超长的回答没有被直接扔掉，而是被奖励信号自己压了下去。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">再看实验曲线就清楚了。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig8_token.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 8 原图。三个面板分别是简单、中等、困难三档题。实线是准确率，虚线是平均思考 token 数。从 SFT 到 RLHF，实线上跳、虚线下坠，这一升一降就是压缩带来的效率增益。</span></p>
@@ -110,7 +110,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">底座模型先做多阶段监督微调，然后依次经过对齐、指令遵循强化、数学强化、代码强化、软件工程强化，最后得到 Nemotron-Cascade。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2_pipeline.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图，训练流程架构图。从 Base Model 出发，经多阶段监督微调后依次流过六个强化学习阶段，最终得到 Nemotron-Cascade。图中虚线框是底座，实线框是产物，中间浅色块是各训练阶段。</span></p>
@@ -126,7 +126,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最后说说那条越过老师的曲线走到了哪里。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig5_ioi.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5 原图。左图是 2025 国际信息学奥赛总分随测试时扩展轮数的变化，三条横虚线分别是金、银、铜牌线。右图是第二题的三元组构造子任务。</span></p>

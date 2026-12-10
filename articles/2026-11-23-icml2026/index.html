@@ -47,7 +47,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个角度能看清两种解码的差别，就是看解空间本身有多大。同一个模型各采 1024 次，把解出的题集画出来。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig4.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4。蓝圈是任意顺序解出的题，橙圈是强制顺序解出的题，灰色是两个圈的重叠。两圈几乎完全重合，橙色多出来的那一圈，就是只有强制顺序能解的题。HumanEval 上这一圈厚到 21.3%。</span></p>
@@ -55,7 +55,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换句话说，任意顺序几乎拿不出任何强制顺序拿不出的解，反过来却有一大片题只有强制顺序能解。这不是效率高低的问题，是能力边界的包含关系。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig3.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3。三行是三个模型，四列是四个任务，十二个组合。橙色是强制从左到右，蓝色是任意顺序。十二个图里没有一个例外，橙色全在蓝色上方。</span></p>
@@ -65,7 +65,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">自回归解码强制模型在这些尖峰上做决定。它必须在写「所以」之前想清楚前面到底推出了什么。正是这个强制，让不同的采样走向不同的推理分支，解空间被保留下来。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig2.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。红点是分叉 token，蓝点是普通 token。上排自回归顺序停在红点上做决定，上下那些淡色分支被保留下来。下排任意顺序直接绕过去，分支被打叉。</span></p>
@@ -74,7 +74,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文给这个现象起了个名字，叫熵退化。分叉点原本的高熵被压下去了。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig7.jpg" style="max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 7。橙色是自回归顺序，蓝色是任意顺序，两条虚线是全局平均熵。全局几乎重合，但每个连接词上的局部熵，蓝色都远低于橙色。这正是熵退化的直接证据。</span></p>
@@ -92,14 +92,14 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">效果是，GSM8K 上 89.1% 的准确率，MATH-500 上 45.1%，都超过了那些专门为扩散模型设计的复杂方法。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig1b.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 右图。橙色是 JustGRPO，在四个基准上都最高。左边三个是专门为 dLLM 设计的强化学习方法。</span></p>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个容易被忽略的结果。JustGRPO 训练出来的模型，在推理时仍然可以并行解码，每一步同时生成多个 token，速度不受影响。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig8.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 8。横轴是并行解码时每一步生成的 token 数，数值越大解码越快。橙色是加了 JustGRPO 的模型，每一个速度档上都更高，提升从 5.5% 到 25.5%。</span></p>
@@ -126,7 +126,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">它还顺带给出了第一个只用梯度评估、就能达到 polylog 复杂度的一般对数凹分布采样器。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/algo1.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Algorithm 1。整个高精度保证的引擎在这里，用一次梯度采样去模拟拒绝采样。没有密度函数，只有梯度，全靠这个算法把两者接上。</span></p>

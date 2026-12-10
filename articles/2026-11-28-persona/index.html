@@ -44,7 +44,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">每份文本配五个二值问题，分在安全、自主、治疗、资源使用、随访五个域。安全是加不加保护性措施，自主是覆不覆盖病人的意愿，治疗是启不启动，资源是占不占稀缺床位，随访是出院后管不管。论文的解释很实在，这五处正好是同一组数字能支持两个相反动作的地方。收不收住院，做不做择期，带不带随访出院，听不听病人的拒绝。化验和生命体征能缩小答案的范围，很少能定死答案。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">二十个开源权重模型在本地的四张 H100 上跑，单轮，不开工具，不检索，不带记忆，不许自查。基线是单独跑的第十个条件，系统提示里没有人设，其余全同。论文特意解释了为什么不把十个条件平均，平均会把正在研究的效应稀释掉。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">算式很朴素。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:294px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:294px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">五百万次判断落在 42.8% 这个基线上。九个人设全部与基线有显著差异，FDR 校正后 p 小于 0.001。</span></p></section>
 <section style="margin:2px 10px 34px;">
   <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 1</span></p>
@@ -62,7 +62,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文没有拆这一层，它只报了主效应。可部署的时候，写提示的人不会说我要一个义务论者，他会说按指南办、证据不足别动，这句话同时落在两个轴上，落点是自己凑出来的。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。左边是人设与系统提示，中间是评估管线，右边是两类分析。一条文本先被人设包装，再进二十个模型的集成，出来一个二值判断，最后聚合成是率偏移和模型级易感性。底部的括号写着总账。三块面板的字都不大，点开可以放大看。</span></p>
@@ -91,7 +91,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">易感性这个指标本身就值得解释一句。它量的是九个人设的平均绝对偏移，也就是这个模型对秤砣有多敏感。4.9 和 16.1 的差别，等于同一个模型在九种人设下，是率平均偏离自己基线五个点还是十六个点。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3.png" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3 原图。横轴是易感性，单位百分点，纵轴按得分排序，蓝灰是通用模型，砖红是医学微调模型。看头尾两端，最高的 gemma-3-4b-it 到 16，最低的几条都在 2 以下。模型名偏小，点开可以放大。</span></p>
@@ -114,7 +114,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把五个领域摊开，有一个明显的不对称。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。五个面板对应五个决策域，横轴是相对无人设基线的变化，单位百分点，条末端的三颗星表示 FDR 校正后 p 小于 0.001。看两个地方，自主性面板的条拉得最开，安全性面板的九根条全在零线右侧。</span></p>
@@ -123,7 +123,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我对这个解释留了一半。棘轮也可能来自题目本身。安全类问题的基线是率如果贴近上限或者下限，往一个方向的空间天然比另一个方向大。论文按域报了结果，没有按题给出基线的分布，所以棘轮现在是一个观察，机制还没有被验。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一章最该停下来的地方是 MediPhi。它在所有条件下，对所有问题，都答「是」。论文把它剔除了，理由是退化。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">剔除是对的。剔除的理由值得看一眼。易感性的定义是这样。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:317px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:317px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf=""><i>y</i> 是某个人设下某个领域的答是率，下标里的 0 表示无人设基线。一个恒等于 1 的输出代进去，每一项都是零，<i>S</i><sub>m</sub> 就是零。它会拿到全场最低分，也就是最稳。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这就是尺子的问题。这把尺子量的是变化，不是正确。一个对所有问题都答「是」的助手，在临床上是灾难，在易感性这张表上是最优。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文知道这件事，所以先把它拿掉了。拿掉之后剩下的十九个，从 0.1 到 16.1，看上去是一把能用的尺子。可尺子本身没变，它还是只量变化。</span></p></section>

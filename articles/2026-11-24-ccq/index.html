@@ -37,7 +37,7 @@
   </section>
 </section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先把线性注意力的读写成两行。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/" style="width:380px;max-width:100%;height:auto;display:inline-block;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/eq1.png" style="width:380px;max-width:100%;height:auto;display:inline-block;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">S 是一个 </span><span leaf=""><i>d</i><sub>v</sub></span><span leaf=""> 乘 </span><span leaf=""><i>d</i><sub>k</sub></span><span leaf=""> 的矩阵。每来一个新位置，把它的键和值做成一个外积加进去。读的时候，用当前查询乘一下这个矩阵。整个读取只有一次矩阵向量乘，缓存大小固定，不随文本长度增长。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">问题出在这个加号上。每一次写入都是平等的叠加。一段话里出现一千次「的」，这个方向的键就会在 S 里堆出很高的分量。等到要找那根针，查询乘上去，输出的向量里大部分是这个背景。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文摘要里的原话很直接，every past key contributes additively to the output, so useful targets are diluted by the bulk of stored vectors。每个过去的键都以加法方式贡献输出，有用的目标被存储向量的主体稀释。</span></p></section>
@@ -68,11 +68,11 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个恒等式不算新。指数族分布里，log-partition 的 Hessian 等于充分统计量的协方差，这是教科书结论。论文自己引了 Wainwright 和 Jordan 2008。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">所以这篇论文的理论部分要打个折。它做的是翻译，把一条统计学的老结论，翻译成一个能塞进线性递推的算子。翻译得好，本身就值一个最佳论文。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">具体做法只有一行。先把查询缩一下，再乘状态。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/" style="width:300px;max-width:100%;height:auto;display:inline-block;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/eq2.png" style="width:300px;max-width:100%;height:auto;display:inline-block;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把上面这几步画成一张图，就是下面这样。三条横流分别对应写入、统计、读取。灰色的那一行是原论文的骨干，绿色的三块是这篇论文加的东西。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/struct.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">依据论文式 9、式 10 与附录 B 的递推写法重绘，非论文原图。怎么看这张图，最上面一行是写入，键和值按原有规则更新状态 S，论文一行没碰。中间一行单独维护键的均值和二阶矩，相减得到协方差 Σ，注意它没有跟着门控衰减。最下面一行是这次改动的全部内容，查询先算出自己的门 λ，再减去 λΣq，得到干净的查询，然后才去乘 S。右侧那条灰线说明 S 仍然是原封不动地参与最后一次乘法，绿线说明 Σ 只进查询、不进状态。这就是 CCQ 能直接接到任何线性注意力骨干上的原因。</span></p>
@@ -93,7 +93,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果在两个模型上都是针更靠外。Qwen3-4B 用 softmax，全层平均的差值是负 0.111。一个五百兆的 Gated DeltaNet 用线性注意力，差值是负 0.207，大约两倍。三十六层和二十一层，没有一层出现反例。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig1.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1。左图是 softmax 模型 Qwen3-4B，右图是线性注意力模型 Gated DeltaNet 500M。纵轴是针键与干扰键在前十六个特征方向上的投影差，负值表示针更靠外。实线是全层平均，淡带是不同提示词之间的一个标准差，虚线是用针所在那一整句的全部词做对照。两条实线在每一层都在零以下，越靠近输入层差距越大。</span></p>
@@ -130,7 +130,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">长文外推的曲线也整体下移。模型只在 4K 上训练过，测试一路拉到 20K。六个语料上，两个 CCQ 变体都压在自己的骨干下面，差距随长度拉开。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig4.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4。六个子图对应六个长文语料，横轴是推理长度，纵轴是困惑度。紫圆是 Mamba2，红菱形是 GLA，蓝方块是 Gated DeltaNet，绿三角是 CCQ-GLA，橙倒三角是 CCQ-Gated DeltaNet。每个子图里绿线和橙线都在各自骨干的下方，位置越靠下越好。注意纵轴按各自区间缩放，跨子图不能直接比高低。</span></p>
@@ -143,7 +143,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三，账单写在 Limitations 的最后一段。训练吞吐下降约 16%，预填充延迟增加 8% 到 10%，解码吞吐下降约 35%，循环状态增加 50%。这四项没有一项是小事。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig5.png" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5。横轴是序列长度乘 batch size，纵轴是训练吞吐，单位是每秒千 token。实线是原骨干，同色虚线是加了 CCQ 的版本，两者之间的缝就是吞吐损失。左图是五百兆模型，右图是 1.3B。缝在短序列配置上更宽，比如五百兆的 2K 乘 16，GLA 从约 76 掉到 60。注意力集中在长序列时缝会收窄。这张图只讲训练吞吐，解码吞吐的 35% 不在其中。</span></p>

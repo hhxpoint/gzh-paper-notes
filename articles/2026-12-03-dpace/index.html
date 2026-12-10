@@ -47,7 +47,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">图 3a 把这件事画了出来。蓝线是 D-PACE 的权重分布，在第一个 epoch 的百分之十、百分之五十、百分之九十，以及第六个 epoch 末尾各拍一张，四条线一次比一次往右挪。红线是 DFlash，从第一步到最后一步都是同一条。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3 原图。(a) 块内各位置的权重分布，红线是 DFlash 的固定指数衰减，蓝线是 D-PACE 在训练四个阶段的取值，越到后期重心越往高位走。(b) 第一个 epoch 中段的逐步权重热图，同一位的权重每一步都在变，因为它是按当批样本现算的。(c) MATH-500 上接受长度随训练的变化，橙线 DFlash 在第六轮后被标了 overfitting，其余三条是 D-PACE 及其两个分量消融。小字点开可以放大。</span></p>
@@ -65,12 +65,12 @@
 </section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要动态，先得有个量能读出眼下谁在拖后腿。论文找的是接受长度的期望。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对非负整数来说，期望可以写成尾和，也就是每个长度至少达到 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>k</i></span><span leaf=""> 的概率之和。第 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>k</i></span><span leaf=""> 位之前全被接受的概率，按链式法则是每位通过率的连乘。两条合起来，期望等于这些连乘的和。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:396px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:396px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里的 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>a</i><sub>i</sub></span><span leaf=""> 是逐位通过率。训练时拿不到，它由验收器在推理时决定。论文用草稿模型对目标会选的那个 token 给出的概率 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>q</i><sub>i</sub></span><span leaf=""> 顶上，把期望换成一个可算的代理。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个替身靠不靠得住，作者在 128 条 MATH-500 题上逐块算了秩相关。代理值与实测接受长度的 Spearman 系数是 0.84，把每位置信度直接相加是 0.79（图 1a）。差别不大，方向一致。作者自己说这只是经验支持，不算证明。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。(a) 128 条 MATH-500 题上逐块统计，横轴是代理值，纵轴是实测接受长度，线是分箱均值，阴影是正负一个标准差，Spearman 系数 0.84。代理值高的块，实测也长。(b) 四个目标配置上 DFlash 与 D-PACE 的平均接受长度，每组柱子上方标了相对提升。小字点开可以放大。</span></p>
@@ -78,7 +78,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条线还有前史。EAGLE-2 早就观察到，一条路径上置信度的连乘与该路径被接受的比例相关，它把这个量用在推理时的树剪枝上。DFlash 这类单轨迹草稿器一块只有一条路径，同一个量就从剪枝工具变成了训练用的光滑代理。这篇有一半功夫，是把别人的推理技巧挪进训练目标。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">推导的枢纽是一个恒等式。把效用对置信度的导数写成置信度乘上对对数置信度的导数，前一半是敏感度，后一半正好是交叉熵的梯度方向。于是这一位对接受长度有多重要，可以直接变成这一项交叉熵该乘多少。整套方法落在一行链式法则上。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有了代理，对 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>q</i><sub>j</sub></span><span leaf=""> 求偏导，每一位的系数就出来了。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:500px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:500px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个式子读起来是两件事相乘。前面是前缀置信，走到这一位的概率。后面是后续价值，从这一位往后还能收多少长度。乘法，因为验收就是乘法。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">后面那一项值得多看一眼。它等于从第 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>j</i></span><span leaf=""> 位往后还能收多少，条件是通过了第 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>j</i></span><span leaf=""> 位。这个量在强化学习里叫价值，通常要靠另一个网络去估。这里不用估，置信度连乘就能解析算出来。省掉一个模型，也省掉一份误差。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">落地时有个数值坑。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>B</i></span><span leaf=""> 个小于 1 的数连乘，几步就掉到零，权重全灭。论文给每个置信度做一次朝 1 的插值再连乘，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03B1;</i></span><span leaf=""> 取 0.5。这个平滑只用在权重里，交叉熵那一项还是原来的负对数似然，1/q 的梯度一点没动。</span></p></section>
@@ -86,7 +86,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二处分离在梯度上。权重算出来之后被 detach 掉，当常数用。要是让它回流，模型会发现一条捷径，压低自己的置信度就能改小权重，损失跟着变小，学的方向就歪了。值算值，梯度算梯度，两件事不混。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。左边是 DFlash，六个位置的权重是一条从高到低的固定曲线，每个位置乘各自的交叉熵。右边是 D-PACE，权重由前缀连乘和后续价值两路算出来，再乘交叉熵。两边都是加权交叉熵，差别全在权重怎么来。小字点开可以放大。</span></p>

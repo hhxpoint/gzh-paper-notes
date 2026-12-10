@@ -59,7 +59,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">CONCAT 是关键设计。它的措辞和 SHARDED 一样，只是合在一轮里。如果模型在 CONCAT 上没事、在 SHARDED 上出事，问题就出在</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">多轮本身</span></span><span leaf="">，不是改写带来的信息损失。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig4.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4　蓝色是完整指令，黄色是被拆成的片段。同样的片段，拼回一轮是 CONCAT，逐轮给出是 SHARDED，最后一轮回顾是 RECAP，每轮重复是 SNOWBALL。</span></p>
@@ -68,7 +68,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果是，Aptitude 只降了 15%，Unreliability 涨了 112%。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">模型没有变笨，它变得不可预测了</span></span><span leaf="">。同一道题，这次 65 分，下次 35 分，用户没办法知道哪一次能信。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig1.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1　纵轴是能力，横轴是不可靠性。15 个模型全部从左上角滑到右下角，Aptitude 降 15%，Unreliability 涨 112%。</span></p>
@@ -76,7 +76,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">四种失败模式，每一种都在放大这个方差。模型会在第一轮就急着给最终答案，哪怕信息还没给全，训练让它倾向于回答而不是追问。一旦某个错误答案进了上下文，后面的轮次会在这个错误上打补丁，最终答案比单轮长 20% 到 300%，越长越偏。中间轮最容易被忽略，在一项摘要任务里，第一轮给出的文档被引用了 96% 的时间，中间几轮几乎是透明的。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf=""><img src="assets/fig6.jpg" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 6　左侧是 Aptitude 与 Unreliability 的定义，中间是 15 个模型在 Full、Concat、Sharded 三档下的逐个对比，右侧是随片段数增加的变化。每一行都在退化。</span></p>

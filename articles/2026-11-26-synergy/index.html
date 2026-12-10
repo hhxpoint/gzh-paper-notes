@@ -45,16 +45,16 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">中间那层融合头是整条链上唯一可训的东西。它把两路表征各自投影一遍，拼起来，交给一个线性探针去做下游任务。这样设计的好处很直接，下游分数的一切差别，只能归到融合方式上，不会混进编码器的差别。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/f1a.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1a。左边是同一块组织的染色切片与空间基因表达。上面一路经图像基础模型得到图像表征，下面一路经基因表达基础模型得到表达表征。中间只训练融合层 g，两路投影拼成多模态表征再接线性探针。整条链上可训练的参数全部集中在 g 里，这是全文实验设计的地基。</span></p>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三个数据集分别是肺纤维化、发育中的人胸腺、乳腺癌，规模是 71,307 对、44,880 对、126,764 对配准好的 patch。任务有五个，包括 niche 分类、细胞类型组成回归、空间邻居预测，以及空间一致性和 niche 一致性。融合接口十个，从最简单的拼接，到 CCA、VICReg、Barlow Twins 这类谱方法，再到 CoMM 这类非谱方法。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">指标的定义只有一行。它拿融合后的信息量，减去两个单模态里更强的那个，再除以同一个基线。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">SIS 就是这样一个相对量，分子是融合比最强单模态多出来的信息，分母是那个最强单模态自己的信息量。所以它没有绝对尺度，只回答一个问题，融合到底有没有带来单模态拿不到的东西。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:429px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:429px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个定义背后是部分信息分解。两个表征对同一个目标变量的信息，可以拆成三份，两份各自独有的，一份两者共有的，还有一份只有合起来看才存在的。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:619px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:619px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三份就是协同。它不出现在任何一个单模态项里，只出现在联合项里。SIS 想量的正是这一份，只不过用线性探针做了近似，所以作者自己说这是一个保守估计。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">然后是结果。四个任务上的 SIS 摆在一起，故事就出来了。</span></p></section>
 <section style="margin:2px 10px 34px;">
@@ -87,7 +87,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf=""><i>C</i></span><span leaf=""> 等于 </span><span leaf=""><i>Z</i><sub>1</sub></span><span leaf=""> 的转置乘 </span><span leaf=""><i>Z</i><sub>2</sub></span><span leaf=""> 再除以样本数 N。迹最大化的解由 Eckart 与 Young 的定理给出，就是 </span><span leaf=""><i>C</i></span><span leaf=""> 的奇异值分解。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:92%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/f3b.png" style="width:100%;max-width:92%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3b。横轴五级，从完全线性到强非线性。纵轴是恢复出的共享信号与生成器里真实共享结构的 canonical cosine，越接近 1 表示恢复得越准。线性区间所有方法都贴在 1.0 附近，非线性一强，鲑红色的谱方法一族掉得最快，青绿色的非谱方法留在上面。</span></p>
@@ -126,7 +126,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个设计的好处是把「整合的必要性」变成了一个连续的旋钮。距离近，邻居就在同一个微环境里，单模态的信息足够推断。距离远，局部对应关系散掉，任何单一视角都不够用。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/f2cd.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2c 与 2d，肺数据集。横轴是中心 patch 到邻居 patch 的距离。左边是预测邻居细胞组成比例的 R2，蓝线是基因表达单模态，红线是图像单模态，绿线与青线是两种融合。右边是同一条任务上的 SIS，水平线是零。距离一拉开，单模态掉得快，SIS 从零附近升到 0.15 以上。</span></p>
@@ -151,7 +151,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">做法很直接。图像编码器继续冻着，基因表达编码器按 0%、1%、3.16%、10%、31.6%、100% 的比例逐步解冻微调，每个比例下都重新算一遍下游指标和 SIS。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/f4.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4，肺数据集。横轴是用于微调基因表达编码器的下游数据比例，0% 表示完全冻结只训探针。上排左是 niche 分类的 F1，上排右是细胞组成回归的 R2，下排是对应的 SIS。蓝色虚线是微调后的基因表达单模态，从 0 到 1% 一步跳上去，之后一直压在两条融合曲线之上，SIS 也从 1% 起全部转负。</span></p>

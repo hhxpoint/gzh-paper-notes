@@ -40,7 +40,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的第一处工程判断是换指标。过去做标度分析直接看验证集损失，可损失在不同模型之间不可比，同一个模型在不同噪声水平下的损失也不可比。作者改用互信息，理由很干脆，比特是通用单位，不同架构、不同噪声档次的读数可以画在同一张图上。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。上半是流程，一份输入数据先加噪声，噪声强度用信噪比 η 标定，然后训模型、取出表示，最后估表示与辅助信号 Y 之间的互信息。下半是三类数据各自用的辅助信号、样本量、每个细胞的平均 UMI 数与加噪方式。流程中间那一栏是四类辅助信号，空间邻居、克隆邻居、表面蛋白、胚胎期，它们都不来自细胞状态本身的测量结果。小字点开可以放大。</span></p>
@@ -50,14 +50,14 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">然后把深度往下压。曲线换了形状。所有模型都是 S 形，先是一段平台，再往下滑，最后趋平。平台段普遍很短，短到在原始数据的深度附近就已经开始往下弯。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的原话是，没有任何模型或数据集表现出大段的抗噪区间。这句话针对的是一个流传很广的说法，深度网络是强大的去噪器。至少在细胞表示这件事上，这个说法没有兑现。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">S 形有一个现成的解释模板，通信里的高斯信道。作者在 Box 1 里把潜在状态、观测、表示写成三层高斯变量，信号先加一层与它无关的扰动，再按信噪比放大，最后叠上单位方差的白噪声。这个设定下互信息有闭式解。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:316px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:316px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">式子只有两个参数。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 是测量无噪声时能拿到的信息上限，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 是模型的噪声尺度，含义是信噪比走到这个位置，测量再灵敏也只能多拿半比特。转录组那边，泊松统计把信噪比和 UMI 数绑在一起，信噪比正比于每个细胞的 UMI 数，于是 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 的单位正好是每细胞多少条 UMI。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两个参数各管一件事。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 管天花板，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 管拐弯的位置。说一个模型抗噪，指的是它的 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 低，曲线更早抬头。说它容量大，指的是 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 高，平台更高。图上这是两个方向，谁也替代不了谁。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">四个数据集的规模跨了近五个数量级。空间那张脑片七万个细胞，克隆追踪十万个，CITE-seq 十万个，小鼠胚胎发育那张一千万个。一条曲线同时描述这四份数据，说明噪声这一轴的作用不随样本量走。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把两百条转录组曲线按各自的这两个参数归一化，再叠在一张图上。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2e.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2e 原图。横轴是把信噪比按两个参数折算之后的无量纲量，纵轴是归一化后的信息，虚线是理论曲线。两百条转录组曲线加三十三条图像与序列曲线，底下是 2,328 个模型，拟合优度 0.967。七种颜色对应七类任务，蛋白、克隆、时序、空间、Caltech101、Tissue MNIST、刺突序列。</span></p>
@@ -77,7 +77,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个折扣不是在无噪声的理想情形下才出现。在数据集本身的深度上就已经如此。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2c.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2c 原图，截了时序与空间两个面板。横轴是每个细胞的 UMI 数，对数刻度。纵轴是互信息。黄色 scVI 的平台最高，红色 Geneformer 抬头早但平台低，淡紫 STATE 居中，深蓝 PCA 与青色随机投影一直没抬起来。右图空间任务里，曲线到一千条 UMI 还没出现明显拐点，这正是第三章要算的那笔账。</span></p>
@@ -99,7 +99,7 @@
   </section>
 </section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把式子反过来解，得到的是另一个问题的答案。给定想要的互信息，需要多高的信噪比。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:214px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:214px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">转录组里信噪比正比于每个细胞的 UMI 数，所以这个式子直接给出测序深度。把目标定在 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 的九成，就得到论文里的 UMI90，每细胞要测多少条。</span></p></section>
 <section style="margin:2px 10px 34px;">
   <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 1</span></p>

@@ -40,7 +40,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先看流程。Figure 1a 是论文原图，整条回路画在一张纸上。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1a.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1a 原图。左边扩散模型一次生成一批三维晶体，晶格、原子类型、坐标三样一起出。中间先做几何弛豫，用通用机器学习势把结构压到局部能量极小，再算凸包上方的能量，只留热力学稳定、结构唯一、此前没出现过的那批，论文把三个条件合称 SUN。过了筛才做性质评估，评估器可以是理论模拟、机器学习预测模型或者经验公式，分数用来微调扩散模型。右下角的回放缓冲与多样性过滤挂在返回路径上。小字点开可以放大。</span></p>
@@ -50,7 +50,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">账单在 Figure 3a。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3a.png" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3a 原图。纵轴是对数刻度，单位是条。紫柱是条件生成微调所需的 DFT 标注量，带隙任务 42,000 条，磁密度任务 160,000 条。橙柱是这套回路一百轮迭代中的奖励调用，两个任务都是 1,600 次。两组柱子的差距是二十六倍与一百倍。</span></p>
@@ -82,11 +82,11 @@
   </section>
 </section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把去噪写成决策过程，形式上的改动只有一行。状态是当前带噪的晶体，动作是下一拍去噪的结果，策略就是扩散模型自己的单步转移概率。中间每一步的性质无法定义，所以中间奖励全为零，整条轨迹的回报等于终点那张晶体的分数。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:511px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:511px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一行有个直接后果。终点的一个分数会摊到 T 步去噪的每一步上，每一步的对数概率都按同一个分数加权。模型学到的是整条生成路径不错，单步对不对它分不出来。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">只在终点给分还能训得动，原因在扩散过程本身。去噪的每一步都是同一张晶体的渐进版本，中间状态没有独立物理意义，所以也不该有独立的奖励。这一点跟下棋不一样，棋的中间局面本身有优劣，去噪的中间状态只有清晰度。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">只按奖励微调会出事。模型会过拟合奖励，跑出化学上不合理的结构，配位数乱掉，晶格塌掉。作者加了一个正则项，把微调后的模型往预训练模型那边拉，权重是一个常数减掉这条轨迹的奖励。</span></p></section>
-<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:602px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:602px;height:auto;display:block;margin:0 auto;"></span></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">常数取略大于最大奖励的值。奖励高的样本，权重小，约束松，允许它离预训练分布远一些。奖励低的样本，权重大，被拉回原样。这一项除了防过拟合，还把「信任」做成了一个连续的旋钮。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我在这一段停了一下。这个设计和带徒弟是一个逻辑，考得好的放手让他自己找路子，考得差的先按标准动作练回来。差别在于这里的考试只考一次，而且只在终点。</span></p></section>
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个机关是经验回放。缓冲区容量一百，每轮从里面抽十个历史高分样本，与当轮排名前一半的样本合在一起做更新。理由很实际，一次 DFT 很贵，一个高分结构用一次就丢太浪费。</span></p></section>
@@ -96,7 +96,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">通用性的证据在 Figure 2 的前四个面板。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2ab.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2a 到 2d 原图，四个单目标任务。每一格左边是优化曲线，上排横轴是性质评估的调用预算，下排横轴是强化学习轮次。紫线是多次独立运行的平均，粉带是标准差，灰虚线是目标值。左上带隙 3.0 eV，右上磁密度 0.2 每立方埃，左下比热容 1.5 焦每克每开，右下与硅(100)面的最小共格面积 80 平方埃。四条曲线都在六十轮、约一千次评估内贴到目标附近，右侧是部分生成结构的原子排布。</span></p>
@@ -127,7 +127,7 @@
 <section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这跟大模型对齐里的奖励模型是同一个结构。奖励模型偏了，策略就朝偏的方向一路优化，而且越训越偏，人在回路里看见的输出越来越像评分表喜欢的样子。区别在于材料这边的评估器评的是物理量，物理量有真值可以抽检，语言模型的偏好没有。</span></p></section>
 <section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
   <section style="margin:0;overflow:hidden;">
-    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig5e.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
   </section>
 </section>
 <p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5e 原图。横轴是 200 条结构经 DFT 复核后的品质因数，纵轴是计数，对数刻度。紫是预训练模型，橙是奖励回路微调之后。虚线 210 是二氧化铪基准。整个分布右移，大部分结构在 120 以上，四条超过 400。最高的一条是 Cs3RbSr2F8，853.5，带隙 5.6 eV，总介电常数 151.1。</span></p>
