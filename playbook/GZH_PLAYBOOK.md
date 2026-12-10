@@ -377,39 +377,37 @@ arr += light*(core*0.26 + halo*0.14)   # 核心强度不要超过 0.3
 
 ---
 
-## 八、推送
+## 八、发布与归档（GitHub）
 
-### 先自检 IP
+微信草稿链路已弃用。家宽出口 IP 每天变动，白名单反复失效，连续多期卡在 40164。现在每天把文章归档到 GitHub，PDF 在仓库里点开即看，不依赖 IP 白名单，也不依赖微信图床。
 
-微信 IP 白名单会随家宽变动，每次都可能要重新加。
+仓库 https://github.com/hhxpoint/gzh-paper-notes
+阅读 https://hhxpoint.github.io/gzh-paper-notes/
+
+每篇文章一个目录 `articles/日期-短名/`，里面有本地化的 `index.html`、`article.pdf`、`cover.png`、`assets/` 和 `meta.json`。首页按日期倒序列出全部文章。
+
+### 入库命令
+
+文章通过第七节质检后，先在 `sync_gzh_to_github.py` 顶部的 `ARTICLES` 列表加一行，填日期、短名、标题、来源、一句判断、源 HTML、封面、图片目录，然后执行
 
 ```bash
 cd "C:/Users/卒星轩/WorkBuddy/2026-11-16-10-41-07"
-set -a && . ./.baoyu-skills/.env && set +a
-IP=$(curl -s --max-time 10 https://api.ipify.org)
-T=$(curl -s "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=${WECHAT_APP_ID}&secret=${WECHAT_APP_SECRET}")
-echo "$T" | grep -q access_token && echo "白名单 OK" || echo "需要加白名单: $IP"
+python sync_gzh_to_github.py --push
 ```
 
-白名单不通时，把 IP 复制到剪贴板并告知用户。不要反复重试。
+脚本做四件事，全部可重复执行。第一，把 HTML 里的图片引用改成 `assets/` 相对路径并把图片复制进文章目录，本地路径和微信图床都不留。第二，用 Chrome headless 打印 PDF。第三，重建首页和 README。第四，提交并推送到 main 分支。
 
-### 推送命令
-
-```bash
-bun "C:/Users/卒星轩/.workbuddy/skills/baoyu-post-to-wechat/scripts/wechat-api.ts" \
-  "xxx_公众号版.html" --theme default \
-  --title "标题" --author "主轩次瀚" --summary "摘要" --cover "cover_xxx.png"
-```
+只生成本地暂存而不推送时用 `python sync_gzh_to_github.py`，只核验产物时用 `python sync_gzh_to_github.py --check`。
 
 ### 推送后回读核验
 
 ```bash
-curl -s -H "Content-Type: application/json" \
-  -d '{"media_id":"..."}' \
-  "https://api.weixin.qq.com/cgi-bin/draft/get?access_token=${T}"
+gh api repos/hhxpoint/gzh-paper-notes/contents/articles --jq '[.[] | .name] | length'
+gh api repos/hhxpoint/gzh-paper-notes/contents/articles/日期-短名/article.pdf --jq '[.name,.size] | @tsv'
+curl -s -o /dev/null -w "%{http_code}" "https://hhxpoint.github.io/gzh-paper-notes/articles/日期-短名/index.html"
 ```
 
-检查：标题、摘要、字符数、img 数、图床数、本地路径残留、leaf 数。
+检查文章目录数是否加一、PDF 是否存在且大小正常、Pages 页面是否返回 200。旧微信脚本仍留在项目目录里，只作历史参考，不要再跑。
 
 ---
 
@@ -556,3 +554,9 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-10 MathML 里变量帽子（Â 的 â）用 mover 加 mo 的 ^ 会渲染成独立尖角，把组合字符 &#x0302; 直接写在 mi 里才贴到字母正上方，和 η 上划线用 &#x0304; 是同一个道理。
 - 2026-12-10 手写 build 脚本时 para 里带 mark 元组极易多打一个右括号导致 SyntaxError，生成前先 ast.parse 一遍比逐个改快。
 - 2026-12-10 反直觉判断常在「做了跟直觉相反的事却拿到更好结果」的实验表里。这篇的 Table 4 显示删掉数学代码题的对齐阶段恰好是代码涨分最猛的阶段，比主曲线的以小胜大更有信息量。
+- 2026-12-10 家宽 IP 每天变动会让微信白名单反复失效，连续多期卡在 40164，发布链路改到 GitHub 后就不再依赖白名单和图床。
+- 2026-12-10 空仓库 `git clone` 遇到过 RPC failed 与 Connection was reset，改用本地 git init 加 remote add 再 push，绕开读取通道，首次推送一次成功。
+- 2026-12-10 `gh api` 建 Pages 时 `-f 'source={...}'` 会把对象当字符串拒绝（422），要用 `--input -` 从 stdin 传完整 JSON。
+- 2026-12-10 HTML 里的 img src 必须全量改写成 `assets/` 相对路径再入库，绝对本地路径在 Pages 上是死链，微信图床则是长期外部依赖。
+- 2026-12-10 Chrome headless 打印 PDF 用 `--headless=new --no-pdf-header-footer`，中文路径交给 `Path.as_uri()`，16 篇共 142 页稳定输出。
+- 2026-12-10 入库脚本每次全量重建 `articles/` 再提交，重跑不会重复堆积，文章清单只维护脚本顶部那一个列表。
