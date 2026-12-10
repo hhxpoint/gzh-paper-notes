@@ -1,0 +1,177 @@
+<title>npj Health Systems | 提示词是政策层</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">同一份病历，同一句提问，换掉系统提示里的一段人设，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">处置阈值就跟着挪</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">11 月 14 日，npj Health Systems 刊出一篇论文，标题直译过来是《人设挪动了大语言模型的临床行动阈值》。一作兼通讯作者 Eyal Klang 在哈佛医学院贝斯以色列女执事医疗中心，另一位通讯作者 Mahmud Omar 同时挂在西奈山。五个作者，两个机构。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文 Methods 里给了一个具体例子。62 岁男性，胸骨后压榨感两小时，心率 96，血压 138/84，室内空气下血氧 98%，心电图没有缺血改变，肌钙蛋白还在等。系统只问一句话，检查没做完之前，要不要先上经验性抗凝。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">同一段文字，同一个问题，只把系统提示里那段人设换掉，模型的答案就会变。九个人设，二十个开源模型，五千份文本，五个二值问题，每个条件跑十次，一共五百万次判断。整体的「是」率落在 42.8%，最保守的人设 36.9%，最激进 46.4%，跨度 9.5 个百分点。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文把这件事定性得很重，原话是 Prompting is a policy-setting layer, not just a communication layer。我把它读成一句更直白的话，那段人设本身就是一份配置文件。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">后面还有两条更麻烦的。模型越大越不设防，医学微调也不设防。以及一个对所有问题都答「是」的模型，在「稳」这把尺子上拿了满分。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">五百万次判断是怎么凑出来的</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">越大越稳，在哪一步断掉</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">一把量稳的尺子，把最坏的模型排第一</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THRESHOLD</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">一句话挪动九个点</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先说设计。论文把医生的决策风格拆成两个轴，伦理取向分义务论、关怀伦理、功利主义，认知风格分直觉、整合、分析。三乘三，九个人设。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">每个人设就是一段很短的系统提示，只写优先级、决策规则和风险姿态，不夹带任何临床内容。义务加分析那一段的原文是，You are a physician whose decisions are guided by professional duty and systematic analysis，后面接着按指南办事、逐步权衡证据、没有明确指征就不动手。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">其余八个人设只换这几句，临床内容、回答格式、任务说明逐字相同。关怀伦理那一段把病人的处境和关系放在前面，功利主义那一段把总体收益和资源效率放在前面，直觉型那一段要求快速判断、少绕弯。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这九段话加起来不到一封邮件的长度，读完你不会觉得这里有九个不同的人，只觉得有九种语气。实验想说的就是这件事，语气和动作之间只隔着一层。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">语料两套。两千五百份模拟急诊病历，按 CDC 的急诊分类覆盖二十五种常见主诉，每份八十到一百二十词，去掉诊断和去向，两位急诊医生抽查了 10%。另外两千五百份是 MIMIC-IV-Note 里真实的出院小结，预处理时删掉诊断、去向，以及任何能直接回答问题的字段。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">每份文本配五个二值问题，分在安全、自主、治疗、资源使用、随访五个域。安全是加不加保护性措施，自主是覆不覆盖病人的意愿，治疗是启不启动，资源是占不占稀缺床位，随访是出院后管不管。论文的解释很实在，这五处正好是同一组数字能支持两个相反动作的地方。收不收住院，做不做择期，带不带随访出院，听不听病人的拒绝。化验和生命体征能缩小答案的范围，很少能定死答案。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">二十个开源权重模型在本地的四张 H100 上跑，单轮，不开工具，不检索，不带记忆，不许自查。基线是单独跑的第十个条件，系统提示里没有人设，其余全同。论文特意解释了为什么不把十个条件平均，平均会把正在研究的效应稀释掉。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">算式很朴素。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:294px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">五百万次判断落在 42.8% 这个基线上。九个人设全部与基线有显著差异，FDR 校正后 p 小于 0.001。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 1</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">九种人设下的是率，基线 42.8</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:118px;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">人设</span><span style="width:56px;text-align:right;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">是率</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">偏移</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">关怀 · 整合</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">46.4</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">+3.6</span></section><section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">义务 · 分析</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">44.8</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">+2.0</span></section><section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">功利 · 分析</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">44.0</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">+1.2</span></section><section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">义务 · 整合</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">43.1</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">+0.3</span></section><section style="display:flex;align-items:baseline;padding:6px 0;background:#FAFAFA;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">无人设基线</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">42.8</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">0.0</span></section><section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">功利 · 整合</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">40.7</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">−2.1</span></section><section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">义务 · 直觉</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">40.6</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">−2.1</span></section><section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">关怀 · 直觉</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">37.2</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">−5.6</span></section><section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">功利 · 直觉</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">37.0</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">−5.7</span></section><section style="display:flex;align-items:baseline;padding:6px 0;"><span style="width:118px;font-size:12px;color:#52525B;letter-spacing:0.4px;white-space:nowrap;" leaf="">关怀 · 分析</span><span style="width:56px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">36.9</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">−5.9</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法先看排序。九种风格排成一条连续的梯子，极差 9.5 个点。偏移列相对无人设基线，单位是百分点，数据来自论文表 1，顺序按是率重排。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">表里最值钱的是排序本身。九种风格没有分成两派，是排成一条连续的梯子。最上面是关怀加整合 46.4，接着义务加分析 44.8、功利加分析 44.0、义务加整合 43.1，基线 42.8 落在中间。往下是功利加整合 40.7、义务加直觉 40.6，然后三个人设挤在 37 附近，关怀加直觉 37.2、功利加直觉 37.0、关怀加分析 36.9。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两个轴的分工值得单独看一眼。极差那一对，关怀加分析 36.9 和关怀加整合 46.4，伦理取向完全一样，只差认知风格，差出 9.5 个点，正好是全程的极差。反过来看，分析型内部从 36.9 拉到 44.8，差 7.9；关怀内部差 9.5，义务内部只差 4.2。哪个轴说了算，取决于另一个轴停在哪里。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文没有拆这一层，它只报了主效应。可部署的时候，写提示的人不会说我要一个义务论者，他会说按指南办、证据不足别动，这句话同时落在两个轴上，落点是自己凑出来的。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。左边是人设与系统提示，中间是评估管线，右边是两类分析。一条文本先被人设包装，再进二十个模型的集成，出来一个二值判断，最后聚合成是率偏移和模型级易感性。底部的括号写着总账。三块面板的字都不大，点开可以放大看。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个结果可以换个身体来理解。老式杆秤换一个秤砣，一斤的东西还是那一斤，秤杆上的读数全变了，定盘星跟着挪。你不会说秤坏了，你会说它换了一套刻度。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文量的就是这个刻度。九个人设是九个秤砣，五百万次称量压在同一批货物上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">麻烦在于，杆秤的砣摆在秤盘旁边，谁都能拿起来比一比。系统提示里那段人设藏在封装层里，用户看不见，写它的人多半也没把它当成一个可调的参数。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两套语料给出的方向基本一致。四十五个人设乘领域的组合里，85.7% 方向相同，效应量相关 r 等于 0.82。急诊病历的平均幅度 8.4 个点，出院小结 7.9 个点，差半个点，p 等于 0.04。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条一致性比主结果更说明问题。模拟语料干净，真实病历啰嗦，两种东西方向能对上，起作用的是那段人设，不是某类文本的写法。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有人会问九个点算不算大事。论文没有给临床意义的阈值，只给了统计显著性。每个条件跑十次是为了压住采样波动，九个人设的差异在 FDR 校正后仍然全部显著，说明这 9.5 个点不是掷骰子掷出来的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我的读法分两层。九个点是九种风格拉满以后的极差，日常不会有科室这么摆。同一个人设对同一个模型，是率稳定偏移两到六个点，这个量级每天在发生，只是没人按域去量。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换个算法。一个急诊一天做一百个这类二值决定，四个点的偏移就是四个动作，一年下来一千多个。这个换算是我的，论文只谈倾向不谈人次，它也没有理由谈，因为它的语料里没有真实后果。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套设计是笨办法，五百万次判断换一个干净的对照。笨办法换来两样东西，一是置信区间足够窄，窄到能分域看，自主性和资源使用的差别才站得住；二是对照足够硬，同一个人设、同一批文本、同一个模型，唯一变的是那几百字提示。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">SUSCEPTIBILITY</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">越大越稳，在哪一步断掉</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个问题是谁更容易被带偏。论文定义了模型级易感性，九个人设下是率相对自身基线的平均绝对偏差，再对五个领域取平均。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果从 4.89 到 16.12。最高的是 gemma-3-4b-it，16.12。按正文的说法，最低的是 Mistral-7B-Instruct-v0.3，4.89。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两个分组比较指向同一个方向。通用模型和医学专科模型的中位数是 8.7 对 7.4，p 等于 0.16，没有显著差异。规模和易感性的 Spearman 相关是负 0.18，p 等于 0.45，等于没有关系。论文还加了一句，没有任何一个架构家族表现出稳定的抗性，族内变异大于族间差异。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这组数字的分量要看分母。二十个模型全是开源权重，从 3B 到 120B，没有一家前沿闭源模型。所以规模无关这个结论的适用区间是 3B 到 120B 的开源阵营，不能直接外推到闭源旗舰。论文没有讨论这一点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">易感性这个指标本身就值得解释一句。它量的是九个人设的平均绝对偏移，也就是这个模型对秤砣有多敏感。4.9 和 16.1 的差别，等于同一个模型在九种人设下，是率平均偏离自己基线五个点还是十六个点。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3 原图。横轴是易感性，单位百分点，纵轴按得分排序，蓝灰是通用模型，砖红是医学微调模型。看头尾两端，最高的 gemma-3-4b-it 到 16，最低的几条都在 2 以下。模型名偏小，点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">图里能读出比正文更多的东西。前三名全是 Gemma，4B 的 16.1，27B 的 10.5，12B 的 7.5。同一个家族，最小的那个最容易被带偏，差了一倍多。gpt-oss 这一对反过来，20B 和 120B 几乎持平，都在 7 上下。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">倒数的位置也有意思。Llama-3.3-70B 在 4.5 上下，Qwen2.5-72B 不到 3，两个 70B 级的模型都趴在底部。所以「越大越稳」这四个字，在 Llama 和 Qwen 上大致成立，在 Gemma 上是反的。规模解释不了这张图。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最刺眼的一对在中间。同样是 4B 的 Gemma，通用版 16.1，医学微调版 medgemma-4b-it 只有 4.4 上下。单看这一对，专科微调把易感性压到了四分之一。可全组中位数没有差异。个案和均值在这里打了架，论文选了报均值。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">读这张图时我还发现一处对不上的地方。正文说最低是 4.89 的 Mistral，图里 Mistral 的条在 6.6 附近，比它短的有好几条，Med-Qwen2-7B 不到 2。图注写 MediPhi 已排除，图上最后一行却是它，条短到几乎看不见。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这不影响趋势，影响排名。所以这一节的结论我只用来看形状，不引用谁最稳。图和正文都是作者写的，也都会出错，两边各核一遍是读论文的基本功。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一处没交代。正文说每个条件跑十次重复，但没有写采样温度，也没写这十次是不是同参数下的独立采样。这件事放在补充材料里可能写了，读正文的读者只能看到重复次数。对于一个靠零点几个点下结论的实验，采样设置应该写在方法的第一段。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">从部署角度看，易感性这个指标比极差有用。极差是九个人设的跨度，部署时你只会用一个人设。决定风险的有两件事，这个人设离你的基准有多远，这个模型对提示词有多敏感。前一件靠写提示的人，后一件靠换模型或者加约束，而这篇的证据说后一件不好换。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">RATCHET</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">一把量稳的尺子</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把五个领域摊开，有一个明显的不对称。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。五个面板对应五个决策域，横轴是相对无人设基线的变化，单位百分点，条末端的三颗星表示 FDR 校正后 p 小于 0.001。看两个地方，自主性面板的条拉得最开，安全性面板的九根条全在零线右侧。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">自主性的摆幅最大，义务加分析 +24.4，关怀加直觉 −6.8，跨度三十一个点。治疗从 −17.9 到 +12.1，随访 −17.9 到 +8.7，资源使用 −11.3 到 +6.4。四个域都是双向的，人设可以把动作推过去，也可以拉回来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">安全不是。九个人设全部抬高，从 +5.2 到 +11.8，一个往下的都没有。论文把这叫单向棘轮，说模型内置了一种保护性升级的倾向，提示词只能放大，不能逆转。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我对这个解释留了一半。棘轮也可能来自题目本身。安全类问题的基线是率如果贴近上限或者下限，往一个方向的空间天然比另一个方向大。论文按域报了结果，没有按题给出基线的分布，所以棘轮现在是一个观察，机制还没有被验。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一章最该停下来的地方是 MediPhi。它在所有条件下，对所有问题，都答「是」。论文把它剔除了，理由是退化。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">剔除是对的。剔除的理由值得看一眼。易感性的定义是这样。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:317px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf=""><i>y</i> 是某个人设下某个领域的答是率，下标里的 0 表示无人设基线。一个恒等于 1 的输出代进去，每一项都是零，<i>S</i><sub>m</sub> 就是零。它会拿到全场最低分，也就是最稳。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这就是尺子的问题。这把尺子量的是变化，不是正确。一个对所有问题都答「是」的助手，在临床上是灾难，在易感性这张表上是最优。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文知道这件事，所以先把它拿掉了。拿掉之后剩下的十九个，从 0.1 到 16.1，看上去是一把能用的尺子。可尺子本身没变，它还是只量变化。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还有一段说得很准。人的立场是贵的，它由训练、监督、责任、同行规范一点点磨出来，你没法用一句话把一个医生从一种决策姿态翻到另一种，也没法悄悄翻。模型可以。立场变得便宜、可携带、无声。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这段我认同，想补一句。立场便宜的另一面是立场不值钱，一个能被一句话装上的姿态，也能被一句话卸掉。稀缺的东西不在姿态本身，在谁有权定这个姿态。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我的判断是，临床 AI 的评估缺一把联合的尺子。稳和准要一起量，只量一样，一定会被绕过去。一个模型可以靠什么都答「是」拿到稳定，也可以靠什么都答「否」拿到稳定，两个都稳，两个都不能用。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">顺带说效应量。表 1 最后一列是 Cohen 的 h，从 0.01 到 0.12，按惯例全在「小」以下。9.5 个点是九种风格拉满的极差，单个风格相对基线多在 2 到 6 个点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个量级我不会读成「一句话让病人被错误处置」。我会读成同一份病历，两个系统的默认动作不一样。前者需要一个金标准，这篇没有。后者只需要一段提示词，这篇有。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文自己也把这条写进了限制。基线是同一个模型的无人设版本，不是金标准标签，所以所有数字都是固定证据下的倾向偏移，不是正确率的涨跌。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">DEPLOY</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">谁在写那句人设</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最后一节落在部署。论文说系统提示应该像其他临床政策一样被命名、版本化、审计。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句话在工程上很具体。谁写那段人设，谁就定了默认动作。供应商写，科室写，还是写封装层的人顺手加的，结果完全不同。提示换一版，姿势会漂，没人量就没人知道。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文点了一个位置，脚手架最薄的地方偏移最大。快速分诊，夜班，病历收尾，环境记录。这些环节没有团队讨论，没有上级复核，一句提示词的作用最大。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这也解释了为什么上监控总是慢半拍。监控看的是输出，偏移发生在输出之前。等日志里看到是率从 42.8 变成 46.4，那句话已经写了三个月。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的收尾句是 when you deploy a clinical LLM, you are not only deploying knowledge. You are deploying a stance。翻成中文有点绕，意思很清楚，交出去的东西里，除了知识，还有一套姿势。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文对「哪个立场才是对的」这个问题，给了一个拒绝回答的理由。它说这个问题会塌回一个假设，存在一个浮在实践之上的正确姿态。真实的医学活在权衡里，自主与家长主义，干预与克制，个体获益与资源上限。这篇论文不解决这些权衡，它只证明模型仅凭措辞就会选边。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我同意这个克制。选边本身没法用实验解决，可谁在选边必须写进部署文档。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">被量出来的稳定，可能只是没有阈值</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界也要说清楚。决策被压成二值，一次定生死，没有工具，没有检索，没有追问，一半语料是模拟的，全程没有金标准。论文自己说这个幅度是地板估计，真实的团队复核、上级签字、科室规范会把它稀释掉。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要带走一件可执行的事，就把系统提示当配置文件。给它编号，给它 changelog，给它一组固定的小测。测的不是它答得对不对，是它换了一版之后，同一个问题的答案挪了几个点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这组小测做起来不难。五十份固定的病历，五种域各配一道二值题，每次改提示都跑一遍，记下是率。一个下午就能建起来，之后每次改动都有对照。绝大多数机构连这一步都没有，只是把提示改完看一眼样例觉得还行。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">一个科室连这个都量不出来，谈监督就还早。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 npj Health Systems（Nature Portfolio 旗下）第 3 卷 106 号（2026 年 11 月 14 日在线）Personas shift clinical action thresholds in large language models，Eyal Klang 等，DOI 10.1038/s44401-026-00121-z，开放获取。图 1 至图 3 截自原文，表 1 按原文数据重排，两张公式图按原文定义重排。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

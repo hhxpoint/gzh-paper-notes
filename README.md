@@ -1,0 +1,46 @@
+# 顶会顶刊精读
+
+每天上午十一点，从 NeurIPS / ICML / ICLR / CVPR / ACL / EMNLP / AAAI 的获奖论文，或 Nature / Science / JMLR / TPAMI 的重要论文里选一篇精读，产出一篇中文文章。
+
+仓库里每篇文章一个目录，包含：
+
+- `index.html`，公众号版式的阅读页，图片全部本地化
+- `article.pdf`，可直接预览和下载
+- `cover.png`，封面
+- `assets/`，正文配图与公式图
+- `meta.json`，日期、来源、判断等元数据
+
+打开仓库首页 `index.html` 可以浏览全部文章。GitHub 仓库里的 PDF 点击即预览，不需要外链。
+
+## 文章列表
+
+| 日期 | 文章 | 阅读 |
+| --- | --- | --- |
+| 2026-12-10 | [NeurIPS 2026 最佳论文 | 对齐删掉题代码反涨十分](articles/2026-12-10-nemotron-cascade/index.html) | [PDF](articles/2026-12-10-nemotron-cascade/article.pdf) |
+| 2026-12-03 | [NeurIPS 2026 前缀权重 | 同一个期望长度两种命运](articles/2026-12-03-dpace/index.html) | [PDF](articles/2026-12-03-dpace/article.pdf) |
+| 2026-12-02 | [Nature MI | 可优化的多样性不是意义](articles/2026-12-02-semantic-collapse/index.html) | [PDF](articles/2026-12-02-semantic-collapse/article.pdf) |
+| 2026-12-01 | [Nature MI | 抗噪与容量是一根旋钮的两端](articles/2026-12-01-noise-scaling/index.html) | [PDF](articles/2026-12-01-noise-scaling/article.pdf) |
+| 2026-11-30 | [Nature 子刊 | 把性质从输入挪到奖励](articles/2026-11-30-inverse-design/index.html) | [PDF](articles/2026-11-30-inverse-design/article.pdf) |
+| 2026-11-29 | [Nature MI | 长上下文的钱花在缓冲](articles/2026-11-29-dual-memory/index.html) | [PDF](articles/2026-11-29-dual-memory/article.pdf) |
+| 2026-11-28 | [npj Health Systems | 提示词是政策层](articles/2026-11-28-persona/index.html) | [PDF](articles/2026-11-28-persona/article.pdf) |
+| 2026-11-27 | [Nature | 字节模型输在起跑线](articles/2026-11-27-byte/index.html) | [PDF](articles/2026-11-27-byte/article.pdf) |
+| 2026-11-26 | [Nature 子刊 | 多模态对齐只取到线性冗余](articles/2026-11-26-synergy/index.html) | [PDF](articles/2026-11-26-synergy/article.pdf) |
+| 2026-11-25 | [Nature 子刊 | 复现性由地形几何决定](articles/2026-11-25-fractal-basin/index.html) | [PDF](articles/2026-11-25-fractal-basin/article.pdf) |
+| 2026-11-24 | [EMNLP 最佳论文 | 线性注意力输在读取这一步](articles/2026-11-24-ccq/index.html) | [PDF](articles/2026-11-24-ccq/article.pdf) |
+| 2026-11-23 | [ICML 2026 杰出论文 | 自由度是陷阱](articles/2026-11-23-icml2026/index.html) | [PDF](articles/2026-11-23-icml2026/article.pdf) |
+| 2026-11-21 | [Anthropic × 黎曼猜想 | 三把尺子量同一件事](articles/2026-11-21-riemann/index.html) | [PDF](articles/2026-11-21-riemann/article.pdf) |
+| 2026-11-20 | [ICLR 2026 最佳论文 | 当评测本身成为前沿](articles/2026-11-20-iclr2026/index.html) | [PDF](articles/2026-11-20-iclr2026/article.pdf) |
+| 2026-11-18 | [RSI 递归自我改进 | 评测器是瓶颈](articles/2026-11-18-rsi/index.html) | [PDF](articles/2026-11-18-rsi/article.pdf) |
+| 2026-11-17 | [D4RT | 几何先验决定三维重建上限](articles/2026-11-17-d4rt/index.html) | [PDF](articles/2026-11-17-d4rt/article.pdf) |
+
+## 自动更新
+
+每日流程由本机自动化任务驱动。文章完稿并通过质检后，运行
+
+```bash
+python sync_gzh_to_github.py --push
+```
+
+脚本会重建全部分篇目录，补上当天新文章，生成首页，并提交到 main 分支。新文章入库只需要在脚本顶部的 `ARTICLES` 列表加一行。
+
+工作手册见 [`playbook/GZH_PLAYBOOK.md`](playbook/GZH_PLAYBOOK.md)，里面记录了去重清单、调研与写作规范、图表公式规范、质检清单，以及持续更新的经验账本。

@@ -1,0 +1,163 @@
+<title>Nature MI | 抗噪与容量是一根旋钮的两端</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">深度学习被当成一台去噪机器，可在这两千多个模型上，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">没有一台跑出像样的抗噪区</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">十一月二十六日，Nature Machine Intelligence 上线一篇论文，标题直译是《细胞表示学习的测量噪声标度律》。第一作者 Gokul Gowri 挂 MIT 的信息与决策系统实验室，通讯作者 Allon Klein 在哈佛医学院系统生物学系，另有三位作者来自一家叫 Cellular Intelligence 的公司。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">他们做的事听起来不像一篇顶刊。拿一批已经测好的单细胞数据，按比例把每个细胞的转录本抽稀，从几千条一路压到十条，中间取十个档次。每一档重新训一个模型，再用同一把尺子量，训出来的表示里还剩多少关于外部世界的信息。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这把尺子是一层互信息。数据里藏着几样训练时看不见的东西。这个细胞在脑片上的空间邻居是谁，它和哪个细胞同源，表面蛋白丰度多少，取自胚胎的第几天。表示学完之后，再估表示与这些信号之间的互信息，单位是比特。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三类数据，五种架构，2,328 个训练好的模型。横轴换成信噪比之后，两百多条曲线落在同一条线上。幂律在这里对不上，换成对数坐标，它才是一条直线。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">看一条曲线怎么把三类数据压成同一个形状</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">看抗噪与容量怎么在一根旋钮上互相让步</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">看还要测多深怎么算成一张预算表</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE THIRD AXIS</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">标度律少一根轴</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">深度学习的资源分配有一套现成说法。数据翻十倍，损失按幂律降一截；参数翻十倍，再降一点；两者怎么配比最省，有经验公式。这套说法从语言模型一路铺到分子、图像、语音，成了实验室写预算时的默认框架。生物学的图谱工程照着它走，单细胞图谱的规模这几年从百万级推到亿级。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">生物数据有一处跟文本不一样。文本可以清洗、去重、人工校对，剩下的错误率很低。测序和显微的噪声来自测量本身。一个细胞里某种 mRNA 可能只有几个拷贝，不少平台的检出率低于一半，深度不够还要再打折。荧光显微镜那边是散粒噪声、散射、离焦光、自发荧光叠在一起。这些噪声不会因为再采一百万张图而变淡。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的第一处工程判断是换指标。过去做标度分析直接看验证集损失，可损失在不同模型之间不可比，同一个模型在不同噪声水平下的损失也不可比。作者改用互信息，理由很干脆，比特是通用单位，不同架构、不同噪声档次的读数可以画在同一张图上。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。上半是流程，一份输入数据先加噪声，噪声强度用信噪比 η 标定，然后训模型、取出表示，最后估表示与辅助信号 Y 之间的互信息。下半是三类数据各自用的辅助信号、样本量、每个细胞的平均 UMI 数与加噪方式。流程中间那一栏是四类辅助信号，空间邻居、克隆邻居、表面蛋白、胚胎期，它们都不来自细胞状态本身的测量结果。小字点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">辅助信号怎么选也有一处讲究。他们没有用细胞类型标签。细胞类型本身是从细胞状态聚出来的，拿一个由某种表示注释出来的标签去评价另一种表示，等于让被评价者参与出题，同一个嵌入算出来的标签对它天然偏高。四类信号因此都取自细胞状态之外，空间位置、克隆来源、表面蛋白、胚胎期。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换指标要付代价。互信息估计器本身有偏，样本少时偏得更厉害。它也只在一个给定的辅助信号上成立，换信号换读数。这些限制作者写在方法里，同时给了一个对照，互信息与线性探针的结果平均 Kendall 秩相关 0.71。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先验证尺子是准的。细胞数量那一轴，过去的工作已经知道是饱和幂律，他们复现出来了，一百二十个模型的平均拟合决定系数是 0.90。这一步是校准，说明新尺子没有把已知的规律弄丢。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">然后把深度往下压。曲线换了形状。所有模型都是 S 形，先是一段平台，再往下滑，最后趋平。平台段普遍很短，短到在原始数据的深度附近就已经开始往下弯。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的原话是，没有任何模型或数据集表现出大段的抗噪区间。这句话针对的是一个流传很广的说法，深度网络是强大的去噪器。至少在细胞表示这件事上，这个说法没有兑现。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">S 形有一个现成的解释模板，通信里的高斯信道。作者在 Box 1 里把潜在状态、观测、表示写成三层高斯变量，信号先加一层与它无关的扰动，再按信噪比放大，最后叠上单位方差的白噪声。这个设定下互信息有闭式解。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:316px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">式子只有两个参数。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 是测量无噪声时能拿到的信息上限，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 是模型的噪声尺度，含义是信噪比走到这个位置，测量再灵敏也只能多拿半比特。转录组那边，泊松统计把信噪比和 UMI 数绑在一起，信噪比正比于每个细胞的 UMI 数，于是 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 的单位正好是每细胞多少条 UMI。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两个参数各管一件事。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 管天花板，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 管拐弯的位置。说一个模型抗噪，指的是它的 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 低，曲线更早抬头。说它容量大，指的是 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 高，平台更高。图上这是两个方向，谁也替代不了谁。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">四个数据集的规模跨了近五个数量级。空间那张脑片七万个细胞，克隆追踪十万个，CITE-seq 十万个，小鼠胚胎发育那张一千万个。一条曲线同时描述这四份数据，说明噪声这一轴的作用不随样本量走。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把两百条转录组曲线按各自的这两个参数归一化，再叠在一张图上。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2e 原图。横轴是把信噪比按两个参数折算之后的无量纲量，纵轴是归一化后的信息，虚线是理论曲线。两百条转录组曲线加三十三条图像与序列曲线，底下是 2,328 个模型，拟合优度 0.967。七种颜色对应七类任务，蛋白、克隆、时序、空间、Caltech101、Tissue MNIST、刺突序列。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一步的说服力要打个折。每条曲线归一化之前都用两个自由参数去拟合，两个自由度足以把不少形状拉直。更硬的地方在别处，这两百多条曲线的原始形状确实都是 S 形，而 S 形在幂律框架里解释不了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">回到开头那个三句话的问题。默认假设是深度网络能把噪声吃掉，样本量能补偿数据质量。证据是两千多个模型在同一条对数曲线上排队，没有一个大段平台。含义是标度律的账本上少了一栏，这一栏叫测量精度。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE TRADE-OFF</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">抗噪与容量一根旋钮</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文在图 2f 上把两个参数摊成散点，横轴噪声敏感度，纵轴容量。规律很干脆。作者写道，他们测过的模型里，没有任何一个能在同一个任务上同时拿下最低噪声敏感度与最高容量。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">具体到数字。Geneformer 最抗噪，四个任务上都在一千条 UMI 以内就摸到平台以下半比特。PCA 的 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf=""> 是它的 2.5 到 12.8 倍，线性方法没有去噪能力，这一点符合预期。容量那边反过来，Geneformer 的 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 比 scVI 低 0.4 到 1.4 比特，作者说这差不多是把能捕捉的信号复杂度减了一半。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个折扣不是在无噪声的理想情形下才出现。在数据集本身的深度上就已经如此。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2c 原图，截了时序与空间两个面板。横轴是每个细胞的 UMI 数，对数刻度。纵轴是互信息。黄色 scVI 的平台最高，红色 Geneformer 抬头早但平台低，淡紫 STATE 居中，深蓝 PCA 与青色随机投影一直没抬起来。右图空间任务里，曲线到一千条 UMI 还没出现明显拐点，这正是第三章要算的那笔账。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">参数规模这一层要小心。三个模型的参数量分别是 130 万到 1.168 亿、190 万到 1350 万、540 万，作者在正文里提醒，不同家族的参数量不能直接比。他们的比较都锁在同一份数据、同一个任务、同一套切分上，只让架构变。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">为什么抗噪的那位容量低，论文给了一个机制上的猜测。噪声一大，Geneformer 的验证损失更早到最低点，早停触发得早，能优化的步数就少。它倾向于先把最粗的结构拟合住，细的结构当成噪声扔掉。补充图里能看到早停位置随噪声水平前移。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">校勘学里有一句老话，善本难得。一部书传下来十几个版本，抄得最仔细的那位抄工，往往只抄正文骨干，异文、夹注、行间小字全省了；收得最全的本子，错字也最多。所以校勘学家不指望找到一个完美版本，他们做对校，把几个版本的差异摆在一起，反推原貌。模型这边的逻辑一样。抗噪的那位把细节当噪声扔了，容量大的那位把噪声也一起记了下来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里有一条推论，论文没有写出来。这两项的兑换率不一样。把测量精度往上推，所有曲线都收敛到自己那条 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 的平台上，那时候比的才是容量，容量高的赢。而加细胞不会挪动 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">η̄</span><span leaf="">，抗噪是模型的属性，数据再多也改不了它。所以在预算固定的项目里，先量清楚数据有多吵，再决定要不要那个容量大的模型。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条推论有个前提，得能改测量。改不了的话，抗噪就是唯一的选择。空间转录组那个任务就是这种情况。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个细节值得记。这条定律不是只有大模型才守。补充材料把 Geneformer 从 71 万参数一路训到 5480 万参数，规律不变，只是两个参数各自移动。STATE 换超参、换微调方式，规律也不变。模拟的批次效应同样遵守，只是批次效应会把有效信噪比压低，压多少取决于校正做得好不好。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一条对做基准的人有用。批次效应一直是件麻烦事，通常只能事后看聚类有没有混在一起。现在它有了一个可以换算的量。校正得差，有效信噪比掉，掉多少能直接读出来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">举个具体的选择。手里有一批每细胞 2500 条 UMI 的胚胎数据，任务是从表示里读发育阶段。时序任务上 Geneformer 的九成深度是 2572 条，实际 2500 条，几乎正好压在线上；scVI 要 2815 条，只差一成。这种局面选容量大的 scVI，多出来那点深度要求值得付。换成空间任务，367 条对 5000 条，局面反过来，先选抗噪的，再谈容量。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE BUDGET</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">还要测多深</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把式子反过来解，得到的是另一个问题的答案。给定想要的互信息，需要多高的信噪比。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:214px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">转录组里信噪比正比于每个细胞的 UMI 数，所以这个式子直接给出测序深度。把目标定在 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf=""> 的九成，就得到论文里的 UMI90，每细胞要测多少条。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 1</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">空间信息任务，五个模型各要测多深</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">模型</span><span style="flex:1;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;text-align:right;" leaf="">九成所需 UMI</span><span style="width:92px;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">是实际的几倍</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:104px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">随机投影</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;white-space:nowrap;" leaf="">1,340</span><span style="width:92px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;white-space:nowrap;" leaf="">3.7</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:104px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Geneformer</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">2,212</span><span style="width:92px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">6.0</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:104px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">scVI</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#27272A;font-weight:600;white-space:nowrap;" leaf="">5,000</span><span style="width:92px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#27272A;font-weight:600;white-space:nowrap;" leaf="">13.6</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:104px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">STATE</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">9,748</span><span style="width:92px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">26.6</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:104px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">PCA</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#27272A;font-weight:600;white-space:nowrap;" leaf="">32,107</span><span style="width:92px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#27272A;font-weight:600;white-space:nowrap;" leaf="">87.5</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法先看倍数列。倍数是九成所需深度除以实际深度 367 条。同一个任务里，模型对测量精度的要求差出两个数量级。随机投影的倍率最小，它的容量也最低，这个反例正文会说。数据来自补充材料表 8，倍数按 367 条重算。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">表里最刺眼的一行是 scVI。空间信息这个任务，数据集每个细胞只有 367 条 UMI，要 5000 条才能拿到九成信息，差十三倍多。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">随机投影的倍率最小，3.7 倍，看着最省。这是这个指标的一个陷阱。UMI90 的分母是模型自己的 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i><sub>max</sub></span><span leaf="">，天花板矮的模型，九成当然容易到。同一个任务上随机投影的容量最低，把它那个 3.7 倍当优点读就错了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">另外三个任务方向一致。蛋白丰度实际 8100 条，scVI 要 44958 条，差五倍半。克隆信息实际 2580 条，要 5073 条，差约一倍。时序实际 2500 条，要 2815 条，基本到线。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">合起来说明一件事。细胞数量这一轴，饱和点大多在一万以内，现有数据集的规模早就越过去了。深度这一轴，好几个任务还欠着账，欠得最多的是空间。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文因此说，下一代图谱的改进方向可能不在细胞数，而在每个细胞的测量质量。这句话在预算表上能落地。把深度从 367 提到 5000 是十三倍成本，把细胞数从七万提到九十一万也是十三倍成本。前者能把空间任务推到九成，后者只在一条已经饱和的曲线上往右挪一点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">图像那边有个类似阈值。按像素块下采样，拐点大约在有效分辨率 15 乘 15 像素的位置。再往下压，标签信息掉 0.15 比特，约一成。足细胞这一类掉得更快，它的识别依赖高分辨率的细节。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">蛋白序列是另一个极端。替换率到千分之一，互信息还稳着不动。现代测序用多条读段做共识校正之后，错误率远低于这个量级。DNA 与蛋白的语言模型基本可以无视测量噪声，这也解释了它们为什么能一路 scaling 下去，它们的瓶颈在别处。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">图像那边还有一组拟合数字可以对照。Caltech101 的五分类，曲线拟合优度 0.984；肾脏皮质的八分类，0.979。两个数据集、两种加噪方式、十个二分类子任务，公式的形状都没变。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界要写清楚。图像与序列那边，信噪比由人为注入的噪声强度定义，并没有从数据里独立测出来。所以这两个阈值只能当保守下界，真实敏感度只会更宽松。转录组不同，信噪比与 UMI 的关系由泊松统计给出，可以直接测。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">给自己的数据估一遍也不难。把同一批样本按比例抽稀，训三到五个模型，拟合两个参数，就能读出还差多少倍。麻烦在于要重训。作者提到一个省事的替代，微调预训练模型也能复现这条定律，成本低一个数量级。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">所以数据集的预算表该按信息量编，不按细胞数编。现在的图谱项目按细胞数报进度，按细胞数写标书，因为细胞数好数。信息量不好数，但要算也能算，一条曲线两个参数，拟合一次就够。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">PRICE</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">噪声的价格</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇论文没有提出新模型，没有刷榜，没有一个结构进实验室。它做的事是给一个长期靠手感判断的东西装了一把刻度。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">刻度能用的地方不止生物。凡是测量受限的领域都成立，材料表征、气象观测、遥感、临床检验，数据里带着物理下限的地方，这套算法都能搬。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界写在这里。这个定律在标量高斯信道上精确，在高维生物数据上拟合得出奇地好，作者自己说不知道为什么。原因不清楚意味着外推要小心。曲线塌缩用了两个自由参数，塌缩得漂亮本身不能当证据。只测了五种架构、四类任务。噪声与样本量是分开处理的，没有联合定律，模型尺寸与算力也没进公式。互信息估计器有偏。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这些都不影响那句最朴素的结论。噪声有价格，而且是对数定价。降一个数量级的噪声，买回来固定的一截信息，跟你现在有多少细胞无关。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">数据集的预算表上，第一行该是每个细胞测多深，第二行才是测多少个</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">反过来也成立。如果你手里的数据已经测得很浅，再堆样本量，只会在一条饱和曲线的平台上往右挪。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一层用处跟数据库有关。公共图谱现在会记录样本量与测序平台，很少系统记录每个细胞的深度分布。有了这条定律，一个库能支撑什么任务、撑不住什么任务，可以事先算出来，不必等别人训完模型才发现深度不够。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句话对每一个用模型做判断的行业都成立，只是分母不一样。生物那边分母是 UMI，影像那边是像素，临床那边可能是每一次检验的精度。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 Nature Machine Intelligence 第 8 卷（2026 年 11 月，1802 至 1811 页）A measurement noise scaling law for cellular representation learning，Gokul Gowri、Igor Sadalski、Dan Raviv、Peng Yin、Jonathan Rosenfeld、Allon Klein，DOI 10.1038/s42256-026-01332-7，2026 年 11 月 26 日在线，开放获取。正文数字与引语按原文逐条核对，图 1、图 2c、图 2e 截自原文，两个公式按原文式 1 与补充材料式 9 重排，表格按补充材料表 8 重算倍数。封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

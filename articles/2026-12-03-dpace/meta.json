@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-03",
+  "slug": "dpace",
+  "title": "NeurIPS 2026 前缀权重 | 同一个期望长度两种命运",
+  "source": "NeurIPS 2026",
+  "judgment": "当权重用是增益，当损失用崩到 0.77 倍",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 6274
+}

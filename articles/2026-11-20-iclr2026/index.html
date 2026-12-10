@@ -1,0 +1,138 @@
+<title>ICLR 2026 最佳论文 | 当评测本身成为前沿</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">我们默认，模型能力的边界由它能做什么决定。ICLR 2026 的三篇获奖工作给出了另一个答案。决定边界的，是我们有没有</span><span style="border-bottom:2px solid #52525B;"><span leaf="">量对</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">2026 年 4 月，里约热内卢，19797 篇投稿，比上一年涨了七成，录取率 28.18%，三年最低。程序委员会从 36 篇长名单里挑出 5 篇短名单，最后给了两个杰出论文、一个荣誉提名。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三篇放在一起看，有个共同点很扎眼。它们都没有把模型做得更大，都在指出我们量错了地方。一篇一张实验图都没有，全是定理。一篇只做了一件事，把完整的指令拆成几段分次给出。一篇只改了一个优化器里的多项式逼近。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">评委会的理由里，「概念信息」和「实验设计」这两个词反复出现。不是参数量，不是榜单分数。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三个数字先摆在这里。第一个是双指数，Transformer 描述同一族语言，比有限自动机简洁双指数倍。第二个是 39%，主流大模型在多轮对话里平均掉这么多。第三个是 112%，问题不在能力掉了多少，而在不可靠性涨了多少。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">表达能力是个不完备的坐标</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">39% 的下降里，能力和可靠性分家了</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">把奖给「重新定义问题」的领域，缺的是什么</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">CONCEPT</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">表达能力是个不完备的坐标</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">过去十年，衡量一个架构强不强，标准问法是「它能表达什么」。Transformer 能表示正则语言，RNN 也能，于是有人得出结论说两者差不多。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇论文说这个问法漏了一半。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">同样能表示，还有一个问题没问，用多少符号能描述出来。这个量在逻辑和自动机理论里有个老名字，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">简洁性</span></span><span leaf="">。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结论很硬。固定精度的 Transformer 比线性时序逻辑和 RNN 指数级更简洁，比有限自动机双指数级更简洁。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">翻译一下。存在一族语言，多项式大小的 Transformer 就能描述，但最小的等价 LTL 公式或 RNN 是指数大小，最小的等价自动机是双指数大小。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">双指数是什么概念。自动机的规模随输入长度 n 冲到 2 的 2 的 n 次方，而 Transformer 只需要多项式。这不是省一点参数，是两种东西在描述效率上根本不在一个层级。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">代价也跟着来了。论文顺手证明了一个副产品，验证 Transformer 的性质是 EXPSPACE-complete，指数空间完全。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">说人话。想用形式化方法证明一个 Transformer 满足某条性质，计算上不可行。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这两件事是一体的。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">越紧凑的表示，越难被验证</span></span><span leaf="">。你能证明一个小自动机的性质，却没法证明一个等价的、小得多的 Transformer 的性质。这条对做 AI 安全的人是一盆冷水，形式化验证这条路，从一开始就被架构的表达效率卡住了。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">EXPERIMENT</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">39% 的下降里，能力和可靠性分家了</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">另一篇论文做了件很朴素的事。现有 benchmark 几乎都是单轮，指令一次给全。真实用户不是这样，需求是逐步补充的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">于是他们把一条完整指令拆成若干片段，每轮只给一片，这个操作叫 sharding。拆的时候用 LLM 抽原子信息单元，改写成脱离上下文的片段，再人工复核。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">然后做了五种对照。FULL 是完整单轮，SHARDED 是逐轮揭示，CONCAT 把所有片段拼回一轮，RECAP 在最后补一次回顾，SNOWBALL 每轮重复全部已知信息。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">CONCAT 是关键设计。它的措辞和 SHARDED 一样，只是合在一轮里。如果模型在 CONCAT 上没事、在 SHARDED 上出事，问题就出在</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">多轮本身</span></span><span leaf="">，不是改写带来的信息损失。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4　蓝色是完整指令，黄色是被拆成的片段。同样的片段，拼回一轮是 CONCAT，逐轮给出是 SHARDED，最后一轮回顾是 RECAP，每轮重复是 SNOWBALL。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果，15 个模型，20 万场模拟对话，6 个生成任务，平均掉 39%。CONCAT 稳定保持在 FULL 的 95% 左右。所有模型，从 Llama-3.1-8B 到 Gemini 2.5 Pro，无一例外。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">扎人的地方在分解。他们把分数拆成两个量。Aptitude 取重复运行的第 90 百分位，回答「最好情况能到哪」。Unreliability 取第 90 和第 10 百分位的差距，回答「同一道题能有多飘」。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果是，Aptitude 只降了 15%，Unreliability 涨了 112%。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">模型没有变笨，它变得不可预测了</span></span><span leaf="">。同一道题，这次 65 分，下次 35 分，用户没办法知道哪一次能信。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1　纵轴是能力，横轴是不可靠性。15 个模型全部从左上角滑到右下角，Aptitude 降 15%，Unreliability 涨 112%。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这解释了一个很多人都有的体感。聊久了觉得模型变傻，可一跑 benchmark 又是高分。因为 benchmark 测的是上限，真实使用撞的是方差。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">四种失败模式，每一种都在放大这个方差。模型会在第一轮就急着给最终答案，哪怕信息还没给全，训练让它倾向于回答而不是追问。一旦某个错误答案进了上下文，后面的轮次会在这个错误上打补丁，最终答案比单轮长 20% 到 300%，越长越偏。中间轮最容易被忽略，在一项摘要任务里，第一轮给出的文档被引用了 96% 的时间，中间几轮几乎是透明的。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 6　左侧是 Aptitude 与 Unreliability 的定义，中间是 15 个模型在 Full、Concat、Sharded 三档下的逐个对比，右侧是随片段数增加的变化。每一行都在退化。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">补救手段基本失效。温度调到 0，多轮不可靠性还剩约 30%。在系统提示里加一句「对话可能不完整」，只提升约 1 个百分点。RECAP 和 SNOWBALL 能捞回来一些，但仍然到不了单轮水平。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">唯一没有退化的是文档翻译，因为每一轮都是独立子任务，不需要全局信息。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">任务可拆，多轮没事。任务不可拆、需要全局视野，多轮就垮</span></span><span leaf="">。</span></p></section>
+<section style="background:#FAFAFA;border-top:2px solid #27272A;padding:18px 22px;margin:0 10px 24px;">
+  <p style="font-size:11px;color:#A1A1AA;margin:0 0 10px;letter-spacing:2px;font-weight:500;"><span leaf="">NOTE</span></p>
+  <p style="font-size:14px;color:#52525B;margin:0;line-height:1.8;"><span leaf="">三个口径要澄清。第一，39% 是六个任务上的平均相对下降，论文首页插图的图注写的是 35%，差异来自聚合方式，正文摘要以 39% 为准。第二，Aptitude 降 15%、Unreliability 涨 112% 是在全部模型上取的平均。第三，测试的模型版本截至 2025 年 5 月，评委会也承认这一点，但认为方法和结论对更新的模型依然成立。</span></p>
+</section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">JUDGEMENT</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">把奖给「重新定义问题」的领域，缺的是什么</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">评委会清楚这两篇都有软肋。Transformer 那篇，官方原话是 notwithstanding critiques，尽管存在批评，固定精度、特定形式的理论假设跟真实模型有距离。多轮那篇，官方也写了 concerns were discussed around the use of dated models，用到的模型版本偏旧。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">但还是给了奖。理由指向同一处，它们改的不是答案，是问题的提法。解出一道题，和指出我们一直在解错题，不在一个量级。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">荣誉提名那篇是同一个模式。Muon 优化器里的极分解，业界靠调参逼近，这篇用逼近理论直接算出最优多项式，还专门考虑了 GPU 上的低精度算术。官方评语很实在，empirical improvements were at times modest，经验提升有时有限，给奖是因为方法。从「调出好结果」到「证明这是最优」，还是同一个位移。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">然后是最有意思的部分。这场会议自己，正在被同一类问题击中。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">19797 篇投稿，比上一年涨七成。2025 年 11 月 27 日，有人利用 OpenReview 的接口抓取并公开了约 45% 论文的作者、审稿人和领域主席身份，随后出现串通、威胁和骚扰。程序委员会重置了全部评分，冻结讨论，重新分配领域主席。审稿这一侧，有研究者用检测工具扫了 75800 多条公开审稿意见，约 21% 高度疑似完全由 AI 生成。程序委员会跑了两个独立检测器，只对双双命中的条目启动调查，也承认检测器假阳性不低，而非母语作者用 LLM 润色英文不该被惩罚。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Max Welling 在主题演讲里问了一句，我们是奖励奇怪的新范式想法，还是聚焦工程、规模和大数字。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里有个不太舒服的巧合。评委会用一批可能被 AI 污染过的审稿意见，评出了一篇说「AI 在真实多轮交互中不可靠」的论文，给了最高奖。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这不是笑话。它说明可靠性问题不属于模型，属于任何把判断外包给自动化的流程。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">你用什么量，就会得到什么</span></span><span leaf="">。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">CLOSING</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">三次坐标修正</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">能表达，不等于能验证。能回答，不等于能可靠回答。能调好，不等于最优。再加上会议自己撞上的那一条，能评审，不等于评审可信。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">2026 年的 ICLR 把最高奖给了一群重新画坐标轴的人。这个选择本身就是信号。当模型能力的增长开始依赖评测的准确性，评测就从后台走到了前台。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">下一个突破，也许不在模型里，在尺子上。</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">三篇论文分别是 Transformers are Inherently Succinct（arXiv 2510.19315）、LLMs Get Lost In Multi-Turn Conversation（arXiv 2505.06120）、The Polar Express（OpenReview yRtgZ1K8hO）。图表均截自原文。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

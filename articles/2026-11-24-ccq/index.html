@@ -1,0 +1,197 @@
+<title>EMNLP 最佳论文 | 线性注意力输在读取这一步</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">线性注意力追不上 softmax，大家默认是记忆不够大。EMNLP 2026 的最佳论文把目光挪到读取那一步，看见了另一种失效，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">记忆被自己的回声淹没</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">十月二十四日到二十九日，EMNLP 2026 在布达佩斯开完。十一月六日，组委会公布获奖名单，Best Paper 只有两篇，另一篇讲人和模型在提问场景里怎么组织回答。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">其中一篇叫 </span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">Don’t Read Everything</span><span leaf="">。作者是南洋理工的 Dong Le、新加坡国立的 Thong Nguyen、VinUni 的 Cong-Duy Nguyen，通讯作者是南洋理工的 Luu Anh Tuan。论文讲线性注意力，也就是那些把全部历史压成一个固定大小矩阵的语言模型。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个题目本身是一句判断。不要什么都读。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">线性注意力一直被视为省算力的妥协方案。它把注意力的成本从平方压到线性，代价是在长文检索上打不过 softmax。过去几年，改进几乎全在写入那一侧，怎么把新信息写进记忆，怎么让旧信息过期。这篇论文换了一侧，只在读取时把查询动一下。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">改动很小，效果很硬。1.3B 的 GLA，在 4K 单针检索上，准确率从 47.8 涨到 96.8。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">十年改进都改在同一个地方</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">那个除法有一个形状</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">修好读取要付的账单</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">WRITE SIDE</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">十年改进都改在同一个地方</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先把线性注意力的读写成两行。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/" style="width:380px;max-width:100%;height:auto;display:inline-block;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">S 是一个 </span><span leaf=""><i>d</i><sub>v</sub></span><span leaf=""> 乘 </span><span leaf=""><i>d</i><sub>k</sub></span><span leaf=""> 的矩阵。每来一个新位置，把它的键和值做成一个外积加进去。读的时候，用当前查询乘一下这个矩阵。整个读取只有一次矩阵向量乘，缓存大小固定，不随文本长度增长。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">问题出在这个加号上。每一次写入都是平等的叠加。一段话里出现一千次「的」，这个方向的键就会在 S 里堆出很高的分量。等到要找那根针，查询乘上去，输出的向量里大部分是这个背景。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文摘要里的原话很直接，every past key contributes additively to the output, so useful targets are diluted by the bulk of stored vectors。每个过去的键都以加法方式贡献输出，有用的目标被存储向量的主体稀释。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">过去几年所有改进，都在动这一个加法。GLA 加了数据依赖的门控，让状态自己决定忘掉什么。DeltaNet 把加法换成覆写，写入新键时先把最接近的旧键擦掉一点。Hedgehog 学一个特征映射，让内积更接近 softmax 的指数。Mamba 系列把衰减做成选择性状态空间。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这些方法有一个共同点。它们都在决定什么该留在记忆里。没有人在决定，读的时候该把注意力放多重。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这件事有点像信息在媒体里的传播。一份通稿发出来，十家媒体转载，措辞几乎一致。你在搜索引擎里按出现次数排序，排在前面的全是这份通稿的回声。信息量并没有因为十次出现变成十倍，但在一个按加法累加的索引里，它确实占了十份权重。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">线性注意力的记忆就是这样一份按加法累加的索引。越常见的东西权重越高，越独特的东西越容易被压住。检索任务要找的，恰恰是独特的那一个。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文把这一点说得比转述清楚。它说线性注意力丢掉的东西有一个名字，competition，竞争。softmax 里所有键在争抢同一份概率质量，一个键拿得多，别的就少。线性注意力的读取里没有这个机制，每个键按自己的分量加进去，谁也不挤谁。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">举一个具体的场景。同一段长文里，「项目代号」出现两次，两次的键几乎一样，值不一样。softmax 的查询会和更相关的那个键对齐，分布是尖的。线性注意力的查询乘上去，两次出现被平均在一起，再加上周围几千个键的背景。模型看到的是一团糊住的记忆。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里面有件事值得分清。两个几乎相同的键本来就该共用一个方向，这不叫容量不够。差别在于，softmax 有办法在读取的一瞬间把权重压到少数几个位置上，线性注意力没有这个动作。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文在相关工作里提到 Hopfield 网络的视角。线性注意力的写入是一条 Hebbian 规则，容量有上限，超过之后回忆会退化成平均。这个视角解释了朴素线性注意力为什么在长文里差，但它把病灶定位在容量，给出的处方是加大状态或者换写入规则。这篇论文的处方是另一条。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">容量假说有一个可以检验的推论。如果问题真的出在装不下，那把状态的头维度做大，检索成绩应该同比例改善。这篇论文没有做这组对照。它换了个办法，直接去看键在空间里怎么分布。这个选择本身值得记一笔，对照实验要重新训练一排模型，几何诊断只要跑一次前向。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个说法值得停一下。大家习惯说线性注意力是 softmax 的低秩近似，误差在表达能力上。这篇论文把误差说得更具体，落在归一化带来的竞争上。两种说法的区别有点实际意义。前一种会让你去加大状态维度，后一种会让你去改读取。过去十年，行业选了前者。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文也承认，重建那个归一化项要对全部历史求和，代价等于把线性注意力变回平方复杂度。所以它没有再设计一个写入规则，而是问了一个更小的问题。那个归一化项的形状，能不能单独拿出来用。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">GEOMETRY</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">那个除法有一个形状</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">softmax 可以拆成两个因子。一个是键和查询的内积，负责打分。另一个是 log 域的归一化项，通常叫 log-partition，负责把一排分数压成一个概率分布。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">线性注意力保留了第一个，丢掉了第二个。丢掉的理由很实际，第二个因子要对所有历史位置求和。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的做法是，不算它的值，只算它的曲率。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把 log-partition 在查询等于零的位置做二阶泰勒展开。常数项和一次项对所有键是一样的，不改变排序，可以不管。二次项里冒出来一个矩阵，是历史键的经验协方差，记作 Σ。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个恒等式不算新。指数族分布里，log-partition 的 Hessian 等于充分统计量的协方差，这是教科书结论。论文自己引了 Wainwright 和 Jordan 2008。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">所以这篇论文的理论部分要打个折。它做的是翻译，把一条统计学的老结论，翻译成一个能塞进线性递推的算子。翻译得好，本身就值一个最佳论文。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">具体做法只有一行。先把查询缩一下，再乘状态。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/" style="width:300px;max-width:100%;height:auto;display:inline-block;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把上面这几步画成一张图，就是下面这样。三条横流分别对应写入、统计、读取。灰色的那一行是原论文的骨干，绿色的三块是这篇论文加的东西。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">依据论文式 9、式 10 与附录 B 的递推写法重绘，非论文原图。怎么看这张图，最上面一行是写入，键和值按原有规则更新状态 S，论文一行没碰。中间一行单独维护键的均值和二阶矩，相减得到协方差 Σ，注意它没有跟着门控衰减。最下面一行是这次改动的全部内容，查询先算出自己的门 λ，再减去 λΣq，得到干净的查询，然后才去乘 S。右侧那条灰线说明 S 仍然是原封不动地参与最后一次乘法，绿线说明 Σ 只进查询、不进状态。这就是 CCQ 能直接接到任何线性注意力骨干上的原因。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">λ 是一个用查询自己算出来的门，取值在零到一之间，决定这次收缩多狠。Σ 是运行中的键协方差，可以和状态用同一套递推维护，每个头多一个 </span><span leaf=""><i>d</i><sub>k</sub></span><span leaf=""> 乘 </span><span leaf=""><i>d</i><sub>k</sub></span><span leaf=""> 的矩阵和一个向量。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">为什么是减。因为 Σq 指向记忆里最拥挤的方向。减掉它，等于把查询从人群里往外挪一点，让它去指那些没人站的地方。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">二阶这个选择也有讲究。一阶项是键的均值，对每个键都一样，只造成整体平移，不改变谁排前面。二阶项是唯一能区分键的结构，也是能塞进递推的最高一阶。再往上是三阶，代价指数增长。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套思路在优化里不新鲜。牛顿法用 Hessian 修正梯度方向，自然梯度用 Fisher 信息矩阵修正参数更新。共同点是用曲率把更新量在陡的方向上收一收，在平的方向上放一放。CCQ 把这个动作搬进注意力，参数从权重换成查询，矩阵从 Hessian 换成键的协方差。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">为什么不直接做白化。白化要算 Σ 的逆或者平方根，每个头每一步都算，代价立刻吃掉省下来的算力。一步梯度下降只乘一次 Σ，正好落在能承受的范围里。作者在正文里写明，选这一步梯度下降，是因为它只需要一次矩阵向量乘，还能保住原来的递推写法。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一层稳定性上的考虑。键做了单位范数，λ 被 sigmoid 限在零到一之间，收缩算子的谱落在 1 减 λ 到 1 之间。它只会把某些方向压扁一点，不会把任何方向清零，也不会随序列变长而失控。这个性质在长文里很重要，很多线性注意力变体栽在状态数值随长度漂移上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还给了一个玩具分析，说清什么时候有效。假设协方差被单一方向主导，目标和这个方向的夹角是 α，干扰项是 β。收缩之后，目标和干扰项的间隔多出一项，正比于 β 减 α。换成直白的话，目标越靠外、查询越贴着那个拥挤方向，收益越大。如果目标正好躺在这个方向上，或者查询和这个方向正交，修正就退化成原地不动。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">到这里，一个中文读者大概已经能转述这个故事了。几乎所有转述都停在「降低高方差方向的干扰」。这句话没错，但它漏掉了这套方法最要紧的一层。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把收缩代回打分公式，惩罚项可以写成 </span><span leaf="">k<sub>j</sub><sup>⊤</sup>Σ<sub>t</sub>q<sub>t</sub></span><span leaf="">。再往下化一步，它等于 </span><span leaf="">Cov(k<sub>j</sub><sup>⊤</sup>k, k<sup>⊤</sup>q)</span><span leaf="">，也就是「这个键和典型键的一致性」与「典型键和查询的契合度」之间的协方差。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个等式的意思是，一根针不会因为它常见而被罚。它只有在两件事同时成立时才被罚，一是它跟大部队高度一致，二是大部队正好挡在查询的方向上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">它罚的是回声，不是高频</span></span><span leaf="">。一个反复出现但方向分散的词，受的影响有限。一个和大家挤在同一方向上的键，哪怕只出现几次，也会被压下去。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还是那十家媒体。如果它们各自写各自的角度，索引里的权重是散的，你不会被淹没。如果它们措辞一致，方向重合，这个方向的方差就很高，查询一进来先撞上这一堵墙。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个区分不是文字游戏。它决定了这套方法在什么任务上有效。检索要的是独特且相关的键，这两条正好对应惩罚项的两个条件。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还花了不小篇幅检查这个几何假设成不成立。做法是在一段约一百二十句的填充文本里埋一根针，把每一层抓到的键投影到协方差的前十六个特征方向上，看针和干扰项谁更靠外。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果在两个模型上都是针更靠外。Qwen3-4B 用 softmax，全层平均的差值是负 0.111。一个五百兆的 Gated DeltaNet 用线性注意力，差值是负 0.207，大约两倍。三十六层和二十一层，没有一层出现反例。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1。左图是 softmax 模型 Qwen3-4B，右图是线性注意力模型 Gated DeltaNet 500M。纵轴是针键与干扰键在前十六个特征方向上的投影差，负值表示针更靠外。实线是全层平均，淡带是不同提示词之间的一个标准差，虚线是用针所在那一整句的全部词做对照。两条实线在每一层都在零以下，越靠近输入层差距越大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的 Figure 2 把同一件事摊开成分布，把全部层、全部提示词的键堆在一起画投影值的密度。干扰词形成一条连续分布，真正的针是几根红柱，整体压在干扰词均值的左边。两个模型的平均差值分别是负 0.111 和负 0.207。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者在附录里自己拆了这个结果的一部分，拆得很诚实。最前面几层差值大，但这一部分更像词频效应。一个罕见词在嵌入空间里天然占据一个接近正交的方向，换任何罕见词都一样。真实证据在中间层，那时候键已经和句子上下文混在一起，词频的痕迹淡了，差值仍然是负的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个自我拆台让我对论文的评价高了一点。它没有把最漂亮的数字当成最有力的证据。</span></p></section>
+<section style="background:#FAFAFA;border-top:2px solid #27272A;padding:18px 22px;margin:0 10px 24px;">
+  <p style="font-size:11px;color:#A1A1AA;margin:0 0 10px;letter-spacing:2px;font-weight:500;"><span leaf="">补一句</span></p>
+  <p style="font-size:14px;color:#52525B;margin:0;line-height:1.8;"><span leaf="">作者还写了一句更硬的限定。这个恒等式只在查询等于零处精确，把训练好的查询套进去，是一次几何上的外推，不能声称泰勒余项很小。这句话通常会被综述省略掉。</span></p>
+</section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE BILL</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">修好读取要付的账单</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数字先摆出来。单针、数字、UUID 三种检索，四个长度设置，五个模型放在同一张表里。</span></p></section>
+<section style="margin:2px 10px 34px;">
+<p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 3</span></p>
+<p style="margin:0 0 18px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">四种检索设置下的准确率</span></p>
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;">
+<colgroup><col style="width:32%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup>
+<thead><tr style="border-bottom:0.8px solid #27272A;"><th style="padding:0 0 9px;font-size:10.5px;font-weight:400;color:#6B6B70;letter-spacing:1.1px;text-align:left;"><span leaf="">模型</span></th><th style="padding:0 0 9px;font-size:10.5px;font-weight:400;color:#6B6B70;letter-spacing:1.1px;text-align:right;"><span leaf="">单针 4K</span></th><th style="padding:0 0 9px;font-size:10.5px;font-weight:400;color:#6B6B70;letter-spacing:1.1px;text-align:right;"><span leaf="">单针 8K</span></th><th style="padding:0 0 9px;font-size:10.5px;font-weight:400;color:#6B6B70;letter-spacing:1.1px;text-align:right;"><span leaf="">数字 8K</span></th><th style="padding:0 0 9px;font-size:10.5px;font-weight:400;color:#6B6B70;letter-spacing:1.1px;text-align:right;"><span leaf="">UUID 4K</span></th></tr></thead>
+<tbody><tr><td style="padding:9px 6px 9px 0;font-size:12px;color:#52525B;;letter-spacing:0.2px;"><span leaf="">GLA</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">47.8</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">13.0</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">31.2</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">29.2</span></td></tr><tr><td style="padding:9px 6px 9px 0;font-size:12px;color:#27272A;font-weight:700;;letter-spacing:0.2px;"><span leaf="">CCQ-GLA</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;"><span leaf="">96.8</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;"><span leaf="">42.6</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;"><span leaf="">60.6</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;"><span leaf="">64.8</span></td></tr><tr><td style="padding:9px 6px 9px 0;font-size:12px;color:#52525B;;letter-spacing:0.2px;"><span leaf="">Gated DeltaNet</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">100.0</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">99.8</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">56.6</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">6.0</span></td></tr><tr><td style="padding:9px 6px 9px 0;font-size:12px;color:#27272A;font-weight:700;;letter-spacing:0.2px;"><span leaf="">CCQ-Gated DeltaNet</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;"><span leaf="">100.0</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;"><span leaf="">98.2</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;"><span leaf="">58.4</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#27272A;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;"><span leaf="">46.6</span></td></tr><tr><td style="padding:9px 6px 9px 0;font-size:12px;color:#52525B;;letter-spacing:0.2px;"><span leaf="">Mamba2</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">100.0</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">99.2</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">55.8</span></td><td style="padding:9px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#52525B;text-align:right;font-variant-numeric:tabular-nums;"><span leaf="">27.4</span></td></tr></tbody>
+</table>
+<p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">全部模型 1.3B，同语料同 token 预算，训练长度 4K。数字引自论文 Table 3，单位为百分比。加粗两行为接入 CCQ 后的结果。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">读法是这样。GLA 在 4K 单针上只有 47.8，加上 CCQ 变成 96.8。8K 的数字检索从 31.2 变成 60.6。4K 的 UUID 检索从 29.2 变成 64.8。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Gated DeltaNet 那一行更有意思。它在单针上几乎满分，到了 4K 的 UUID 检索直接掉到 6.0，基本等于瞎猜。加上 CCQ 保住 46.6。两个骨干的失效方式看起来不一样，一个在长距离上衰减掉，一个把彼此相似的键互相覆写掉了。读取侧的修法对两种都有效。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">五百兆那组更极端。GLA 在 1K 之后开始崩，2K 只剩 26.2。CCQ-GLA 在 2K 还有 97.6，4K 剩 56.4，8K 剩 20.6。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">长文外推的曲线也整体下移。模型只在 4K 上训练过，测试一路拉到 20K。六个语料上，两个 CCQ 变体都压在自己的骨干下面，差距随长度拉开。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4。六个子图对应六个长文语料，横轴是推理长度，纵轴是困惑度。紫圆是 Mamba2，红菱形是 GLA，蓝方块是 Gated DeltaNet，绿三角是 CCQ-GLA，橙倒三角是 CCQ-Gated DeltaNet。每个子图里绿线和橙线都在各自骨干的下方，位置越靠下越好。注意纵轴按各自区间缩放，跨子图不能直接比高低。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">LongBench 十四项平均，CCQ-GLA 15.77，比 GLA 的 14.07 高 1.70。同一张表里 Mamba2 是 13.13。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">按这个读，故事很干净。但有几件事得一起说，否则会读出一个不存在的结论。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有一点值得单独拎出来。论文把 GLA-Hedgehog 也放进了对照，那是改内积的那条路线，用一个学出来的特征映射让相似度更接近 softmax。它在 4K 单针上确实比 GLA 好，75.0 对 47.8，可是在其他格子上大面积变差，8K 单针从 13.0 掉到 6.2，8K 数字检索从 31.2 掉到 3.6。这个对照排除了一种解释，增益不可能靠随便改一下内积拿到。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">方法上也有一处干净的地方。所有模型从零训练，同一份 FineWeb-Edu 子集，同一个三万二千词表的 tokenizer，同一个上下文长度，同一个 token 预算，连优化器和学习率都保持一致。架构论文里这种同预算对比不常见，不少结论最后死在训练量不对等上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第一，它修的是自己的骨干，不是全场最强。8K 单针检索上，Mamba2 是 99.2，CCQ-GLA 只有 42.6。论文的用词很克制，rescue，把骨干从失败里救回来。它没有声称超过所有架构。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二，有一格是反的。五百兆的 CCQ-GLA 在 1K UUID 检索上，从 39.8 掉到 11.0，同一行 2K 又涨回 41.4。作者没有专门解释这一格。我在表里看到它，反而觉得论文可信，因为它没有把异常藏起来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三，账单写在 Limitations 的最后一段。训练吞吐下降约 16%，预填充延迟增加 8% 到 10%，解码吞吐下降约 35%，循环状态增加 50%。这四项没有一项是小事。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5。横轴是序列长度乘 batch size，纵轴是训练吞吐，单位是每秒千 token。实线是原骨干，同色虚线是加了 CCQ 的版本，两者之间的缝就是吞吐损失。左图是五百兆模型，右图是 1.3B。缝在短序列配置上更宽，比如五百兆的 2K 乘 16，GLA 从约 76 掉到 60。注意力集中在长序列时缝会收窄。这张图只讲训练吞吐，解码吞吐的 35% 不在其中。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">解码那三十五最要命</span></span><span leaf="">。线性注意力存在的理由就是解码快、状态小。现在用三成多的解码速度，换一次更准的读取。这笔账在什么场景划算，论文没有算，我猜它也不敢算。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对长文问答、文档检索，这个交换大概是值的，反正那些场景本来就是吞吐换质量。对实时对话、端侧推理，可能不值。一个模型如果每吐一个字都慢三成，用户是能感觉到的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第四，这套修正有一个前提，检索目标要躺在高方差方向之外。如果目标本身就在人群里，比如统计全文出现多少次某个词，比如生成摘要，比如抽模板化的字段，收缩会把有用的信号一起压掉。作者原话是，the correction can suppress useful signal。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这是一条真实的结构性取舍。它奖励独特，惩罚常见。检索任务天然站在它那一边，聚合任务天然站在它对面。而现在的长文评测，绝大多数是检索型任务。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">评测口径也要说清。S-NIAH 是 RULER 里的单针子集，只测三件事，找密码、找数字、找 UUID。它离长文能力的全貌还差得远。论文在 LongBench 十四项上也测了，平均分高出 1.70，没有 S-NIAH 那么戏剧化。两个数字放在一起看，才是这篇论文的真实幅度。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一点容易被忽略。同样是 4K 训练、8K 测试，softmax 的 Transformer 在单针检索上直接归零，CCQ-GLA 还有 42.6。长度外推这件事，谁都不轻松，一个正确的 softmax 实现也救不了训练长度之外的检索。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">范围问题也要交代。全部实验只到 1.3B，训练只用 40B token，骨干只有 GLA 和 Gated DeltaNet 两种。7B 以上什么表现，Mamba 那种选择性状态空间层上能不能接，作者明确说没有测。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">CLOSING</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">读取是一种权力</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇论文最让我在意的，不是那几个数字。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">它把读取从一个被认为没有设计空间的动作，变成了有设计空间的动作。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">过去十年，线性注意力的竞赛都在写入那一侧。门控、覆写、特征映射、衰减，一个比一个精巧。读取那一侧一直是一行矩阵乘法，几乎没人动。这篇论文在那行乘法前面加了一次收缩，就把 4K 单针从 47.8 抬到 96.8。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这也解释了一个长期存在的现象。很多线性注意力的改进在困惑度上能赢，在检索上赢不了。困惑度看的是下一个词的分布，全体键的加权和已经够用，稀释不致命。检索看的是能不能把一根针从草堆里挑出来，这时候读取方式决定一切。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">评测指标决定了你会往哪一侧用力。一个只看困惑度的领域，十年都想不起来去改读取。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">一个系统读得准不准，取决于它敢不敢对最响的那部分打折</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句话不只适用于注意力。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">人的信息环境也是这样。最响的声音往往最同质。十个来源说的是同一件事，不代表这件事被验证了十次，只代表它被复制了十次。一个不加权的脑子，会把复制当成证据。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇论文给的算子很朴素。先看记忆的形状，找出最拥挤的那个方向，再把查询从那里挪开一点。挪开之后，剩下的东西往往才是你要找的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">而它提醒的另一件事同样重要。挪开是有代价的。你要多存一份统计，要多算一次乘法，解码会慢三成。任何一次「读得更准」，背后都有人替你付了这笔钱。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">知道账单在哪，才知道什么时候该付。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 EMNLP 2026 官方获奖页面（2026.emnlp.org，2026 年 11 月 6 日公布）与论文原文 </span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">Don’t Read Everything</span><span leaf="">，副标题 A Curvature-Conditioned Query for Linear Attention（arXiv 2606.01294）。正文图表截自论文原文，封面照片来自 Unsplash。会议于 2026 年 10 月 24 日至 29 日在布达佩斯举行，投稿规模一万七千余篇。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

@@ -1,0 +1,172 @@
+<title>Nature 子刊 | 把性质从输入挪到奖励</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">把目标从输入挪进奖励，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">模型就不必先见过答案</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">十一月二十六日，Nature Machine Intelligence 上线一篇材料设计论文，标题直译是《用生成式扩散模型与强化学习加速材料逆向设计》。第一作者 Junwu Chen 与通讯作者 Philippe Schwaller 都在洛桑联邦理工的化学人工智能实验室，四个人同挂瑞士国家科研能力中心 NCCR Catalysis。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">材料逆向设计的问题一句话能说完，给定一个性质，找到一个晶体。难在反函数没有解析形式，元素组合离散，坐标与晶格连续，还要满足晶胞体积非零。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这两年的主流做法是条件生成。MatterGen 这类模型先在海量无标注晶体上预训练，再在带性质标签的数据上微调适配模块，生成时用无分类器引导把分布推向目标值。路子有效，前提很硬，手里得先有一批标好这个性质的样本。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文点名的量级是 42,000 与 160,000。前者是带隙任务微调所需的 DFT 标注条数，后者是磁密度任务。换一个性质，这批数据要重新攒一遍。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇把目标挪了位置。去噪的 T 步被写成一个马尔可夫决策过程，模型当智能体，每一步去噪是一个动作，只有终点那张晶体拿到一个分数，分数就是奖励。性质不出现在输入里，只出现在终点。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">代价跟着换。同样一百轮迭代，奖励侧只调用 1,600 次 DFT。带隙任务的达标结构比例从 36.2% 升到 67.1%，磁密度任务从 13.1% 升到 31.8%。在同样 250 次 DFT 的发现预算里，窄窗口的带隙任务找到 43 个，条件生成找到 11 个。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">看清账单差在哪两个数量级</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">学会奖励给得松紧有度</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">认出天花板其实在裁判那边</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">BUDGET</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">账单差两个数量级</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先看流程。Figure 1a 是论文原图，整条回路画在一张纸上。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1a 原图。左边扩散模型一次生成一批三维晶体，晶格、原子类型、坐标三样一起出。中间先做几何弛豫，用通用机器学习势把结构压到局部能量极小，再算凸包上方的能量，只留热力学稳定、结构唯一、此前没出现过的那批，论文把三个条件合称 SUN。过了筛才做性质评估，评估器可以是理论模拟、机器学习预测模型或者经验公式，分数用来微调扩散模型。右下角的回放缓冲与多样性过滤挂在返回路径上。小字点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">流程里最贵的一环是性质评估。一次 DFT 要几分钟到几小时，排在它前面的弛豫与筛选相当于一道粗筛，把明显不合理的结构挡在外面，免得把算力花在废结构上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文开篇给了一段历史，值得放在这里。高通量筛选靠专家先划一个搜索空间，效率高，代价是偏置，人想不到的化学体系一开始就被排除在外。生成模型的价值在于不预先划界，直接在八十多种元素上采样。这个差别在小分子领域已经被验证过很多次，搬到晶体上要难一些，因为晶体多一个周期性约束。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对比的起点是同一个模型。作者用的是同一份在 Alex-MP-20 上预训练的无条件 MatterGen，一边走条件生成的微调，一边走这套奖励回路，这样两个数字才可比。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">账单在 Figure 3a。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3a 原图。纵轴是对数刻度，单位是条。紫柱是条件生成微调所需的 DFT 标注量，带隙任务 42,000 条，磁密度任务 160,000 条。橙柱是这套回路一百轮迭代中的奖励调用，两个任务都是 1,600 次。两组柱子的差距是二十六倍与一百倍。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个对比要小心读。1,600 是性质评估的调用次数，不含前置弛豫、SUN 筛选，也不含基座模型的预训练开销。论文在方法里写明，昂贵的评估步骤才是整个微调流程的速度瓶颈，所以生成与训练放在 GPU 节点，DFT 派到 CPU 集群并行跑，单个作业限时两小时，超时的不给奖励直接丢弃。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个数字比标注量更能说明问题，250 次 DFT 预算内找到的达标结构数。磁密度这种单侧阈值任务，两边接近，27 对 23。带隙这种窄窗口任务，43 对 11。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文给的解释我认为是全文最要紧的一句。条件生成要学的是给定性质之后所有可能结构的完整条件分布，奖励回路只把采样概率往高分区域推。窄窗口任务上，前者的力气被摊平在整个分布上，后者集中打一个点。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 1</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">三条任务线上，标注量与调用量的对照</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:96px;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">任务</span><span style="flex:1;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">微调数据</span><span style="width:100px;text-align:right;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">达标结构</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:96px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">带隙 3.0 eV</span><span style="flex:1;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">42,000 / 1,600</span><span style="width:100px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">43 / 11</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:96px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">磁密度 0.2</span><span style="flex:1;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">160,000 / 1,600</span><span style="width:100px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">27 / 23</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:96px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">磁体双目标</span><span style="flex:1;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">160,000 / 1,920</span><span style="width:100px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">14 / 11</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法先看中间一列。斜杠前是条件生成微调所需的 DFT 标注条数，斜杠后是这套回路奖励调用的次数。右列斜杠前是奖励回路，斜杠后是条件生成，发现预算都是 250 次，磁体双目标那一行是 200 次。数据来自论文图 3、图 4 与正文。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更复杂的目标在这套框架里也只是一行奖励。永磁体那个任务要磁密度大于 0.2，同时要供应链风险指数低于 1,500，也就是避开供应集中的元素。奖励取两个归一化指标里较小的那个，这样模型不能只挑容易的那个刷分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果是一百二十轮、1,920 次 DFT，达标结构比例 28.7%，条件生成 9.3%。200 次预算内两边是 14 对 11，差距不大，但那 14 个里有 11 个的机器学习可合成性评分高于 0.5。这个细节比数量差更有意义，它说明回路找到的不全是化学上离谱的东西。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换成招聘就明白了。条件生成像按简历筛人，前提是手里攒过一批「入职后表现好」的简历，才知道好简历长什么样，换一个岗位要重新攒。这套回路像先让人上岗，三个月后按绩效打分，分数高的留下，分数低的退回去重训。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个类比也顺手点出代价。你不必事先知道好简历长什么样，但得有人打分，而且打分的人要靠谱。这一层留到第三章。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">REWARD</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">奖励给得松紧有度</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把去噪写成决策过程，形式上的改动只有一行。状态是当前带噪的晶体，动作是下一拍去噪的结果，策略就是扩散模型自己的单步转移概率。中间每一步的性质无法定义，所以中间奖励全为零，整条轨迹的回报等于终点那张晶体的分数。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:511px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一行有个直接后果。终点的一个分数会摊到 T 步去噪的每一步上，每一步的对数概率都按同一个分数加权。模型学到的是整条生成路径不错，单步对不对它分不出来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">只在终点给分还能训得动，原因在扩散过程本身。去噪的每一步都是同一张晶体的渐进版本，中间状态没有独立物理意义，所以也不该有独立的奖励。这一点跟下棋不一样，棋的中间局面本身有优劣，去噪的中间状态只有清晰度。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">只按奖励微调会出事。模型会过拟合奖励，跑出化学上不合理的结构，配位数乱掉，晶格塌掉。作者加了一个正则项，把微调后的模型往预训练模型那边拉，权重是一个常数减掉这条轨迹的奖励。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:602px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">常数取略大于最大奖励的值。奖励高的样本，权重小，约束松，允许它离预训练分布远一些。奖励低的样本，权重大，被拉回原样。这一项除了防过拟合，还把「信任」做成了一个连续的旋钮。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我在这一段停了一下。这个设计和带徒弟是一个逻辑，考得好的放手让他自己找路子，考得差的先按标准动作练回来。差别在于这里的考试只考一次，而且只在终点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个机关是经验回放。缓冲区容量一百，每轮从里面抽十个历史高分样本，与当轮排名前一半的样本合在一起做更新。理由很实际，一次 DFT 很贵，一个高分结构用一次就丢太浪费。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三个是多样性过滤。同一个化学组成出现超过三次开始线性扣分，到六次奖励归零，同时把回放缓冲区里对应的记录清掉。这一条针对模式坍缩，模型一旦发现某个成分容易拿分，就会反复生成它。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三个机关合起来的效果，论文用密度 18.0 克每立方厘米的任务做了消融。前置的几何弛豫加 SUN 筛选把达标结构比例从三成抬到六成上下，经验回放让密度曲线更早贴近目标，多样性过滤把成分多样性维持在接近满值。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">SUN 这条线值得单独说一句。稳定性门槛定在凸包上方能量低于 0.1 eV 每原子，用的是通用机器学习势 MatterSim 做弛豫与能量计算。预训练模型自己生成的晶体里，能过这条线的占 38.7%，微调之后多数超过 45%。也就是说回路在把性质推向目标的同时，顺手提高了结构的合格率。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">通用性的证据在 Figure 2 的前四个面板。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2a 到 2d 原图，四个单目标任务。每一格左边是优化曲线，上排横轴是性质评估的调用预算，下排横轴是强化学习轮次。紫线是多次独立运行的平均，粉带是标准差，灰虚线是目标值。左上带隙 3.0 eV，右上磁密度 0.2 每立方埃，左下比热容 1.5 焦每克每开，右下与硅(100)面的最小共格面积 80 平方埃。四条曲线都在六十轮、约一千次评估内贴到目标附近，右侧是部分生成结构的原子排布。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">六十轮听起来少，每一轮做的事不少。生成一批结构、弛豫、筛 SUN、抽一部分打分、更新一次策略。轮数少是因为每轮的信息密度高，一次评估的结果直接进梯度，不用攒一个大批次才更新。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我特意看了标准差。带隙那条粉色带子在第十轮到第三十轮最宽，说明这个阶段不同随机种子的分歧最大，之后收窄。磁密度那条带子一直不窄，因为它的奖励来自 DFT，单次评估的噪声本来就大。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">补充材料里还有六个任务，剪切模量、杨氏模量、Pugh 比、形成能、地壳丰度、价格。八个正文任务加六个补充任务，覆盖电子、磁学、力学、热学、物化与可合成性六个方向。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这张图证明的其实是一件事，奖励可以换。换性质不用重训底座，只换一个能算的函数。这句话听着平常，落在工程上就是一条流水线和一个项目的区别。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">CEILING</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">天花板在裁判那边</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一章看的是这套方法怎么失败。论文在介电材料上留了一个很清楚的口子。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">高介电常数栅介质要同时满足三件事，带隙大于 3.0 eV，总介电常数大于 30，品质因数等于两者相乘、要大于 210。这三件事互相拉扯，极化率高的材料带隙通常小。实验里报道过的最好基准是二氧化铪的一种相，品质因数约 210。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个任务的奖励来自机器学习预测模型，因为 DFT 算介电常数太贵。回路跑了 240 轮，帕累托前沿一路往右上推。然后作者生成 2,048 个结构，按预测的品质因数排序，取前 200 个去做 DFT 复核。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条漏斗本身就有信息量。2,048 个里挑 200 个，靠的是那个不准的预测模型；200 个里最后有 17 个三项全达标。也就是说，预测模型把好结构顶到前排的能力是有的，顶到前排的不等于真的达标。这两件事经常被混在一起谈。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">复核结果是这样。带隙这一项，95% 以上的结构真的超过 3.0 eV。介电常数这一项，只有约 20% 的结构真的超过 30。论文把原因直接写在正文里，介电常数的机器学习预测精度不够。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这就是我要说的判断。奖励回路把好消息放大的同时，也把评估器的偏差一起放大了，而且是有方向的放大。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">条件生成的误差是糊的。学不准，分布就宽，好结构坏结构混在一起。奖励回路的误差是偏的。模型会朝着评估器认为好的方向一路推，推得越狠，离真实性质越远。两种失效模式不一样，后一种更麻烦，因为它的收敛曲线很漂亮。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文自己的措辞是，奖励来自外部评估器，会把噪声与偏差带进回路，缓解方向是不确定性感知的预测器，只对高不确定性的候选调用完整 DFT。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条边界之外还有一条更硬的。整篇没有一个结构被合成，所有候选都是计算预测。SUN 里的 S 指凸包上方能量低于 0.1 eV 每原子，这是热力学判据，不含动力学稳定性，也不含合成路径。致谢里提到跟做湿实验的同事讨论过，正文没有实验。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">也有正面的一面，而且我认为被低估了。供应链风险指数 HHI 算不上物理量，它是元素价格的集中度指标。可合成性评分同样算不上物理量，它是一个机器学习模型的输出。这两样东西在条件生成的框架里进不去，因为它们没法作为性质标注写进数据。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">进了奖励就可以。只要你能写出一个函数，它就能进设计循环。这套方法的扩张性就在这里，它把「什么算目标」的门槛降到了能算就行。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这跟大模型对齐里的奖励模型是同一个结构。奖励模型偏了，策略就朝偏的方向一路优化，而且越训越偏，人在回路里看见的输出越来越像评分表喜欢的样子。区别在于材料这边的评估器评的是物理量，物理量有真值可以抽检，语言模型的偏好没有。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5e 原图。横轴是 200 条结构经 DFT 复核后的品质因数，纵轴是计数，对数刻度。紫是预训练模型，橙是奖励回路微调之后。虚线 210 是二氧化铪基准。整个分布右移，大部分结构在 120 以上，四条超过 400。最高的一条是 Cs3RbSr2F8，853.5，带隙 5.6 eV，总介电常数 151.1。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这张图也可以反着读。分布右移得很明显，可右移的代价是这批结构里只有两成在介电常数上真的达标。评估器不准的时候，回路不会停下来，它会用一把偏了的尺子量出一批看起来很漂亮的东西。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">POSITION</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">目标站在哪里</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三章合起来，这篇论文换的是目标的位置。条件生成把目标写在输入里，奖励回路把目标写在终点。位置一换，成本结构跟着换。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数据集变成裁判。这句话对算力预算的含义很具体。以前的钱花在造标注，现在花在调用评估。前者是一次性投入，后者按轮次计费。对一个要试十种性质的项目组，总账可能更低，也可能更高，取决于每轮要评多少条。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对做科研工作流的人，这套结构还有一层可以搬走的地方。昂贵的模拟不该只被当成数据来源，它也可以被当成一个按需调用的裁判。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">数据集造一次就旧了，裁判每问一次都是新的</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句也能反过来读。裁判每问一次都可能问错，而错误会被优化放大。这套流程的工程难点落在评估器上，强化学习那一层反而不难。谁能把评估器做得又快又准，谁就能把这条回路跑得更长。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要带走三个问法。第一问评估器在目标性质上的误差是多少，这个数字决定回路能跑多远。第二问每轮要评多少条，它决定总账。第三问奖励怎么归一，多目标取最小值是个稳妥的默认，取加权和就要小心模型只刷容易的那一项。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这三个问题都不需要会写扩散模型就能问。它们问的是一套流程的成本与可信度，而这两件事在任何一个用模型做决策的地方都在。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最后是边界。这篇的结论全部建立在计算上，没有一个结构进实验室。它证明的是一条工作流成立，不证明某一种材料能用。介电任务那 20% 已经提醒过，评估器不准的时候，回路会把偏差放大成一批看起来很漂亮的候选。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 Nature Machine Intelligence 第 8 卷（2026 年 11 月）Accelerating inverse materials design using generative diffusion models with reinforcement learning，Junwu Chen、Jeff Guo、Edvin Fako、Philippe Schwaller，DOI 10.1038/s42256-026-01334-5，2026 年 11 月 26 日在线，开放获取。正文数字与引语按原文逐条核对，图 1a、图 2a 到 2d、图 3a、图 5e 截自原文，公式图按原文式 9 与式 10 重排，表 1 按原文图 3、图 4 与正文数据重排。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

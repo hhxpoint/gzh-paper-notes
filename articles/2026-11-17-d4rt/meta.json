@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-17",
+  "slug": "d4rt",
+  "title": "D4RT | 几何先验决定三维重建上限",
+  "source": "CVPR 2026 / ICLR 2026",
+  "judgment": "几何先验是三维重建的隐藏前提",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 5324
+}

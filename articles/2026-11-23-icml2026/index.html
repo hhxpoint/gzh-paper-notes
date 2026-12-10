@@ -1,0 +1,206 @@
+<title>ICML 2026 杰出论文 | 自由度是陷阱</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">我们默认，给模型更多自由度，它就能做得更好。ICML 2026 的两篇杰出论文，从两个方向拆掉了这个假设。</span><span style="border-bottom:2px solid #52525B;"><span leaf="">自由度不是能力，有时是诱惑</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">ICML 2026 收到 24661 篇投稿，其中主赛道 23918 篇，最终只选出两篇杰出论文。这个比例，大约是万分之零点八。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个奖的官方名称是 Outstanding Paper Award，中文通常译作杰出论文奖，是 ICML 的最高论文奖。它以前就叫 Best Paper Award，改名之后级别没有变。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">罕见的是，两篇都关于扩散模型。一篇来自清华 LeapLab 与阿里巴巴，是 ICML 自设奖以来首篇完全由中国单位完成的获奖成果。另一篇来自 MIT 和耶鲁，是一篇纯理论文章。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">它们看起来毫无关系。一篇做语言模型的强化学习，一篇做采样算法的复杂度。但读完会发现，两篇在说同一件事。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更多的自由度，并不等于更强的能力。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">给它自由，它会绕路</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">步数可以少，但每一步要准</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">约束为什么反而有效</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE TRAP</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">给它自由，它会绕路</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先看扩散语言模型（dLLM）卖的是什么。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">传统大模型从左到右一个字一个字写。dLLM 不一样，它可以先写中间，再回头补开头，token 的生成顺序是任意的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个自由度看起来是纯粹的好事。从左到右只是众多生成顺序中的一条路径，允许任意顺序，解空间严格包含了自回归的那条线。直觉上，能走的路更多，就应该能找到更好的答案。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">过去两年，不少工作围绕这个卖点展开，用强化学习去激发 dLLM 的推理潜力，同时设计各种机制来保住这个任意顺序。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">清华这篇论文做了一件很朴素的事。它把同一个模型放在两种解码方式下，量了一下推理潜力。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">衡量的指标是 Pass@k，采样 k 次里至少有一次答对的概率。在强化学习里，这个指标代表模型能探索到的解空间上限，探索不到的解，训练也学不会。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果和直觉相反。强制从左到右，Pass@k 在每一个 k 上都高于任意顺序。而且 k 越大，两条曲线的差距越明显。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个结果在三个模型上重复出现，LLaDA-Instruct、Dream-Instruct、LLaDA 1.5，四个基准 GSM8K、MATH-500、HumanEval、MBPP 都成立。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个角度能看清两种解码的差别，就是看解空间本身有多大。同一个模型各采 1024 次，把解出的题集画出来。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4。蓝圈是任意顺序解出的题，橙圈是强制顺序解出的题，灰色是两个圈的重叠。两圈几乎完全重合，橙色多出来的那一圈，就是只有强制顺序能解的题。HumanEval 上这一圈厚到 21.3%。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数字很干脆。只有任意顺序能解的题，四个任务分别是 0.0%、0.6%、0.6%、0.8%，基本为零。只有强制顺序能解的题，HumanEval 上有 21.3%，MBPP 上有 14.0%。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换句话说，任意顺序几乎拿不出任何强制顺序拿不出的解，反过来却有一大片题只有强制顺序能解。这不是效率高低的问题，是能力边界的包含关系。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3。三行是三个模型，四列是四个任务，十二个组合。橙色是强制从左到右，蓝色是任意顺序。十二个图里没有一个例外，橙色全在蓝色上方。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">为什么。论文给出的机制，是整篇文章里最值得记住的部分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">推理不是均匀展开的。它依赖少数几个「分叉 token」，通常是连接词，比如「所以」「因为」「因此」。这些词本身不携带信息，但它们决定推理往哪个方向走。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在这些位置，模型的熵会出现尖峰。也就是说，模型在这里真的在犹豫，有多条路可选。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">自回归解码强制模型在这些尖峰上做决定。它必须在写「所以」之前想清楚前面到底推出了什么。正是这个强制，让不同的采样走向不同的推理分支，解空间被保留下来。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。红点是分叉 token，蓝点是普通 token。上排自回归顺序停在红点上做决定，上下那些淡色分支被保留下来。下排任意顺序直接绕过去，分支被打叉。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">任意顺序解码允许模型绕开这些决定。它会优先填那些低不确定性的位置，先把容易的部分写完。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">问题出在顺序上。等容易的部分都填好了，上下文已经确定，这时候再回头看那个分叉点，原来的多条路已经被前面的内容锁死了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文给这个现象起了个名字，叫熵退化。分叉点原本的高熵被压下去了。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 7。橙色是自回归顺序，蓝色是任意顺序，两条虚线是全局平均熵。全局几乎重合，但每个连接词上的局部熵，蓝色都远低于橙色。这正是熵退化的直接证据。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">然后是一句非常精确的描述。模型不再是在穿越一个分岔点，而是在为一个已经确定的缺口对齐一个连接词。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句话值得读两遍。模型的处境是这样。一个本该做决定的位置，被降级成了一个填空题。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">顺带说，这个机制不只属于模型。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">人在做项目时也这样。先做容易的部分，等容易的都做完了，难的选择往往已经被前面的实现锁死了。先写能写的章节，等写到核心论点时，论证结构已经被前面的铺垫框住。先接能接的需求，等要谈架构时，技术债已经付不起了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">回避不确定性，是所有优化过程的共同本能</span></span><span leaf="">。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">区别在于，模型的这个本能是可以被测量的。论文用 Pass@k 把它量化了出来。据我所知，这是第一次有人用这么干净的方式，把这个现象摊开在实验台上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">那怎么办。论文的答案简单到有点意外。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">训练的时候，就按从左到右来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个方法叫 JustGRPO。它做的事，是把 dLLM 在强化学习阶段当作一个普通的自回归模型，直接套用标准 GRPO，不做任何针对扩散模型的改造。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">关键在于，这个自回归形式只用作训练时的脚手架。模型的架构一点没动，没有加因果掩码，双向注意力和离散扩散都保留着。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">于是能力激发和推理执行被拆开了。训练时用顺序探索，保住解空间。推理时仍然并行解码，保住 dLLM 的速度优势。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">效果是，GSM8K 上 89.1% 的准确率，MATH-500 上 45.1%，都超过了那些专门为扩散模型设计的复杂方法。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 右图。橙色是 JustGRPO，在四个基准上都最高。左边三个是专门为 dLLM 设计的强化学习方法。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个容易被忽略的结果。JustGRPO 训练出来的模型，在推理时仍然可以并行解码，每一步同时生成多个 token，速度不受影响。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 8。横轴是并行解码时每一步生成的 token 数，数值越大解码越快。橙色是加了 JustGRPO 的模型，每一个速度档上都更高，提升从 5.5% 到 25.5%。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这件事的讽刺意味很足。过去两年，为了让 dLLM 的强化学习能处理组合爆炸的轨迹和不可解的边缘似然，大家设计了大量复杂机制。这篇论文说，这些复杂性可能是多余的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把一个不该保留的自由度去掉，问题自己就简单了。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">PRECISION</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">步数可以少，但每一步要准</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二篇论文看起来完全是另一个世界。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">它问的是，给定一个概率分布的梯度，要采一个样本，需要多少步。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个问题在优化里有标准答案。梯度下降在强凸条件下有高精度保证，因为离散化不会让算法产生偏差，你可以一直迭代下去，误差一直缩小。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">采样没有这个待遇。现有的采样方法大多基于随机微分方程的离散化，而离散化本身会引入偏差。你想让误差缩小十倍，步数往往要涨十倍甚至更多。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这就是 poly(1/δ) 和 polylog(1/δ) 的区别。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">前者意味着，精度每提高一个量级，步数就要涨一个量级。后者意味着，精度提高一个量级，步数只需要增加一个常数。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇论文证明，后者是可以做到的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">只要 score 估计的精度足够高，达到 Õ(δ)，就能用 polylog(1/δ) 步采到 δ 精度的样本。这是对之前所有结果的指数级改进。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更具体地，复杂度是 Õ(d·polylog(1/δ))，d 是数据的内蕴维度。如果分布满足非一致的 Lipschitz 条件，还能降到 Õ(L·polylog(1/δ))。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">它还顺带给出了第一个只用梯度评估、就能达到 polylog 复杂度的一般对数凹分布采样器。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Algorithm 1。整个高精度保证的引擎在这里，用一次梯度采样去模拟拒绝采样。没有密度函数，只有梯度，全靠这个算法把两者接上。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里有个容易被忽略的交换。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">步数从 poly 降到 polylog，省下的是指数级的计算量。但代价写在条件里，score 估计必须达到 Õ(δ) 的精度。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">也就是说，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">步数可以极少，但每一步必须极准</span></span><span leaf="">。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这跟第一篇论文形成了一个很有意思的对照。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">清华那篇说，给模型更少的自由度，反而能激发更强的能力。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">MIT 这篇说，给算法更少的步数，反而能达到更高的精度。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两篇都在做减法。一篇减掉顺序的自由，一篇减掉迭代的次数。而两次减法，都没有让结果变差，反而变好了。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">约束不是能力的敌人，很多时候，它是能力的条件</span></p>
+</section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">WHY</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">约束为什么反而有效</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把两篇放在一起，能看到一个共同的判断。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我们习惯把「更多的选择」等同于「更强的能力」。更多的顺序、更多的步数、更大的搜索空间，听起来都是资源。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">但这两篇论文说明，资源本身没有方向。一个优化过程面对多余的自由度时，不会自动用它去探索更好的解，而是会用它去逃避最难的部分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">清华那篇里，模型用顺序自由绕开了熵最高的位置。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">MIT 那篇里，算法用步数换取了对每步精度的宽容。步数一多，每步的误差就可以被稀释。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两个方向的浪费，本质是一回事。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">多余的自由度，会被用来降低局部难度，而不是提高全局质量</span></span><span leaf="">。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一届 ICML 还颁了一个杰出立场论文奖，讲的也是同一件事的另一面。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">那篇论文叫《对齐社区正在无意中打造一套审查工具》。它说，现在的对齐方法原本是为了防止有害输出，但这些方法是双用途的，同样的技术可以被滥用成信息审查和操控的工具。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的核心论点是，能力越强，滥用空间越大，而对齐本身也是能力的一部分。你造出一个更听话的模型，也就造出了一个更容易被指挥的模型。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这和前两篇是同一个结构。强大的东西，如果不加约束，会自己找到最省力的方向。而约束怎么加、加在哪里，决定了它是往好的方向复利，还是往坏的方向滑坡。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">回到开头那个数字。24661 篇投稿，两篇获奖。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有意思的是，把 ICML 2026 和几个月前的 ICLR 2026 放在一起看，两届最高奖论文说的是同一件事的两个侧面。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">ICLR 那届，奖给了两篇「重新定义问题」的论文，一篇说衡量架构要看简洁性而不是表达力，一篇说评测要多轮而不是单轮。它们在纠正坐标。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">ICML 这届，奖给了两篇「做减法」的论文，一篇减掉顺序自由，一篇减掉迭代步数。它们在纠正资源观。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两届合起来，是一个很清晰的信号。这个领域正在从「堆更多」转向「用更对」。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">当算力还便宜的时候，加资源是最省事的路。当资源开始成为约束，怎么用资源就成了核心竞争力。而这两篇论文说的是，即使资源充足，加资源也未必是对的方向。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">CLOSING</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">把决定留在该做的地方</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">清华那篇论文的机制描述，我反复读了几遍。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">「模型不再是在穿越一个分岔点，而是在为一个已经确定的缺口对齐一个连接词。」</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句话描述的是一种降级。一个本该做判断的位置，变成了一个只需要填字的位置。表面上任务完成了，推理却已经死了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这可能是 2026 年最值得记住的一个失效模式。它不表现为模型答错，而表现为模型答对了不该答对的东西。分数还在涨，探索已经停了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">解法也很朴素。把那个决定留在该做的地方，不让它被绕过去。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对一个模型来说，这是强制从左到右解码。对一个人来说，这可能是在动手之前，先把最难的那个问题想清楚。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">绕开难题不会让它消失，只会让它在更晚的时候，以更贵的代价回来</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">ICML 2026 的两篇杰出论文，一篇教模型不要绕路，一篇教算法不要贪多。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">它们都在说同一句话。真正的能力，是你敢在最难的那个岔口停下来。走过多少条路，反而是次要的。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 ICML 2026 官方公告（blog.icml.cc，2026-07-05）、The Flexibility Trap（arXiv 2601.15165）、High-accuracy sampling for diffusion models and log-concave distributions（arXiv 2602.01338，PMLR v306）。正文图表均截自论文原文，封面照片来自 Unsplash。会议于 2026 年 7 月 6 日至 11 日在首尔举行。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

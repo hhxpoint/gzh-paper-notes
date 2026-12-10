@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01",
+  "slug": "noise-scaling",
+  "title": "Nature MI | 抗噪与容量是一根旋钮的两端",
+  "source": "Nature Machine Intelligence",
+  "judgment": "噪声按对数收费",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 6025
+}

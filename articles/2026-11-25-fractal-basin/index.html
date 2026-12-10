@@ -1,0 +1,181 @@
+<title>Nature 子刊 | 复现性由地形几何决定</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">同一份数据，同一套代码，同一块 CPU，跑出来的模型仍然不一样，差异来自</span><span style="border-bottom:2px solid #52525B;"><span leaf="">参数空间的形状</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">十一月六日，悉尼大学发了一条新闻稿。物理学院的龚普林和博士生 Andrew Ly 在 </span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">Nature Machine Intelligence</span><span leaf=""> 上发了一篇论文，标题直译过来是《分形盆地几何与深度学习可预测性、可复现性的极限》。他们训练了大约五十万个神经网络，只为回答一个问题。把所有能关掉的随机源都关掉之后，训练结果还会不会不一样。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">工程界的经验答案是会。固定随机种子，关掉 TF32，关掉 cuDNN 的自动调优，同一台机器上仍然跑不出一模一样的权重。常规处理方式是继续加控制变量，单卡、单线程、固定数据顺序，把能钉死的都钉死。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文给出的答案更冷。差异还在，而且它属于训练这件事本身。两个初始化的距离小到只剩一个二进制位，训练仍然有接近一半的概率落到不同的终点。把初始化的精度提高一百亿倍，可复现性没有出现可测量的改善。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">如果这个结论站得住，那么「再精确一点就能复现」这条路，在数学上被提前封死了。下面是他们怎么走到这一步的。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">看清一次关掉全部随机源的实验</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">分清胖分形与瘦分形的差别</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">算一遍可复现要付的性能账</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">REPRODUCIBILITY</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">同一个种子，两个模型</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文开头的例子很朴素。两家医院用同一批影像、同一套训练脚本，各自训出一个模型，对同一张片子给出不同的判断。医生没有办法区分，这是模型能力的边界，还是这一次训练的运气。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">过去十年对这个现象的解释，集中在外部随机性上。初始化是随机的，mini-batch 的顺序是随机的，数据增强是随机的，GPU 上并行求和的加法顺序不固定，同一个 kernel 连跑两次都可能差一位。这一串原因都能定位，也都能部分消除。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文用一句话交代了这条路的成绩单。种子能固定的都固定了，平台带来的非确定性还在，而在完全确定性的环境里，差异依然出现。他们要解释的是最里面那一层。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">方法上，他们先造了一个能算的最小模型。两层网络，四个权重，tanh 激活，mean field 参数化下缩放因子取根号二和二分之一，八个样本做回归，用确定性梯度下降训练。这个模型小到可以手推，却带着深度学习里最常见的那个结构，对称性。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把同一层两个神经元的全部权重同时换号，激活是奇函数，输出不变。于是参数空间里存在两块不变子空间，记作 </span><span leaf=""><i>P</i><sub>+</sub></span><span leaf=""> 和 </span><span leaf=""><i>P</i><sub>−</sub></span><span leaf="">，轨迹一旦进去就再也出不来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第一件事是确认吸引子。他们把网络放在 </span><span leaf=""><i>P</i><sub>+</sub></span><span leaf=""> 里训十万个 epoch，轨迹在约九万四千步之后突然发散。丢掉最后六千步，剩下一段很长的混沌暂态。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">判断混沌用李雅普诺夫指数。有限时间的横向指数在 T 取 32、128、512 时，取正值的比例分别是 25.3%、9.4%、0.8%。比例随 T 变小，说明不稳定点很稀疏，可它们确实存在。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更硬的一条是标度。有限时间指数的均方涨落满足下面这个式子，拟合出来的扩散系数 D 是 0.1797 加减 0.0003。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/" style="width:400px;max-width:100%;height:auto;display:inline-block;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这是 riddling 系统的一个指纹。普通的混沌吸引子不长这样，它的涨落不会随 T 按反比衰减。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">到这里，理论上的三个条件凑齐了。一个混沌吸引子，一组横向上不稳定的周期点，还有一个在别处的竞争吸引子。动力系统理论说，这三样东西同时出现，吸引盆的边界会变成千疮百孔的样子。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这三样东西彼此有依赖。对称性造出不变子空间，子空间里才可能有吸引子。大学习率和负曲率削弱横向稳定性，周期点才变得不稳定。竞争吸引子的数量则来自对称性本身的多重性，一个网络有多少组可以互换的神经元，就有多少个平行的终点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这也是作者主张 riddling 在深度学习里可能很常见的原因。三个条件都不是稀罕物，现代架构里到处都有。残差连接、归一化、并行分支都在制造可以互换的等价结构。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">剩下的是验证。他们在 </span><span leaf=""><i>P</i><sub>+</sub></span><span leaf=""> 与垂直方向张成的平面上撒了 2047 乘 2047 个初值，每个都训到底，看落在哪里。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1a。同一块参数平面连续放大的结果，放大倍率标在每个小方框的右下角，×10、×10³、×10⁵。蓝色是落进 P+ 的初值，橙色是落进 P− 的初值，白色是发散。左边大图里那个白叉是放大起点，右边四个方框是逐级放大的同一块区域。注意每一级放大之后条纹并没有变均匀，而是长出新一层的交错。这张图由论文 Figure 3c 逐级放大得到。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">左边那张大图里，蓝色和橙色缠在一起，像一块被搅过很多次的颜料。放大十倍，条纹更细。放大一千倍，出现新的岛。放大十万倍，蓝底上散着一层橙色的点，每一个点都通向另一个终点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这就是论文标题里那个词的来源。按常识，每次放大都该看到更均匀的一片，实际看到的是新一层的交错。这种结构在分形里有个专门的名字，胖分形。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">一个对比要放在这里。以前也有人报告过训练里的分形结构，比如超参数空间里那块形状像湖泊的边界。那些是瘦分形，边界测度为零，只影响贴着边界的那一小撮初值，精度够高就能判对。胖分形的盆地和边界缠在一起，测度不为零，精度再高也分不开。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">这个区别是整篇论文的支点</span></span><span leaf="">。它决定了「提高精度」到底是解法，还是徒劳。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">GEOMETRY</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">地形是筛子</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有了图，还要把它变成数。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">定义很直接。取两个距离不超过 </span><span leaf=""><i>ε</i></span><span leaf=""> 的初始化，分别训练，看终点是否相同。不同的比例记作 </span><span leaf=""><i>f</i>(<i>ε</i>)</span><span leaf="">，论文叫它不确定分数。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在边界光滑的盆地上，这个分数随 </span><span leaf=""><i>ε</i></span><span leaf=""> 减小而趋向零。精度翻倍，出错概率减半，这是可以用工程手段一路逼近的极限。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">他们量到的不是这样。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf=""><img src="assets/" style="width:330px;max-width:100%;height:auto;display:inline-block;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">指数 </span><span leaf=""><i>φ</i><sub>p</sub></span><span leaf=""> 在最小模型里是 0.0126 加减 0.0002。这个数要换算一下才有感觉。它接近零，意味着 </span><span leaf=""><i>f</i></span><span leaf=""> 对 </span><span leaf=""><i>ε</i></span><span leaf=""> 几乎不敏感。按这个指数，把 </span><span leaf=""><i>ε</i></span><span leaf=""> 降低约二十四个数量级，</span><span leaf=""><i>f</i></span><span leaf=""> 才减半。二十四个数量级，比双精度浮点的全部有效位还多得多。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文原话很克制。因为这种敏感性在所有尺度上都存在，在控制其他因素的前提下提高初始化精度，并不能实质改善可复现性。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">这句话最容易被误读</span></span><span leaf="">。它没有说精度没用，它说的是精度不能把 </span><span leaf=""><i>f</i></span><span leaf=""> 压到零。降低噪声仍然让 </span><span leaf=""><i>f</i></span><span leaf=""> 变小，只是慢得离谱。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">然后是深网，这是审稿人最会盯的一段。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">他们训了大约五十万个网络。架构有 VGGNet、ResNet、BERT。数据有 MNIST、CIFAR-10、IMDB。优化器有 SGD、梯度下降、AdamW。正则化有 L1、L2、batch norm、layer norm、dropout。激活有 tanh、ReLU、GELU。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">主例子是 VGG-12 配 tanh，在掺了五成标签噪声的 MNIST 上训练，学习率 0.1，batch 128，动量 0.9，权重衰减 5×10⁻⁴，测试精度 97.93%。这种设置计算便宜，可以撒很密的网格，也能攒出足够稳的统计。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在这张网上，训练会收敛到所谓宇称不变子空间，最后一层有一批神经元的权重归零。到底哪一批归零，有 1772 种组合，也就是 1772 个不同的终点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">1772 这个数来自对称性本身。最后一层隐藏层里任意一组神经元都可以整体换号而不改变输出，组怎么选，就有多少个等价终点。网络越宽、越对称，平行的终点越多。训练要做的事，是在这 1772 个终点里挑一个，而挑中哪一个，取决于初值落在哪里。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">为什么要在标签里掺五成噪声。干净数据上模型很快拟合完了，终点之间的差别被压小，盆地结构看不清。噪声把训练拉长，终点分化得更明显。论文也确认，去掉噪声之后定性结论不变。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在这些终点之间量 </span><span leaf=""><i>f</i>(<i>ε</i>)</span><span leaf="">，跨十个数量级做幂律拟合，指数是 0.000 加减 0.002。GPU 和 CPU 分别测，都是这个数。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最极端的一次测量，是把扰动缩到一个二进制位。</span><span leaf=""><i>f</i></span><span leaf=""> 等于 0.477。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3a。2047 乘 2047 个初值的归宿图，横轴是初值沿 P+ 方向的投影，纵轴是横向投影。蓝色落进 P+，橙色落进 P−，白色发散。两个黑框是 Figure 1 放大序列的起点，图里那对翅膀一样的轮廓来自网络的反射对称性。看的时候注意蓝色和橙色不是被一条线分开的两块，橙色是一片一片嵌在蓝色里面的。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这张图值得多看一会儿。如果盆地是干净的，蓝橙之间应该有一条曲折但清楚的界线，放大之后界线变得平滑。实际放大之后，界线自己长出了新的蓝橙交错，再放大，还有下一层。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">深网上的定量结果在 Figure 5。这张图的读法只有一个要点。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5a。横轴是初始化的不确定度 ε，从十的负十四次方到十的负六次方，跨十个数量级。纵轴是两个 ε 邻近的初值落到不同终点的比例 f(ε)。红点是 GPU 上测的，竖线是重采样得到的百分之九十五置信区间，红色虚线是幂律拟合。这条拟合线是水平的。对照组如果是瘦分形，它应该随 ε 减小一路往下掉。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">横轴跨了十个数量级，纵轴是一条平线。红色是 GPU，论文的 Figure 5c 换成 CPU 再测一次，形状一样。这条线平到什么程度，指数拟合到小数点后三位还是零。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还专门做了一轮方法学上的稳健性检查。换参数空间的切片，换参考点，换训练时长，换判定阈值，换幂律拟合的区间，指数都稳在零附近。这类检查在物理里是常规动作，在机器学习论文里不常见。它的作用是挡住一个最容易被问到的质疑，你是不是恰好挑了一个好点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一层推广，对部署的人比参数空间更要紧。上线的时候你在乎的是函数，不是权重。两个权重不同的网络可能算出一样的函数，也可能在某批输入上给出不同答案。论文提出了函数版本的指数，用 churn 度量，也就是两个网络在同一批输入上判断不同的比例。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">churn 的不确定指数是 0.00 加减 0.01，平均值在约 2.9% 处走平。换成人话，把初值精度提到任意高，两个模型在近百分之三的输入上仍然会给出不同答案。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">到这里可以下一个论文没有明说的判断。如果 </span><span leaf=""><i>f</i>(<i>ε</i>)</span><span leaf=""> 在 </span><span leaf=""><i>ε</i></span><span leaf=""> 趋零时不肯下沉，那么「固定种子后两次训练结果一致」这个验收标准，在数学上是一个不可满足的条件。它只测得到外部随机性那一层，测不到地形这一层。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">工程界现在的做法是同 seed 复现，报告单次分数。如果训练结果本身是一个分布的样本，单次分数就只是一次抽样。排行榜上零点几个点的差距，可能完全落在抽样误差里。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个判断不是说排行榜没有意义。它说的是报告方式少了一列，至少该给出多次训练的均值和一个分位区间，让读者自己看这个差距有没有越过分位。遗憾的是，论文虽然指出了这一点，却没有给出「训练多少次才够」的换算。这需要一个跨配置的方差模型，目前还没有。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE BILL</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">学得最好的那一点最不可复现</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">如果不可复现是地形的属性，它应该和别的地形属性绑在一起。论文找到的那一条，是最不讨喜的一条。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">可复现性最好的配置，往往不是学得最好的配置。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">具体到旋钮上，是学习率。学习率小的时候，参数空间和函数空间的终点都变得可复现，训练性能跟着掉。学习率大、接近边缘稳定性的那一段，性能最好，</span><span leaf=""><i>φ</i><sub>p</sub></span><span leaf=""> 也最接近零。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文在多数测试配置里都找到了这个权衡。它没有给出一条精确的曲线，只说明两件事在同一个方向上移动。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个结果把「再调一调就好了」这个念头堵上了。性能和可复现性在这里是一对反向的旋钮，两边都拧不到底。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把整条推理链画下来是这样。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf=""><img src="assets/" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">非论文原图，按正文三个必要条件与式 5 重绘。从上往下看。上面三块是 riddling 的三个条件，论文在最小模型上一一验证过。中间那块是结论，盆地被互相蛀穿。再往下是它的定量形式，不确定指数接近零。最下面两块是同一件事的两种量法，一个把精度推到极限，一个把扰动缩到最小，两种量法指向同一个结果。浅灰三块与白底方框是论文原有的推导环节，浅绿两块是实验后果。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还用这个框架解释了一个旧现象。临界学习期，指训练早期对扰动特别敏感，越往后越钝，可钝不到零。以前这是经验观察，现在有了几何解释。盆地如果普通，靠近吸引子应该越来越安全，敏感度趋向零。盆地被蛀穿的话，吸引子旁边永远留着洞。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">为了把这句话变成实验，他们另造了一个敏感度指标，比较了两种几何。普通盆地里，吸引子附近的敏感度均值应该归零。实测的均值不归零，而且随训练推进一路下降却落不到底。这条曲线和文献里报告的临界学习期曲线对得上。用一个几何图像去解释一条早就存在的经验曲线，比再造一条新曲线更有说服力。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">另一处值得记的是它和边缘稳定性的关系。边缘稳定性讲的是高曲率方向上的局部不稳定，抑制它会伤性能，这条线已经被反复验证。这篇论文说的是全局结果层面的不确定。两者需要的前提不一样，同样的边缘稳定性现象可以对应不同的可复现性，因为竞争吸引子的结构不同。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个差别带来一个能被检验的预测。两个模型在边缘稳定性上的表现可以一样，可复现性却不一样。反过来说，只盯着训练损失的尖峰，看不出复现性会坏到哪里去。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对做评测的人，这里有一个直接后果。要比较两个方法，至少得知道各自的训练方差有多大。方差比效应量还大的时候，单次对比没有信息量。审稿意见里那句请报告多次运行的标准差，从礼貌要求变成了统计前提。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">处方呢。论文提到破除对称性，让那些可以互换的神经元不再等价，能缓解对初始化的依赖。作者紧接着承认，这么做之后终点不再能通过归零的神经元识别，盆地几何还没有被刻画。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">诊断做到了，处方还停在值得一试</span></span><span leaf="">。这是这篇论文最诚实的部分，也是它最不完整的地方。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界要在这里交代清楚，否则很容易读出一个超出论文的结论。</span></p></section>
+<section style="background:#FAFAFA;border-top:2px solid #27272A;padding:18px 22px;margin:0 10px 24px;">
+  <p style="font-size:11px;color:#A1A1AA;margin:0 0 10px;letter-spacing:2px;font-weight:500;"><span leaf="">三个限定</span></p>
+  <p style="font-size:14px;color:#52525B;margin:0;line-height:1.8;"><span leaf="">规模上，最大的网络是 VGG-12、ResNet 和 BERT，数据是 MNIST、CIFAR-10 和 IMDB。没有一个实验碰到语言模型规模，也没有十亿参数以上的网络。</span><span leaf=""> 措辞上，摘要用的是 consistent with riddling，与 riddling 一致，全文没有一处写证明。严格的数学推导只在四维最小模型里成立，深网上的证据是签名吻合。</span><span leaf=""> 口径上，Figure 5 的指数是在一个参考点附近的超立方体里测出来的，跨十个数量级，换参考点数值会动，符号不变。论文自己也把 riddling 叫作候选的组织原则，候选这个词用得很克制。</span></p>
+</section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">CLOSING</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">承认分布</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">写到这里，我想起酿酒。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">同一片葡萄园，同一个年份，同一个酿酒师，同样的发酵罐和温度曲线，两桶酒的味道还是不一样。没有人把这叫 bug。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">酿酒行业有一套语言来处理这件事。批次、地块、垂直品鉴。差异被记录、被比较、被当成风味的一部分。他们的目标从来不是每桶一致，是每一批都能追溯到它为什么长成这样。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">深度学习还缺这套语言。我们报告一个数字，假装它代表一个确定的模型。种子一换，数字动零点三，我们管它叫噪声，然后取三次平均。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">平均本身没有错。错在把平均当成真值，把方差当成需要被消灭的东西。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">可复现性是一种几何性质，种子管不到它</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句话往下推一步。如果地形决定可复现性，那改善可复现性的手段在架构里，不在流程里。改写对称性，减少可以互换的神经元，让共存的竞争吸引子少一些。这条路论文只指了一个方向，还没有走完。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">它至少把问题放回了正确的位置。过去十年，复现性被当成一个工程卫生问题，像实验室的洁净度。现在它更像天气预报里的可预报性。你不能靠把温度计做得更准来延长预报窗口，窗口由大气本身决定。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个类比有一点实际用处。你会先问这个系统的可预报窗口有多长，再决定投多少资源去压缩误差，而不是先去买一台更准的温度计。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文最后一段说得很轻。要构建可信的系统，准确的预测只是其中一半，另一半是相信这些预测能被复现。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">信心在这里是一个可以被测量的量。它有指数，有平台，有代价。承认这一点，比再多跑几个 seed 有用。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 </span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">Nature Machine Intelligence</span><span leaf=""> 论文 Fractal basin geometry and the limits to predictability and reproducibility in deep learning（Andrew Ly, Pulin Gong，悉尼大学，DOI 10.1038/s42256-026-01336-3）与悉尼大学 2026 年 11 月 6 日的新闻稿。正文图表截自论文原文，结构图为按原文重绘。封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

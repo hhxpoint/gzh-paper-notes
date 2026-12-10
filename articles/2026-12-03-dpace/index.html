@@ -1,0 +1,169 @@
+<title>NeurIPS 2026 前缀权重 | 同一个期望长度两种命运</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">一块草稿的价钱，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">按最前面的错字结账</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">十二月六日，NeurIPS 在悉尼开幕。会还没开，论文已经挂在 arXiv 上大半年。这一篇来自哈佛与 MIT，Tianyu Wu 与 Yu Yao 共同一作，Ju Li 与 Yilun Du 共同指导。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">推测解码的账很好懂。小模型连着猜几个 token，大模型一次前向把这一串一起验。猜中的多，摊到每个 token 上的大模型前向就少，速度就上来。猜中的少，验证的开销白付。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">EAGLE 那一系是一个一个往后猜，每步都要等上一步，延迟卡在那里，草稿网络只好做浅。DFlash 换了路子，用块扩散一次前向吐出整块，块内不再串行，同样的延迟预算里网络能做深，块也能拉长。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">哈佛 MIT 这一篇盯的是 DFlash 训练里一个不起眼的角落，块内每个位置的损失权重。DFlash 给它一条固定的指数衰减曲线，越靠后权重越低。论文把这条曲线换成逐样本现算的值，模型结构没动，推理代码没动，训练每步多 2.3%。六项基准上，平均接受长度从 4.10 到 4.52，加速比从 2.93 倍到 3.20 倍。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一组数字更值得停一下。同一个期望接受长度，被当成权重用来分账，是百分之十的增益。被当成损失直接最大化，加速比掉到 0.77 倍，比不加速还慢。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">看前缀规则怎么把固定权重变成错配</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">看接受长度怎么被写成一条连乘</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">看同一个目标当损失用为什么会崩</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE PREFIX RULE</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">前缀说了算</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先把验收规则说清。草稿给出 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>B</i></span><span leaf=""> 个位置，目标模型一次前向全部验完，从左往右看，第一个被拒的位置终止这一块，它前面的全部收下。第 5 个 token 能被收下，前提是前 4 个一个不错。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条规则是乘法的。前面错一位，后面全废。任何按位置独立打分的训练目标，在这条规则面前都会算错账。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">顺便说一句这套机制为什么能进生产。验收那一步用的是接受拒绝采样。被收下的 token 服从目标模型的分布，被拒的那一位由目标模型重新采。整条链的输出分布与目标模型逐位一致，加速不改质量。这是它比其他近似手段更受工程欢迎的原因。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">块内并行也带来一个新问题。自回归草稿器一次只出一个位置，训练时按同一个下一词目标算就行，位置之间天然有条件依赖。一次前向出整块之后，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>B</i></span><span leaf=""> 个位置同时算损失，条件依赖没了，训练必须人为决定每个位置分多少。权重这件事，第一次变成真问题。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">DFlash 的损失里，每个位置乘一个固定系数，系数是位置的指数函数，写成 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">exp(&#x2212;(<i>j</i>&#x2212;1)/<i>&#x03B3;</i>)</span><span leaf="">。块长 16、10、8 时，衰减常数分别取 7、5、4。训练开始定下，跑满九轮也不变。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">固定曲线有两个说不通的地方，论文自己列了。训练到中后期，前面几位已经猜得很准，瓶颈挪到后面，曲线不会跟着挪。某条样本前面就错了，后面几位在推理时根本轮不到被验证，训练却还在给它们分算力。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这不是 DFlash 一家的毛病。Medusa 给每个预测头一套固定权重，DART 也用固定的指数衰减。论文在 NeurIPS 的摘要里把范围写得更大，从自回归树草稿器到并行块草稿器，整条线的训练损失都在用不随瓶颈移动的位置权重。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">实现上还有个细节值得记。权重要用的只有草稿模型自己的置信度，不用多跑一次目标模型前向。算法三步，逐位置平滑、前缀连乘、后缀求和，全在块内并行算，所以训练每步只多 4 毫秒。这个成本结构决定了它能当替换件用，训练框架改一行损失就能接。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">图 3a 把这件事画了出来。蓝线是 D-PACE 的权重分布，在第一个 epoch 的百分之十、百分之五十、百分之九十，以及第六个 epoch 末尾各拍一张，四条线一次比一次往右挪。红线是 DFlash，从第一步到最后一步都是同一条。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3 原图。(a) 块内各位置的权重分布，红线是 DFlash 的固定指数衰减，蓝线是 D-PACE 在训练四个阶段的取值，越到后期重心越往高位走。(b) 第一个 epoch 中段的逐步权重热图，同一位的权重每一步都在变，因为它是按当批样本现算的。(c) MATH-500 上接受长度随训练的变化，橙线 DFlash 在第六轮后被标了 overfitting，其余三条是 D-PACE 及其两个分量消融。小字点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个错配的性质要说准。权重数值本身没有错，错的是它不认识眼下的局面。它只由位置决定，跟此刻谁在拖后腿无关。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">审批链可以借来说。五个签批人串联，第五位再懂行，第三位不签字，文件永远到不了他手上。给整条链按顺序递减配预算，等于把资源压在第一关，而第一关通常是最不会出错的那一关。等到第三关成了瓶颈，预算表还是那张表。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">组织里也有同样的惯性。年初定的分配表，年底没人愿意改，改表等于承认年初判断错了。模型这边没有这个顾虑，权重每一步重算一次，多出来的时间不到百分之三。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE PRODUCT</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">把账算成连乘</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要动态，先得有个量能读出眼下谁在拖后腿。论文找的是接受长度的期望。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对非负整数来说，期望可以写成尾和，也就是每个长度至少达到 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>k</i></span><span leaf=""> 的概率之和。第 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>k</i></span><span leaf=""> 位之前全被接受的概率，按链式法则是每位通过率的连乘。两条合起来，期望等于这些连乘的和。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:396px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里的 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>a</i><sub>i</sub></span><span leaf=""> 是逐位通过率。训练时拿不到，它由验收器在推理时决定。论文用草稿模型对目标会选的那个 token 给出的概率 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>q</i><sub>i</sub></span><span leaf=""> 顶上，把期望换成一个可算的代理。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个替身靠不靠得住，作者在 128 条 MATH-500 题上逐块算了秩相关。代理值与实测接受长度的 Spearman 系数是 0.84，把每位置信度直接相加是 0.79（图 1a）。差别不大，方向一致。作者自己说这只是经验支持，不算证明。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。(a) 128 条 MATH-500 题上逐块统计，横轴是代理值，纵轴是实测接受长度，线是分箱均值，阴影是正负一个标准差，Spearman 系数 0.84。代理值高的块，实测也长。(b) 四个目标配置上 DFlash 与 D-PACE 的平均接受长度，每组柱子上方标了相对提升。小字点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">0.84 与 0.79 差得不多，可这 0.05 说的是一件正经事。逐个位置相加会漏掉前缀的乘法结构，而乘法结构正是验收的规则。两个统计量分得开，说明前人的直觉对了一半。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条线还有前史。EAGLE-2 早就观察到，一条路径上置信度的连乘与该路径被接受的比例相关，它把这个量用在推理时的树剪枝上。DFlash 这类单轨迹草稿器一块只有一条路径，同一个量就从剪枝工具变成了训练用的光滑代理。这篇有一半功夫，是把别人的推理技巧挪进训练目标。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">推导的枢纽是一个恒等式。把效用对置信度的导数写成置信度乘上对对数置信度的导数，前一半是敏感度，后一半正好是交叉熵的梯度方向。于是这一位对接受长度有多重要，可以直接变成这一项交叉熵该乘多少。整套方法落在一行链式法则上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有了代理，对 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>q</i><sub>j</sub></span><span leaf=""> 求偏导，每一位的系数就出来了。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:500px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个式子读起来是两件事相乘。前面是前缀置信，走到这一位的概率。后面是后续价值，从这一位往后还能收多少长度。乘法，因为验收就是乘法。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">后面那一项值得多看一眼。它等于从第 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>j</i></span><span leaf=""> 位往后还能收多少，条件是通过了第 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>j</i></span><span leaf=""> 位。这个量在强化学习里叫价值，通常要靠另一个网络去估。这里不用估，置信度连乘就能解析算出来。省掉一个模型，也省掉一份误差。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">落地时有个数值坑。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>B</i></span><span leaf=""> 个小于 1 的数连乘，几步就掉到零，权重全灭。论文给每个置信度做一次朝 1 的插值再连乘，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03B1;</i></span><span leaf=""> 取 0.5。这个平滑只用在权重里，交叉熵那一项还是原来的负对数似然，1/q 的梯度一点没动。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">不对称是有讲究的。平滑如果也进损失，模型会去拟合被抬高过的置信度，似然跟着走偏。论文把 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03B1;</i></span><span leaf=""> 设成 0 试了一次，三个配置的接受长度全塌到 1.02 上下，草稿等于全废。在 0.3 到 0.7 之间很平，到 0.9 又退回 4.32，平滑过头会把自适应信号抹平。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二处分离在梯度上。权重算出来之后被 detach 掉，当常数用。要是让它回流，模型会发现一条捷径，压低自己的置信度就能改小权重，损失跟着变小，学的方向就歪了。值算值，梯度算梯度，两件事不混。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。左边是 DFlash，六个位置的权重是一条从高到低的固定曲线，每个位置乘各自的交叉熵。右边是 D-PACE，权重由前缀连乘和后续价值两路算出来，再乘交叉熵。两边都是加权交叉熵，差别全在权重怎么来。小字点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里藏着一个能搬走的手法。目标函数的值只用来算权重，梯度留给原来的似然。序列级的效用被拆成逐位的信用，模型学的还是逐 token 的下一个词。任何带前缀截断的任务都能这么拆，多 token 预测头、提前退出、树搜索的剪枝，结构一样。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE BACKFIRE</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">直接优化会崩</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">接下来是这篇最值得看的地方。既然代理值与接受长度相关 0.84，为什么不直接最大化它。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文试了。这个基线叫 Accept-rate，损失就是把那个代理取负，不加平滑，也不把权重拆出来。结果在表 1 里，加速比 0.77 倍，接受长度 1.03。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">0.77 倍的意思是比不加速还慢百分之二十三。草稿还在猜，验证还在跑，猜出来的全被拒，白付一笔验证开销。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">原因不难推。token 似然和每位接受贡献放进同一条梯度路径，模型就有了一条捷径，把某些位的置信度堆高，短期读数就上去，可 token 分布已经走样。再叠上没有平滑，前面几位的低置信直接把后面的权重压成零。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">同一个目标函数，当权重用是增益，当损失用是崩溃。可微和可优化是两件事。目标能不能当损失，取决于它在计算图里站在哪，跟它写出来多漂亮无关。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要说清这不是稻草人。直接最大化接受长度是最自然的第一反应，任何人看到 0.84 的相关性都会先试这一步。论文把它做成基线放进主表，说明作者自己走过这条路。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">另外两个基线在说同一件事。Top-3 前缀掩码把权重做成 0 或 1，前面有任何一个 token 掉出草稿前三名，这一位就不计损失。这个掩码借自 GRIFFIN，论文只借了掩码，没有搬整套方法。听起来更贴规则，实测 2.80 倍、3.93，比 DFlash 还低。0 和 1 之间那段渐变的信用分配被扔掉了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个更细的实验。把权重里的草稿置信度换成目标模型对同一个 token 的概率，其余不动。结果是 3.01 倍、4.25，几乎贴着 DFlash。目标模型的概率跟草稿好坏无关，它读不出这个草稿模型此刻卡在哪。瓶颈是一个相对量。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">块长那一组是机制证据。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>B</i></span><span leaf=""> 取 8、12、16，接受长度提升 5.2%、8.3%、10.2%，加速比 4.2%、7.1%、9.2%。块越长，权重错配的代价越大，收益也越大。这条单调关系说明涨的不是调参运气。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">训练曲线也支持这个读法。DFlash 在第 6 轮之后基本停住，5.44 涨到 5.48 就没了后劲，论文在图里给它标了 overfitting。D-PACE 到第 8 轮还在涨，6.15、6.16，第 9 轮略回 6.13。前几位练到饱和之后，固定权重就没有东西可挪，动态权重还能往后挪。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">消融把权重拆成两半。只留后续价值，第九轮 5.58，比 DFlash 的 5.48 高一点。只留前缀置信，6.04。两个都留，6.13。前缀项是主项，它回答走得到走不到，后面那一项回答走到了还值多少。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 1</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">同一个目标，四种用法</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:92px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">方法</span><span style="width:92px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">加速比</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">接受长度</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:92px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">DFlash 基线</span><span style="width:92px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">2.93×</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#52525B;font-weight:600;line-height:1.4;" leaf="">4.10</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:92px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Top-3 掩码</span><span style="width:92px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">2.80×</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#52525B;font-weight:600;line-height:1.4;" leaf="">3.93</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:92px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">直接最大化</span><span style="width:92px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">0.77×</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">1.03</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:92px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">D-PACE</span><span style="width:92px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">3.20×</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">4.52</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法先看第三行。Qwen3-4B 三层草稿，取原文表 1 的 T 等于 0 平均列。0.77 倍是与自回归解码相比，也就是比不加速更慢。最后两行用的是同一个目标函数，唯一的差别在它被放在计算图的哪个位置。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">再补一个迁移读数。换到 Llama-3.1-8B-Instruct 与 Qwen3-8B，三层草稿，贪心解码，六项基准每一项都赢，平均接受长度分别涨约 12.5% 与 12.8%。训练开销在单张 H200 上从每步 173 毫秒到 177 毫秒。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">采样解码同样成立。温度取 1，三层草稿从 2.74 倍到 2.96 倍，接受长度从 3.86 到 4.19。五层草稿在 MATH-500 上做到 4.47 倍，是全表最高的一格。深度和收益不冲突，这一点对做部署的人有用。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">算力账也值得记。三层草稿训练一次约 15 张 H200 小时，论文里主实验、基线和消融加起来 465 张 H200 小时。这个量级说明它是一组精巧的小实验，不是大工程，结论的边界也跟着窄。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE LEDGER</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">结账的人</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">回到开头那句话。它反驳的默认假设很朴素。并行草稿器的差距要靠更深的网络、更大的草稿、更好的结构去补，训练目标只是配菜。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">证据有三组。固定权重在训练后期和早期样本上都会错配，动态权重把接受长度从 4.10 推到 4.52，六项基准全线赢。同一个目标直接当损失用会崩到 0.77 倍。权重换成目标模型的概率就失效。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对我们的意味分两层。做推理服务的人，草稿模型的训练目标值得单独审一遍。位置权重看着只是超参，可能压着最后百分之十的吞吐。做训练的人，这篇给了一个能复用的拆法，效用负责分账，似然负责梯度。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个拆法在别处也有对应物。蒸馏靠温度加权，课程学习靠样本加权，强化学习靠优势归一化，三处都在改权重而不动目标。区别在于那些权重多半靠经验拍，这里的权重从目标函数身上求出来，每一项都能追回一条链式法则。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个做评测的角度。只报平均加速比，会漏掉 0.77 这种崩溃。论文把 Accept-rate 放进主表当反例，比藏进附录诚实。以后看到哪篇加速工作只给最好的一组配置，先问一句它的同族基线在哪。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界要写清。推导只对一次前向出整块的草稿器成立。自回归草稿器不行，后面的草稿依赖前面的隐状态，固定前缀的分解在训练时就断了。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>q</i><sub>i</sub></span><span leaf=""> 只是接受率的代理，硬匹配验收下接受是一个离散事件，论文也承认早期训练时这个代理对得不准，而且没有单独评估这个误差。实验只覆盖 DFlash 一族、三个目标模型、六个基准。KL 蒸馏那个变体只有推导，没有实验。加速比在单张 L40S 上测，批大小和并发都没写，生产环境的收益要看实际负载。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有两条地基要说。验收如果改成按概率接受而不是硬匹配，代理的含义会变，权重未必还能这么算。草稿器如果改成自回归，前缀分解直接失效。这两条都不是边角，是这套推导站得住的前提。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最后一层。8% 到 10% 是相对 DFlash 的提升，不是相对自回归的提升。绝对数字是 2.93 到 3.20，放在整个推理栈里不算大。可它不增加显存，不改推理路径，只在训练时多算几行权重。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">加速的余量，藏在目标的形状里</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句话还有下半句。形状要跟规则对上。规则是前缀全对才算数，目标就得按前缀全对分账。很多系统慢，跟算力不够没关系，是目标和规则各说各话。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Meta 的端侧基模 Muse Glimmer 30B，技术报告里写明草稿模型用 D-PACE 的目标训练。这条比任何消融都说明问题，工业界要的是能落地的几个百分点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">草稿是一次连乘。训练目标如果按加法给分，最后总要在验收那一步补回来。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 arXiv 2605.18810，D-PACE，Dynamic Position-Aware Cross-Entropy for Parallel Speculative Drafting，Tianyu Wu、Yu Yao、Zhenting Qi、Han Zheng、Zhuohan Wang、Haoran Ma、Lawrence Liao、Himabindu Lakkaraju、Ju Li、Yilun Du，哈佛与 MIT，2026 年 5 月，NeurIPS 2026 论文。正文数字与英文表述按 PDF 全文与 arXiv HTML 版逐条核对。图 1、图 2、图 3 取自原文矢量图，两个公式按第三节重排，表按原文表 1 重制。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

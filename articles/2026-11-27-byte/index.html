@@ -1,0 +1,192 @@
+<title>Nature | 字节模型输在起跑线</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">分词器把文本压成词块，字母在门口就被收走了。</span><span style="border-bottom:2px solid #52525B;"><span leaf="">补回字母最便宜的路，是改装一个已经学会说话的模型</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">草莓里有几个 r。这道题从 2023 年传到 2026 年，多数模型的答案还是两个。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">人类小孩不会错。小孩看见的是 s t r a w b e r r y 这十个字母，模型看见的是一个或者两个词块，字母根本没有进入过它的前向传播。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这件事一直被当作大模型的先天短板。绕开它有唯一一条正路，从零训练一个字节级模型，让每个字节都进网络。代价是重跑一遍预训练，而且跑完通常还不如同规模的子词模型，于是这条路走了几年，走的人越来越少。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">10 月 7 日，Nature 刊出一篇论文，把这条路整个换掉了。Ai2 与剑桥的团队没有重造模型，他们把三个已经训练好的模型改装成字节模型。标题很朴素，Retrofitting language models to operate over bytes，一作 Benjamin Minixhofer，资深作者 Valentin Hofmann。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">49.1B token 的追加训练，不到典型预训练预算的 1%。改装后的 Bolmo 7B 在字母任务上从 54.3 涨到 78.1，综合分 62.5，原模型 62.3。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">起跑线决定了十年的落后</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">二十三点八分里，十六点四是补课</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">便宜的改装，贵在天花板</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE STARTING LINE</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">起跑线决定了十年的落后</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先看结构。字节级模型这条线并不新，BLT、DTP、H-Net 都属于同一个家族，论文把它们统称为 LTLM，latent tokenizer language model。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">一句话能说清它的做法。字节先过一层浅编码器，边界预测器决定在哪里切段，切出来的 patch 交给原来那个大 Transformer，出来之后再摊回字节。最贵的计算只作用在 patch 上，所以比逐字节跑 Transformer 便宜得多。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这几家的差别主要在切段方式。BLT 按熵切，熵高的地方细切，熵低的地方粗切；H-Net 分层切；DTP 用动态池化。切法不同，后面接的还是同一个大 Transformer，思路是一致的，把便宜的计算放在字节上，把贵的计算放在压缩后的片段上。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1a 原图。从下往上看，字节先经局部编码器合成表示，边界预测器用未来 1 个字节决定切点，pool 成 patch 进 Transformer，再 depool 回字节，由局部解码器逐个吐出来。右侧一列是每一步的张量形状。字偏小，点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">局部编码器和局部解码器都只用 mLSTM，编码器 1 层，解码器 4 层。整套结构里有两个细节值得记一下，边界预测器是非因果的，它能看到后面 1 个字节，但只在 prefill 阶段用；输出端把字节词表从 256 扩到 512，让每个字节多出一个带边界的版本，这样预测边界不需要额外位置。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1b/c/d 原图。三栏从左到右是子词模型、早期字节模型、改装后的模型，同一种颜色是同一个词块在三栏里的位置。看两个蓝框。最左和最右的左下角都是非因果边界，中间那栏是因果，只能看左边。早期字节模型丢掉的就是这条通道，切点定不准。改装后把它拿回来，右上角的输出边界预测也保住了。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套设计对着一个具体的历史问题。早先的 LTLM 在边界和表示之间只能保一个，边界准了，patch 的表示就偏离原模型；表示忠实了，切段又切得不对。论文的原话是，早先的方法不得不在两者之间做选择。byteification 的办法是把 prefill 和 decode 分开处理，prefill 用非因果边界，decode 用融合词表里的边界符号，两边都能对上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这句话听着是工程细节，它决定了改装能不能收敛。阶段一要复现原模型的行为，如果切段位置和原分词器（tokenizer）差得多，局部编码器学到的东西和全局模型期待的东西就对不上，蒸馏会一直打架。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">输入嵌入那一行更直白。每个字节的向量里，加了一份「以这个位置结尾的最长已知子词」的嵌入。举个例子，字节序列是下划线 f l o w，而词表里有下划线、下划线 f、下划线 f l 和 o，没有下划线 f l o，那么这一串里每个位置都能找到一个后缀去对齐。模型一边读字节，一边被告知「你正走到哪个已知词块的第几个字母」。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结构早就有了，问题在别处。论文问的是，既然字节级模型在效率与性能的权衡上一直被认为有优势，为什么到今天没有一个主流模型用它。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">原文给的假设，我照抄在这里。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">We hypothesize that the key reason for this mismatch between theory and practice is that existing approaches to byte-level language modelling focus predominantly on training a new byte-level model from a random initialization and comparing it against a subword-level LLM also trained from a random initialization.</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">翻成中文，过去所有字节级论文，都在从随机初始化开始训一个新模型，然后和一个同样从零训的子词模型比分数。这个比法看起来公平，实际上漏掉了一件事。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">今天最好的子词模型不是从零训出来的。它们站在一条很长的流水线上，数据配比、架构、后训练，每一环都在往前推，一个新模型接上去就能继承。字节级这边每篇论文都要自己重跑一遍流水线，跑完再去和别人的终点比。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">架构差不出这个量级。差的是复利。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还在 1B 上做了一遍。OLMo 2 1B 改装成 Bolmo 1B，参数量反而少了 1000 万，字母任务和综合分的走势与 7B 一致。规模小一号，结论不变，说明这套改装吃的不是某个特定尺寸的红利。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">参数账也算得清。Bolmo 7B 比 Olmo 3 7B 多 3.3 亿参数，涨幅 4.5%，多出来的全在局部编码器和解码器上，输出嵌入矩阵被删掉抵了一部分。Bwen 多 1.5%，Blama 多 2.7%。换一条输入通道，代价是百分之一到五的参数量。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文表 1 里的几个数能说明问题。从零训练的 BLT 7B 有 10.55B 参数，核心任务平均 48.9。EvaByte 6.5B 是 45.7，TFree-HAT 7B 是 56.5。改装出来的 Bolmo 7B 只有 7.63B 参数，拿到 62.5。参数更少，分数高出 13.6。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">STEM 这一类上，Bolmo 比 BLT 高 16.5 个百分点。论文把这个数写进了摘要，因为它是整篇文章里最直接的一次对照，同样大小的字节模型，一个从零训，一个改装，差出一大截。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">改装分两步。第一步冻结原来的大模型，只训新增的局部编码器、局部解码器、边界预测器和输出头，目标是精确复现原模型的行为。第二步放开全部参数，让它学会使用字节信息。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第一步的目标函数就是下面这个交叉熵。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:416px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里的 <i>b</i><sub>t</sub> 是原分词器在第 <i>t</i> 个字节后给出的边界，<i>p</i><sub>t</sub> 是新边界预测器给出的概率。两边对齐，新组件就学会了在原来的位置上切段。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一步不负责提分，它负责给第二步一个不坏的起点。论文做了消融，跳过第一步直接训第二阶段，1B 模型掉得比 7B 明显，说明小模型在换表示的那一瞬间更容易忘掉原来的能力。作者也留了一句，规模再大下去，第一步也许会变得不那么重要。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">让我停下来的是输入侧那一行。改装后的模型并没有把原子词嵌入扔掉。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">每个字节的表示，等于字节自己的嵌入，加上以这个位置结尾的最长子词嵌入。前一项是新的，后一项是从原模型搬过来的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">也就是说，分词器的知识没有消失。它从一道必须经过的关口，变成了输入侧的一条提示。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我的判断是，这一步才是 byteification 能成立的关键。局部编码器只有 1 层 mLSTM，没有这条提示，它撑不起原模型几十层 Transformer 攒下的表示。论文自己也承认，把局部编码器做大可以达到同样效果，只是保留子词嵌入更便宜。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">所以「删掉分词器」这个说法并不准确。分词器被降级了，没有被删除。它的判断被搬到了边界预测器里，它的知识被搬到了输入嵌入里，只剩下切分这个动作留在了外面。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这也解释了一个容易被忽略的现象。改装后的模型在字符任务上大幅领先，但在数学上退步，原因可能是同一条。子词嵌入把词当成一个整体喂进来，模型仍然习惯于按词思考，字节层只是多给了一份细节。当任务需要的是词的组合而不是词的拼写时，多出来的这份细节没什么用，反而占掉了一部分表示容量。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE LEDGER</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">二十三点八分里，十六点四是补课</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">架构讲完，还有一个更基本的问题。字母能力到底是从哪来的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文在训练数据里加了约 7500 万 token 的字符任务，占总量的 0.04%。任务是拼读、倒序、替换、删除、交换字符，词表 15 万个英文词，和评测集零重叠，避免污染。这批数据全部是英文。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">信息在对照组。作者拿 Olmo 3 原模型，在同一批数据上继续训练，训练设置和 Bolmo 完全一样，唯一的区别是架构没换。这个模型在表里叫 Olmo 3 7B (CT)。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三个数字排在一起，账就清楚了。原模型字母任务 54.3，续训之后 70.7，改装之后 78.1。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">23.8 分的总涨幅里，16.4 分来自补课，7.4 分来自换接口。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">另外两个基准给出同样的比例。CUTE 上是 54.7、74.6、80.9。EXECUTE 上是 53.8、66.9、75.4。换接口那一段，三次都在 6 到 11 分之间，稳定但不惊人。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这两个基准量的不是同一件事。CUTE 问的是模型是否理解自己 token 内部的构成，一个词被切成三块，模型知不知道这三块拼起来是什么。EXECUTE 是多语言的字符级理解。两个都涨，说明涨的不是英文拼写的应试能力。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文对早期字节模型给了一个解释。字符理解主要靠规模长出来，字节模型本该用更少的规模拿到它，但对照的 Olmo 3 训过的 token 远多于那些从零训的字节模型，规模把差距补了回来。改装把这条路缩短了，7500 万 token 的练习，抵掉了一部分规模。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">0.04% 的数据，换掉三分之二的涨幅，这个比例值得停一下。它说明想让模型识字，花在形式上的心思比花在数量上更值。同样多的 token，普通文本喂进去，字母仍然学不到；换成拼写题，一下就通了。补课的成本低到可以忽略，这也解释了这条路为什么在工程上立刻可用。</span></p></section>
+<section style="margin:2px 10px 34px;">
+<p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 1</span></p>
+<p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">同一套数据，三种架构，三组分数</span></p>
+<section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;">
+<section style="padding:14px 0 12px;border-bottom:0.8px solid #E4E4E7;"><p style="margin:0 0 9px;font-size:10px;color:#A1A1AA;letter-spacing:1.6px;"><span leaf="">字母理解 Char 平均</span><span style="margin-left:9px;font-size:9.5px;color:#8C5A4A;letter-spacing:1.2px;" leaf="">+23.8</span></p><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">Olmo 3 7B</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">基线</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">54.3</span></section><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">同上续训</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">补课</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">70.7</span></section><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">Bolmo 7B</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">改装</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">78.1</span></section></section><section style="padding:14px 0 12px;border-bottom:0.8px solid #E4E4E7;"><p style="margin:0 0 9px;font-size:10px;color:#A1A1AA;letter-spacing:1.6px;"><span leaf="">综合 7B 套件</span><span style="margin-left:9px;font-size:9.5px;color:#8C5A4A;letter-spacing:1.2px;" leaf="">+0.2</span></p><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">Olmo 3 7B</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">基线</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">62.3</span></section><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">同上续训</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">补课</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">61.9</span></section><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">Bolmo 7B</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">改装</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">62.5</span></section></section><section style="padding:14px 0 12px;"><p style="margin:0 0 9px;font-size:10px;color:#A1A1AA;letter-spacing:1.6px;"><span leaf="">数学 Math 平均</span><span style="margin-left:9px;font-size:9.5px;color:#8C5A4A;letter-spacing:1.2px;" leaf="">−6.4</span></p><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">Olmo 3 7B</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">基线</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">55.3</span></section><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">同上续训</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">补课</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">49.8</span></section><section style="display:flex;align-items:baseline;padding:3px 0;"><span style="width:96px;font-size:11.5px;color:#52525B;letter-spacing:0.2px;white-space:nowrap;" leaf="">Bolmo 7B</span><span style="width:56px;font-size:9.5px;color:#A1A1AA;letter-spacing:0.8px;white-space:nowrap;" leaf="">改装</span><span style="flex:1;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#8A8A93;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;" leaf="">48.9</span></section></section>
+</section>
+<p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法先看第一组。54.3 到 70.7 是补课的收益，70.7 到 78.1 是换接口的收益。后两组是同一批数据下的代价，补课本身就让数学掉了 5.5 分，换接口再掉 0.9 分。数据来自论文表 1。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个分解，二手报道基本都跳过了。它改变了整篇论文的读法。只看 54.3 到 78.1，结论是字节表示带来了识字能力。看完整三个数，结论是补课带来了大部分识字能力，字节表示把补课的效果又抬高了一截。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还有一句更硬的观察。它说在这么短的训练日程下，字节级模型不会自己学会字符知识，这批合成数据是必要的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">字节通道不会自己教会模型识字。它让同样的练习落得更实。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个反证。这批练习数据全是英文，评测用的 EXECUTE 却覆盖多种文字系统，分数照样涨。练的不是词表里那 15 万个词，是「把词拆开看」这个动作。动作学会了，换一种文字也能用。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这件事在企业软件里天天发生。上一套新系统，标准流程是先培训员工，再切换系统。只培训不换系统，效率能追回七成，剩下的卡在系统本身。只换系统不培训，员工不会用，效率反而掉。顺序反了，两件事都白做。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个类比有实指。论文的两阶段就是影子运行。第一阶段冻结主体，让新组件模仿旧行为，输出对齐了才算过。第二阶段放开参数，让它在真实任务上自己找路。企业里换核心系统，也是先并行跑一段，确认两边结果一致，再切主库。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">识字这件事有两半，一半是练习，一半是接口。</span></span><span leaf="">练习便宜，见效快，有上限。接口贵，见效慢，抬高上限。多数团队只做前一半，然后在 70 分附近停住。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">补课这个做法在业界早就有。给模型喂拼写数据，谁都会。停在 70.7 的原因很物理，token 级的模型再怎么练字母，字母也不在它的输入里。它练出来的是一个很好的猜测器，猜的是词形，不是字。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE PRICE</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">便宜的改装，贵在天花板</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">平均分最容易骗人。Bolmo 62.5 对 Olmo 62.3，看上去是平手。拆开看完全不是。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数学从 55.3 掉到 48.9，掉 6.4 分。Qwen3 到 Bwen 掉得更多，68.2 到 60.2，掉 8 分。Llama 3 到 Blama，35.8 到 30.4。三个模型，三个方向，都在掉。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">代码的首答通过率也在掉。HumanEval 上 Llama 3 是 40.8，Blama 是 32.9。Qwen3 是 71.0，Bwen 是 62.9。DeepSeek LeetCode 上更夸张，Qwen3 8.2，Bwen 5.9。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">升的是 pass@16。Bwen 69.0 对 Qwen3 60.7，Bolmo 56.4 对 Olmo 49.7，Blama 52.0 对 Llama 46.6。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文对这个现象很克制。它说首答低、多次采样高，说明字节模型的输出更多样。但这个多样性也可能来自采样器和 512 词表的相互作用，因为采样参数对所有模型是一样的。要下结论，得先画出质量与多样性的帕累托前沿。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我把这段话读成一个提醒。pass@16 变高不等于代码能力变强，它可能只是分布变宽了。平均分把这些互相抵消的东西压成一个数，看上去风平浪静。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个代价在效率上，方向却是反的。图 2 是每字节算力与任务分数的帕累托前沿。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2。横轴是每字节的算力，纵轴是核心任务平均分，越靠左上越好，黄色区域是帕累托最优的范围。两个黑色方块是扩词表之后的子词模型，20 万词表那个点 55.4 分，40 万词表那个点更贵，分数反而掉到 54.3，被左边直接支配。菱形和三角是字节模型调压缩率的结果，从 6.2 调到 8.5，速度一路往上，分数平滑下降。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">子词模型想变快，只能扩词表。论文把 Olmo 的词表扩到 20 万和 40 万，分数还撑得住，但 softmax 越来越贵，在 20 万到 40 万之间被帕累托支配。再往上扩，代价超过收益。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">顺带一个和直觉相反的结果。调压缩率时论文试了三种切段策略，按 BPE 合并、按熵、按交叉熵。此前的字节模型多按熵切，这回 BPE 合并赢了。作者的解释是，BPE 合并在达到同样压缩率时做的合并次数最少，离原模型最近，改装要的就是这个近。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">速度这一项也补上了。论文说改装后的模型推理速度已经接近原模型。字节模型过去常被认为慢，因为它要逐字节生成。加了一层 patch 之后，主要计算落在 patch 上，慢的问题被摊薄了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">字节模型没有这个瓶颈。每个 patch 平均装多少字节，是一个可以直接调的参数，从 6.2 调到 8.5，速度一直往上走，分数平滑下降，不会被谁支配。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">词表是一个有限的杠杆，patch 是一个连续的旋钮。</span></span><span leaf="">前者拧到头就卡住，后者可以一直拧。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三个收益不在模型里，在生态里。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">非论文原图。按论文 Figure 3 的四个读数重绘。上面一对相减，得到指令跟随的差值。虚线框表示这个差值不是训练出来的，是算出来的。把它整体加到 Bolmo 基座上，IFEval 从 31 跳到 67，全程没有训练。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Olmo 3 有一个用强化学习做过指令跟随的版本。作者把后训练版和基座版的权重差，直接加到 Bolmo 对应的层上，这一步叫 task arithmetic，不需要任何额外训练。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">IFEval 从 31 涨到 67，和原版后训练模型打平。论文还提了一个前提，被搬运的模型，嵌入需要能退回到基座的值而不掉分，这一点通常成立，但不是总成立。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">byteification 卖的东西，一半是省下来的算力，一半是继承权。一个新表示最难的部分，在于没人愿意为它重写整套工具链。后训练那套东西，数据管线、奖励模型、分布式推理，都是围绕子词词表长出来的。能直接继承，比省下那 99% 的算力更值钱。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界也要说清楚。规模只做到 1B 和 8B，再大没有验证。字母练习只有英文，作者说多语言的字符能力是意外收获，EXECUTE 有提升，但没有专门测。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">中文尤其没有答案。一个汉字在 UTF-8 里占三个字节，字节不等于字符。这套方法对中日韩文字是加分还是减分，论文一个字都没提。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有那个 1%。分母是典型预训练预算，不包含原模型已经花掉的成本。改装便宜，前提是你手上已经有一个足够好的模型。从零开始的人，用不上这套方法。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">CLOSING</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">把接口和练习分开算</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">回到开头那道题。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">一个模型答错草莓里有几个 r，原因不在聪明程度。它从来没被允许看见那十个字母。你可以给它补一万道拼写题，它能学会把常见词倒过来，遇到新词仍然只能猜。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换一条字节通道，字母第一次进入前向传播。补课的效果立刻不同，因为练习终于落在了正确的位置上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个结构在别的地方也成立。一个人做不好某件事，可能缺练习，也可能缺一个能看见细节的位置。给一个看不见细节的人加练习，他会变成一个熟练的猜测者。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">接口决定你能练到什么程度，练习决定你离上限有多近</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">如果要挑两个观察点，一个是规模，这套方法能不能推到 70B 以上，局部编码器的容量会不会成为新的瓶颈。另一个是中日韩文字，一个汉字三个字节，切段策略和英文完全不同，那里才是压力测试。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文最后说，字节级模型有可能是未来语言模型的基础。这个判断还早。8B 的规模，英文的练习数据，掉下去的数学分，都说明它现在只是一个更便宜的选项。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">但它给出的方法值得记住。当一个领域的底层表示出了问题，不一定要推倒重来。先让它精确复刻旧系统，再放开它去超越。这套顺序可以原样搬到生物序列、化学式、图结构，凡是表示层还在将就的地方都用得上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">复刻这一步看着笨，它是唯一能让旧系统的积累不白费的办法。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 Nature 第 658 卷（2026 年 10 月 22 日刊，10 月 7 日在线）Retrofitting language models to operate over bytes，Benjamin Minixhofer 等，DOI 10.1038/s41586-026-11111-4，开放获取。表 1、图 1 与图 2 截自原文，图 3 按原文数据重绘，两张公式图按原文公式重排。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

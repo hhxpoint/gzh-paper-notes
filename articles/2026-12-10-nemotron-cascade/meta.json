@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-10",
+  "slug": "nemotron-cascade",
+  "title": "NeurIPS 2026 最佳论文 | 对齐删掉题代码反涨十分",
+  "source": "NeurIPS 2026",
+  "judgment": "优化的是 token 效率，压缩必须先于扩展",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 6,
+  "characters": 4513
+}

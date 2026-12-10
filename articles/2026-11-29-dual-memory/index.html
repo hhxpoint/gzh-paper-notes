@@ -1,0 +1,177 @@
+<title>Nature MI | 长上下文的钱花在缓冲</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">一层只加十个慢变量，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">七百八十四步就记住了</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">七月的 Nature Machine Intelligence 上有一篇芯片论文，标题直译是《双记忆通路神经形态网络的算法硬件协同设计》。第一作者 Pengfei Sun 在帝国理工电子工程系，合作者来自苏黎世大学与苏黎世联邦理工的神经信息研究所、牛津的神经回路与行为中心，通讯作者 Danyal Akarca 同时挂帝国理工和剑桥的认知与脑科学单元。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文要解决的事很小，也很硬。脉冲神经网络擅长事件驱动，来一个事件算一次，没事件就不耗电。这套机制在听觉前端和事件相机上跑了十几年，短板一直没补上，它记不住长上下文。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">漏电整合发放神经元的膜电位按时间常数泄漏，几毫秒前的输入就被冲淡了。想记住几百步之前发生过什么，主流有两条路。一条加循环连接，把本层自己的活动再喂回来。另一条给突触加可学习的延迟，让脉冲晚一点到，拿时间当缓冲。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两条路都有效，都贵。循环连接的权重是层宽乘层宽，宽度翻倍参数翻四倍，每一拍还要把整层活动搬一遍。延迟要给每条连接存一个时间标签，片上缓冲的深度跟着最大延迟线性长。前者毁掉稀疏，后者毁掉面积。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文给第三条路。每层额外维护一个很小的慢状态，维度取十个到四十个，隐藏层是一百二十八到两百个神经元。这个状态吸收最近一小段活动，压成一个向量，乘上读出矩阵，当作额外电流注回神经元。快通路一根线没动，脉冲照旧稀疏。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数字先摆出来。置换像素的 MNIST 上，延迟网络 72.06%，这套结构 97.32%。听觉的 SHD 上，延迟网络 90.98%，它 91.69%。硬件按 22nm 工艺做完版图后仿，吞吐是 Loihi2 的四倍以上，每步能耗不到五分之一。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">四种架构的账单，差在缓冲不在权重</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">慢状态只管调制，抽掉快通路就退回瞎猜</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">五倍能效来自每步少搬的那几次</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">BUDGET</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">账单差在缓冲，不在权重</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文 Figure 1a 把四代结构排成一张账单，每行三样东西，结构示意、离散时间下的更新式、参数与动态缓冲的规模。这四行放在一起看，能看出一件事，这四十年大家一直在为同一笔开销付钱，只是付在不同科目上。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 1</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">四种结构，参数与动态缓冲的规模</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:96px;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">结构</span><span style="flex:1;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">参数</span><span style="width:118px;text-align:right;font-size:9.5px;letter-spacing:1.4px;color:#A1A1AA;" leaf="">动态缓冲</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:96px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">前馈</span><span style="flex:1;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">MN</span><span style="width:118px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">N</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:96px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">循环</span><span style="flex:1;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">MN + N²</span><span style="width:118px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">2N</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span style="width:96px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">延迟</span><span style="flex:1;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">MN + N</span><span style="width:118px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">N + N × d</span></section><section style="display:flex;align-items:baseline;padding:7px 0;background:#FAFAFA;"><span style="width:96px;font-size:12px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">双通路</span><span style="flex:1;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">MN + Nd + d² + M</span><span style="width:118px;text-align:right;font-family:Georgia,'Times New Roman',serif;font-size:12.5px;color:#52525B;font-weight:600;white-space:nowrap;" leaf="">N + d</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法先看最后一列。M 是输入宽度，N 是输出宽度，也就是神经元数，d 是慢状态维度。四种结构里只有双通路的缓冲不随延迟或层宽平方增长，多出来的只是 d 这一项。数据来自论文 Figure 1a。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">前馈网络只存膜电位，缓冲是 N。循环网络要把上一拍的整层活动留着再乘回来，缓冲翻倍，权重多出 N 的平方。延迟网络聪明在只给每个输出通道配一个延迟，权重只多 N，可每一条都要一个能装下最大延迟的缓冲，于是缓冲变成 N 加 N 乘最大延迟。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">双通路多出三块，读出矩阵 Nd，状态矩阵 d 的平方，压缩向量 M。代入 SHD 的配置，输入一百四十，神经元一百二十八，状态十个，多出来的参数是 1280 加 100 加 140，一共一千五百二十个。缓冲只从 128 涨到 138。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">延迟网络那一行代入同样的数，最大延迟取四十，缓冲是 128 加 128 乘 40，五千二百四十八。两个数字摆在一起，差的是三十八倍。参数上延迟网络只多一百二十八个，缓冲上它多五千一百二十个。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这就是这篇论文真正的切口。它没有把注意力放在神经元模型上，也没有换更省电的器件，它换的是记忆放在哪里。放在连接里就是 N 的平方，放在时间轴里就是缓冲乘延迟，放在一个层共享的低维状态里才只有 d。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">记忆的更新是一步线性递推。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:255px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">A 和 B 由勒让德多项式的帕德近似给出，训练时冻结。x 是上一层脉冲压成的一个标量，m 是那一行十个状态。这个递推每拍只做十次乘加，写回十个寄存器。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">状态怎么进神经元，看第二式。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:366px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">膜电位还是那个漏电积分，第一项衰减，第三项是突触输入，唯一的新东西是中间那一项，从慢状态乘过来的额外电流。两条通路在这一行里会合，物理上却各走各的线。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1b 原图。左半是算法层，上一层的脉冲沿粗箭头走快通路直接进胞体，另一路先积成标量，再更新那个共享慢状态，慢状态的读数作为电流调制胞体。右半是硬件层，稀疏脉冲走权重存储与融合算子，稠密记忆走另一条通路，两边在片上会合。这张图把论文的主张画全了，两条通路从算法到芯片是同一个分法，小字点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">四条基准线上的成绩单摆出来，账单就落到实处。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">顺序记忆的 MNIST 上，前馈 59.00%，循环 74.00%，延迟 88.79%，双通路 99.28%。置换像素的版本更狠，前馈 11.30%，基本等于瞎猜，循环 71.00%，延迟 72.06%，双通路 97.32%。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">听觉两个集子上差距收窄。SHD 上前馈 48.60%，循环 71.40%，延迟 90.98%，双通路 91.69%。SSC 单层上前馈 26.08%，循环 50.90%，延迟 60.01%，双通路 65.09%，双层上延迟 69.40%，双通路 72.90%。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我特意核了参数量，因为摘要里那句「比同类最先进脉冲网络少四到六成参数」很容易被读成全面更省。表格里的实数是另一回事，置换 MNIST 上双通路 61K，延迟网络 43K，双通路多出四成。SHD 上双通路 38K，延迟 37K，参数几乎一样，精度还低两个点，89.00% 对 90.98%，要到 40K 的 II 档才追平。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">四到六成那句是跟 Figure 2c 里那批同精度的模型比的，比的是 RSNN 的十二万、DelRec 和 TC-LIF 那一档，不是跟每一行的基线比。这个区别值得写清楚，不然读者会以为同一精度下参数少一半，回头一核就对不上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更稳的说法是这一句。在同样的精度下，双通路要搬的字节最少。参数只是权重，搬运还包括每拍的膜电位、慢状态和中间累加。把这三样加起来算，差距比参数表上大得多。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2c 的原图，只取置换 MNIST 这一个面板。横轴是模型规模，单位百万参数，纵轴是准确率，红星是双通路的两档配置。看两颗星，横坐标不到六万个参数，纵坐标已经在 95% 以上。同一段横坐标上，延迟网络那个浅点只有 72.06%，循环网络的点要挪到十二万参数才有 71%。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这张图还说明另一件事。双通路的星标落在很窄的一段横坐标里，从四万到六万参数，往上再涨参数，准确率只挪零点几个点。同一张图上，GLIF 和 TC-LIF 要靠十五万到二十万参数才拿到相近的分数。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换个身体来理解这件事。一个团队要记住三个月的项目史，有三种存法。循环连接像每封邮件都抄送全组，人人手上都有一份，谁都能查，代价是存储翻倍、每次开会重读一遍。延迟网络像给每封信排一张投递时间表，还要租一间仓库放所有未投的信。慢状态像每天下班前写一页周报，只写结论和待办。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">周报会丢细节，这一点不能含糊。可它丢的恰好是下一次决策用不上的细节，这也是论文敢把它压到十维的原因。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">MODULATION</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">慢状态只管调制</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一章的证据来自一次消融，我认为是全文最硬的一处。作者把快通路拆掉，只留慢状态驱动神经元，结果在所有数据集上都跌回概率水平，跟记忆维度取多大无关。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">原文的说法是，显式时间状态是一个轻量的上下文调制器，用来强化刺激驱动的脉冲，不充当独立的循环机制。这句限定很关键。慢状态的作用是把最近的活动变成一个偏置电流，让神经元对某类输入更敏感一点。它不负责记住具体内容，内容还在脉冲流里。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一点跟近两年那批脉冲状态空间模型走的路正好相反。那些工作把前馈驱动整个去掉，用残差连接和额外的映射层补回来，参数要多出三倍。论文试了同样的减法，结论是不能减。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">所以容量也不能一味加。Figure 3b 扫了记忆维度和参数预算，曲线在任务相关的时间尺度被覆盖之后就平了，再加大只是多花电。作者的措辞是容量要一起调，不要单独最大化。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个发现关于更新频率。作者让慢状态的注入每若干个时间步才发生一次，中间那些拍只用膜电位自己演化。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3a 原图。横轴是跳步长度，也就是每隔几拍才更新一次慢状态，纵轴是准确率。粉绿两条是视觉任务，全程贴在百分之九十八以上。橙蓝两条是听觉任务，橙线从九十一掉到八十一，蓝线从七十掉到六十四。读法是看两组曲线的斜率差，不看绝对值。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">视觉两条线几乎不动，跳十拍只掉半个点。听觉两条线从第三拍起就往下走，SHD 掉 10 个点，SSC 掉 6 个点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者的推断是，规整的稠密输入能容忍粗更新，不规整的脉冲流需要更紧的耦合。这句推断我认同，还想把它往前推一步。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">记忆的更新节律应该跟着输入的规律性走，而不是跟着任务难度走。同样是长序列，逐像素扫描的图像每一拍都有信息，可信息是平滑的，隔十拍采一次也够用；耳蜗输出的脉冲稀疏又不均匀，隔十拍就可能漏掉一整段音节。这跟任务难不难没关系，跟信号的时间结构有关系。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条规律对做产品的人有直接后果。同一颗芯片跑视觉和跑听觉，慢状态的更新策略应该不一样，前者可以省八成更新，后者一步都不能省。这意味着一颗通用脉冲芯片要做两套配置，或者把更新节律做成可编程的。论文没有把这层写出来，它只报了现象。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三个发现关于慢状态和延迟的关系。作者的假设是，慢状态既然已经带走了长程上下文，长延迟就不必再扛这个活。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">实验把记忆维度压到五，最大延迟窗口也压到五，准确率反而涨了两个点。延迟窗口放大到四十，主要作用是加快收敛，不是提高上限。学到的延迟分布也跟着往短处收，长延迟那条尾巴缩了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个结果的工程含义比数字大。延迟网络里最贵的那部分缓冲，是给长延迟准备的。如果长程交给慢状态，延迟就可以退回本职，只对齐几十毫秒内的时序，缓冲深度从四十降到五，那一行的账单就砍掉了八成。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">类比可以借乐队。指挥不发声，也不替代任何一件乐器，它做的是让所有人在同一拍上进来。慢状态干的也是这个活，它不产生脉冲，只是把阈值之上那一点点电流调高或者调低。抽掉指挥，乐手照谱也能拉完，速度会散，声部会错开。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一层没被实验结果直接证明，作者在方法里补了推导。把膜电位和慢状态并成一个联合状态，转移矩阵是块上三角，谱由膜电位的衰减率和状态矩阵的谱拼成。状态矩阵的谱半径按构造接近 1，梯度沿这些模态衰减得很慢，所以最后一拍的损失能传回几百步之前。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一段解释了一件用实验结果说不清的事。慢状态之所以有效，一半是因为它压缩了历史，另一半是因为它给梯度开了一条衰减更慢的通道。前半是记忆，后半是训练，两件事在同一个矩阵里完成。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界也要说。SHD 上 91.69% 对 90.98%，只高 0.7，五个随机种子，正文没给标准误，这个差距在统计上站不站得住，光看正文判断不了。四个集子的类别数是十、十、二十、三十五，都属于小规模任务。论文没有在任何一个大规模事件数据集上验证。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">BYTES</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">五倍能效来自少搬几次</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">算法讲完，硬件这一半才是论文的另一条腿。作者做的是数字近存计算，22nm FD-SOI 工艺，做完版图后仿，不是流片。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结构上把一拍内的计算拆成四条并行通路，脉冲积分、两条记忆积分、记忆更新。拆得开的前提是依赖被切断，慢状态的更新和它被读出这两件事互不等待，于是最慢那条通路的延迟被压到跟其他三条一样长。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二条优化是算子融合。原来的加速器要让有限状态机把所有神经元过一遍做漏电更新，再过一遍做脉冲积分，每个神经元至少两次静态存储访问。这篇把漏电、积分、记忆注入合并成一次，中间结果放寄存器，每个神经元每拍只访问一次。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三条是异构操作数驻留。脉冲积分是稀疏矩阵乘向量，用输入驻留，权重存储只按非零脉冲取。记忆注入是稠密矩阵乘向量，用输出驻留，神经元状态只写一次。两种访存模式放在同一个核里，总有一种在空转，这就是它拆成两条通路的原因。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">效果摆出来。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4b 与 4c 原图，同一个 SHD 任务。左图是相对实时的最大加速倍数，Loihi2 约四十七，ReckOn 九十三，ElfCore 一百二十，DMP 一百六十八。右图是每步的能耗，单位纳焦，Loihi2 约一百一十二，DenRAM 一百零二，ReckOn 八十三，ElfCore 五十三，DMP 十八。深蓝那根就是这篇的结构。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">按正文的口径，吞吐是数字延迟硬件 Loihi2 的 4 倍以上，是循环架构 ReckOn 的 1.9 倍以上。能效对 Loihi2 和模拟延迟的 DenRAM 都是 5 倍以上。跟最接近的 ElfCore 比，算子融合和异构驻留又拿到了 2.5 倍的能效。面积效率对 ReckOn 是 2 倍，对 ElfCore 只多一点中间累加缓冲。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我的判断在这一节。这五倍能效的来源经常被误读成脉冲稀疏，稀疏只是入场券，真正的账在搬运次数上。同样一条脉冲输入，稀疏乘加省的是计算，静态存储访问一次都不能少，而每次访问的能耗比一次乘加大两个量级。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这也解释了通用脉冲加速器为什么做不好这件事。它们的核要同时服务稀疏脉冲和稠密状态更新，只能选一套数据流，另一套就浪费。拆成两条通路之后，稀疏那条按非零索引取权重，稠密那条按神经元地址连续写，各自都在算力受限区工作，算术强度才上得去。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套思路跟大模型推理最近的走向其实是一回事。都是把访存当成主要成本，把算子融合当成主要手段，把片上缓冲当成稀缺资源。区别在于大模型拼的是带宽，这颗芯片拼的是连缓冲都不要。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界要摆清楚。全部数字来自版图后仿，没有硅片实测，二十二纳米这个节点上后仿与实测的偏差通常在百分之十到二十。四个对比基线的数字取自各自论文，按工艺节点和供电电压归一化，归一化本身就会引入误差。硬件只跑了 SHD 一个任务，十个样本，没有跑视觉那三个集子。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个空白。论文没有报芯片的面积绝对值，也没有报静态功耗，只有归一化的面积效率和每步能耗。放到产品里选型，这两个数比加速倍数更要紧。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">04</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">EDGE</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">这条通路值多少钱</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把三章合起来，这篇论文回答的是一个很具体的工程问题。边缘设备上的长上下文，钱该花在哪。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">答案是把钱花在一条极窄的慢通道上，宽的那条留给脉冲。慢通道十维，占隐藏宽度不到一成，每拍只做十次乘加；宽通道照旧稀疏，一个事件一次乘加。两条通道并行跑，谁也不等谁。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">适合的场景不难想。常开的语音唤醒，助听器的前端分离，事件相机的动作触发，这类设备不缺算力，缺电，而且要在几百毫秒的窗口里判断一件事有没有发生。它们需要的记忆，是「刚才在往哪个方向走」这样一句话，逐帧的原始历史反而用不上。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">省下来的电，都在没搬的那些字节里</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要带走一件可执行的事，就是换一套问法。评估一颗脉冲芯片，先问三个数，每拍搬多少字节，片上缓冲多深，慢状态的维度多大。这三个数决定能效的下限，TOPS 和参数量只决定上限。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套问法也能用回软件。任何一个号称长上下文的模型，都可以问一句，它把历史存在哪里，存在每个连接里，存在每个时间步的缓冲里，还是存在一个层共享的低维状态里。三种存法对应三种成本曲线，跟参数量没关系。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文把硬件架构开源了，代码在 GitHub 上，这一点值得记一笔。脉冲网络这个方向卡了很多年在「演示很漂亮，落地很贵」，能拿出后仿数字、又能把结构放出来的工作不多。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最后还是那句老话要加一遍。这篇的结论建立在四个小数据集和一次后仿上，离量产还差流片、差真实传感器、差温度与工艺角。它证明的是一条设计原则成立，不证明某颗芯片好用。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 Nature Machine Intelligence 第 8 卷第 6 期（2026 年 7 月）Algorithm-hardware co-design of neuromorphic networks with dual memory pathways，Pengfei Sun、Zhe Su、Jascha Achterberg、Giacomo Indiveri、Dan F. M. Goodman、Danyal Akarca，DOI 10.1038/s42256-026-01255-3，预印本 arXiv 2512.07602。正文数字与引语按预印本 v2 逐条核对，图 1b、图 2c、图 3a、图 4b 与 4c 截自原文，表 1 按原文 Figure 1a 重排，两张公式图按原文式 9 与式 10 重排。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

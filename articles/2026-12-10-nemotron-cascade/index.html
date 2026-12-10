@@ -1,0 +1,162 @@
+<title>NeurIPS 2026 最佳论文 | 对齐删掉题代码反涨十分</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">我们以为，想让模型会做题，就得喂它更多题。Nemotron-Cascade 把题删掉之后，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">代码反而涨了十分</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">NeurIPS 2026 在十二月七日放榜，主赛道收到三万零七百零九篇有效投稿，最终录了七千八百九十九篇。最佳论文只有四篇，NVIDIA 的 Nemotron-Cascade 是其中之一。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这是一篇把全部训练配方和训练数据都开源的工作，起步模型是 Qwen3 的 8B 和 14B 底座。它最打眼的成绩，是一个 14B 的模型在编程基准上越过了它的老师 DeepSeek-R1-0528，那个老师有 6710 亿参数，是学生的大约四十八倍。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">让我停下来反复读的，是训练流程里一个看起来自相矛盾的设计，而不是那个以小胜大的结果。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在这套叫 Cascade RL 的流程里，模型先做一轮对齐训练。这一轮的提示词里，数学题和竞赛编程题被专门删掉了。删掉的理由写得很清楚，怕奖励模型在这两类题上给出的信号不如规则验证器可靠。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">然后奇怪的事发生了。就是这一道数学题代码题都没有的对齐阶段，把代码能力推高了整整十分。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">练什么涨什么的常识，在这里失灵了</span></span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">零道数学题，十分代码涨分</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">删掉的不是题，是废话</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">为什么顺序反过来就不行</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE PARADOX</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">零道数学题，十分代码涨分</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先看这件事有多反常识。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">常规的思路是这样。想提升模型的代码能力，就准备更多代码题，用可运行的测试当奖励，让模型在代码上反复练。想提升数学，就堆数学题。练什么，涨什么，这几乎是所有强化学习后训练的起点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Nemotron-Cascade 的第一阶段偏偏不这么干。它做的是对齐，也就是让模型的回答更符合人的偏好，更简洁，更少废话。论文明确写了，这一阶段的数据要把数学和竞赛编程相关的提示词排除掉。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">排除得相当彻底。作者在正文里给了个细节。早期实验里没有排除数学题，结果 AIME2025 掉了两个百分点。于是这几类题被从对齐数据里清了出去。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">也就是说，对齐这一步手里，一道数学题和代码题都没有。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">再看这一步之后发生了什么。论文的表四列出了对齐前后的逐项成绩。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 04</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">对齐阶段前后，8B 思考模型各基准变化</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">基准</span><span style="width:66px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">阶段</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">变化</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">LCB v5</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">代码</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">59.6 → 70.3</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">LCB v6</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">代码</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">56.7 → 67.3</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">AIME 2025</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">数学</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">71.6 → 75.1</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">MMLU-Pro</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">知识</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">74.5 → 76.2</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">ArenaHard</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">对齐</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">71.7 → 89.9</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">IFEval</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">指令</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">66.3 → 45.5</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，左列是基准（LCB 是 LiveCodeBench），中列是领域，右列是对齐前后。除指令遵循外全部上涨，代码两项涨幅最大。口径为 8B 思考模型，pass@1，取自原文表四。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">代码两项各涨了十分上下，AIME2025 涨了三点五，连跟代码毫无关系的知识题也涨了一点七。唯一掉下去的是指令遵循，掉了二十点八分，这个反例后面会讲。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这是一张很值得盯住的表。涨得最猛的两行，恰好是数据里被删掉的那两类题。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还给了一张贯穿全流程的曲线，把 14B 思考模型在 LiveCodeBench v6 上每一步的位置都标了出来。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。横轴是级联训练的各个阶段，纵轴是 LiveCodeBench v6 准确率。曲线从 SFT 起步，在第一步 RLHF 就抬升了一大截，随后各专精阶段继续爬升，最后越过虚线代表的 6710 亿参数老师。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">从最左边的 SFT 走到 RLHF 这一段，是整个流程里最陡的一次抬升。后面那些名字唬人的阶段，数学强化学习、代码强化学习、软件工程强化学习，每一步的增量都没有这一步大。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">于是有个问题绕不过去。如果练代码不靠代码题，那这一步到底在练什么。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE MECHANISM</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">删掉的不是题，是废话</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">答案藏在奖励信号里。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对齐阶段用的是一个奖励模型打分。这个分数看的是回答写得好不好，有没有重复，有没有啰嗦，像不像人愿意读的答案。它不管你代码对不对，因为它压根没见过代码题。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文把机制说得很直白。对齐训练会减少重复和啰嗦，把思考过程中用掉的 token 数压下来。思考变短之后，在固定的生成预算里能装下的有效推理就更多，后续的数学和代码训练也因此更稳。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里我要停一下，因为这是全篇最容易被读漏的一层。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对齐阶段优化的对象是表达的效率，是每一份思考能换来多少有效信息。这跟塞进去多少知识无关，是一个更底层的东西。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">删掉废话，能力自己就露出来</span></span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套训练用的算法是组相对策略优化。它对同一个问题采一组回答，用组内奖励的均值与标准差做归一化，算出每个回答的优势，再据此更新模型。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:608px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">上面是它的目标函数。对一个问题的整组回答先求每组的平均长度，再在组内逐 token 累加归一化后的优势。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:319px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个式子决定了训练的方向。奖励高过组平均的回答被推高，低于组平均的被压低。一个又长又啰嗦的回答，哪怕最后蒙对了，因为摊薄了每个 token 的得分，也拿不到高优势。模型学到的第一件事，是把话说明白。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文里有个细节印证了这个判断。对齐阶段把最长回答限制在一万二千 token，而且不做超长过滤。超长的回答没有被直接扔掉，而是被奖励信号自己压了下去。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">再看实验曲线就清楚了。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 8 原图。三个面板分别是简单、中等、困难三档题。实线是准确率，虚线是平均思考 token 数。从 SFT 到 RLHF，实线上跳、虚线下坠，这一升一降就是压缩带来的效率增益。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三个难度档上都是同一个形状。对齐之后准确率上去，思考 token 下来。中等难度那一档尤其明显，token 数从两万四千上下掉到两万出头，准确率反而从六十多点爬到八十一。后面指令对齐阶段又砍掉约两成 token，代价只有零点五个点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这件事让我想到编辑改稿。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">一篇论文初投稿动辄十几页，审稿人最常提的意见是删。删掉重复的铺垫，删掉绕圈的转述，删掉跟主线无关的漂亮段落。删完之后论点反而更清楚，不是因为作者补了什么新东西，是因为噪声被拿走了，原本就存在的结构显出来了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">模型的对齐阶段干的是同一件事。它没往模型里塞任何新知识，只是把表达里的水分挤掉。挤掉之后，模型本来就有的推理能力才有了发挥的空间。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">先让它把话说短，再教它把题做对，这个次序有讲究</span></span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">现在回头看那个唯一掉分的基准。指令遵循在对齐之后掉了二十点八分，论文自己给了原因。对齐数据里的提示词和指令遵循的测试题有语义重叠，而且奖励模型偏爱的人类口吻，跟严格按格式执行的机器式约束本身就有冲突。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这是对齐的代价，得诚实写下来。它说明压缩不是白拿的，在需要一字不差执行指令的场景里，人的偏好反而会帮倒忙。作者后面专门加了一个可验证的指令强化阶段，才把这个缺口补回来。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE ORDER</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">为什么顺序反过来就不行</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套流程一共有六个阶段，顺序是排死的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">底座模型先做多阶段监督微调，然后依次经过对齐、指令遵循强化、数学强化、代码强化、软件工程强化，最后得到 Nemotron-Cascade。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图，训练流程架构图。从 Base Model 出发，经多阶段监督微调后依次流过六个强化学习阶段，最终得到 Nemotron-Cascade。图中虚线框是底座，实线框是产物，中间浅色块是各训练阶段。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个顺序不是随便排的。总体是从通用到专精，从验证快到验证慢。数学题用规则秒判，代码题要跑测试，软件工程的补丁要连环境一起验，越往后越重。把快的放前面，模型每一步都能立刻更新，不用等慢的验证拖着。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">顺序问题里还有一层值得追问。为什么一路专精下去，前面学的东西没被冲掉。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这在机器学习里叫灾难性遗忘。监督训练里，模型按顺序学两个任务，学第二个的时候通常会把第一个覆盖掉，因为旧任务的数据已经不在眼前了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文给的解释落在强化学习本身的结构上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第一，强化学习的训练数据是模型自己生成的。它取决于当前策略。旧的行为只要在新任务里还能拿到奖励，就会被继续采样，被继续强化。监督学习不是这样，旧样本不重放就彻底消失了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二，强化学习优化的是长期累计奖励，不是每个输入的精确答案。它不强行把模型往一个新的 token 分布上押。新旧任务只要结构相通，更新就倾向于泛化，而不是覆盖。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三，也是作者反复强调的一点，各个阶段的奖励结构高度重叠。少啰嗦，少幻觉，答得更准，这些目标在对齐、数学、代码、指令遵循里全都成立。会打架的是奖励直接冲突的情形，比如一边要极简一边要逐步展开，而这套流程里那种冲突被刻意避开了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">他们还在数据上做了隔离。对齐阶段把所有数学和竞赛编程的提示词清掉，就是为了让各阶段之间的干扰降到最低。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这三条加在一起，解释了一个原本很反直觉的现象。按领域一个一个练，居然比把所有领域混在一起练更稳，前面的能力还常常被后面的阶段顺带抬高。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">遗忘的发生，需要奖励真的打架，而不是任务简单地排了先后</span></span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最后说说那条越过老师的曲线走到了哪里。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5 原图。左图是 2025 国际信息学奥赛总分随测试时扩展轮数的变化，三条横虚线分别是金、银、铜牌线。右图是第二题的三元组构造子任务。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在 2025 年的国际信息学奥赛上，这个 14B 模型靠最多一千次生成、每题不超过五十次官方提交，拿到三百四十三点三七分，稳稳越过三百三十八点零一的银牌线。第二题的构造子任务拿了九十点三七分，高过 OpenAI 内部金牌模型的七十五点二九，也高过 DeepSeek-V3.2-Speciale 的八十二分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">到这里，开头那个矛盾就说通了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">回到开头那个矛盾。对齐阶段练的东西看着跟做题无关，它给后面所有专精训练打了底。它先把表达里的水分挤掉，让思考变短，让每个 token 更值钱。然后才是数学、代码、软件工程一层层加上去。把压缩放在扩展前面，正是这个顺序不能颠倒的原因。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">先学会把话说短，才有资格把题做长</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">也得说清这篇文章没证明什么。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">那个掉二十点八分的指令遵循基准是真实存在的。压缩换来的效率，在需要严格照格式执行的场景里会变成负担，作者自己的解释也带着推测成分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">抗遗忘的三条理由来自经验观察和机制分析，论文并没有给出一个普适的理论保证。换一批奖励结构冲突更剧烈的领域，这套顺序还成不成立，文章里没有验证。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">至于越过 6710 亿参数的老师，那是在六万四千 token 的生成预算、特定编程基准、并且公开了全部配方的前提下取得的。它是一个扎实的工程结果，不等于十四亿参数在一切任务上胜过六千七百亿参数。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把这些边界摆出来，反而让那十分的涨分更可信。它不是一个关于小模型战胜大模型的故事，是一个关于先把噪声清理干净，能力才谈得上被训练的故事。</span></p></section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 arXiv 2512.13607，Nemotron-Cascade，Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models，Boxin Wang、Chankyu Lee、Nayeon Lee 等，NVIDIA，2025 年 12 月，NeurIPS 2026 主赛道最佳论文。奖项与投稿口径按 NeurIPS 官方公告核对，正文数字与英文表述按 PDF 全文逐条核对。图 1、图 2、图 5、图 8 取自论文原图，两个公式按原文式 1 重排，表按原文表 4 重制。封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>
