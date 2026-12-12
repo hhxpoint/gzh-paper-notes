@@ -27,6 +27,7 @@
 | 2026-12-02 | Nature MI 语义塌缩 | Kong et al., Multi-large language model systems exhibit robust semantic collapse（DOI 10.1038/s42256-026-01345-2，arXiv 2605.17193） | 词汇与语义在同一场实验里分道，可优化的多样性指标不是意义 |
 | 2026-12-03 | NeurIPS 2026 前缀权重 | Wu et al., D-PACE: Dynamic Position-Aware Cross-Entropy for Parallel Speculative Drafting（arXiv 2605.18810） | 同一个期望接受长度当权重用是增益，当损失用崩到 0.77 倍 |
 | 2026-12-10 | NeurIPS 2026 最佳论文 对齐删题 | Wang et al., Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models（arXiv 2512.13607） | 对齐数据删光数学代码题，代码反涨十分，优化的是 token 效率不是知识 |
+| 2026-12-12 | Nature MI 机器情绪几何 | Du et al., Multimodal large language models converge towards the human-like geometry of abstract emotion（DOI 10.1038/s42256-026-01338-1，arXiv 2509.24298） | 无标签三选一学出的情绪空间比人自评更像大脑，鸿沟可能是量表这把尺子造成的 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -560,3 +561,12 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-10 HTML 里的 img src 必须全量改写成 `assets/` 相对路径再入库，绝对本地路径在 Pages 上是死链，微信图床则是长期外部依赖。
 - 2026-12-10 Chrome headless 打印 PDF 用 `--headless=new --no-pdf-header-footer`，中文路径交给 `Path.as_uri()`，16 篇共 142 页稳定输出。
 - 2026-12-10 入库脚本每次全量重建 `articles/` 再提交，重跑不会重复堆积，文章清单只维护脚本顶部那一个列表。
+- 2026-12-10 改图片路径时若用 `(<img[^>]*src=")[^"]+(")` 这种只捕获首尾的正则替换，捕获组里没有文件名，替换后会变成 `src="assets/"`，图片全丢。要用捕获组把原文件名一起留下，或用 lambda 拼回 `Path(旧路径).name`。
+- 2026-12-10 自检时 `Path("assets/").exists()` 对目录也返回 True，检查图片引用必须用 `is_file()` 并确认文件名非空，否则坏路径能混过校验推上线。
+- 2026-12-10 PDF 里内嵌图片数用 `sum(len(page.get_images()) for page in doc)` 数一遍，应该和 HTML 的 img 数相等，这是验证「图真的进了 PDF」最快的方法。
+- 2026-12-12 Nature 系刊出版 HTML 里的图默认是 m312 版本只有 312px，把 URL 里的 m312 换成 m1200 就能拿到 1200px 高分辨率原图，比从 PDF 裁更省事也更清楚。
+- 2026-12-12 封面底部数字混排中文单位时，Georgia 字体不含中文字形，「1200万」的万字会渲染成方框，数字用 Georgia、中文单位单独用微软雅黑即可。
+- 2026-12-12 check_prose 把表格里范围数字用的连接号 en dash（7–10）判为破折号硬错，范围一律写「7 至 10」。
+- 2026-12-12 MathML 的 softmax 概率用 mfrac 排分子分母，帽子变量用组合字符 &#x0302; 写在 mi 里贴位正常，L1 范数的下标直接写在 msub 的 mrow 里（i1）。
+- 2026-12-12 同一篇论文刊出版与预印本标题会改（这篇从 Bridging the behavior-neural gap 改成 converge towards the human-like geometry），正文数字按预印本全文核，关键口径必须回刊出版摘要再对一遍。
+- 2026-12-12 家宽 GitHub 推送前先看本地是否 ahead 未推，sync 脚本 ensure_repo 会 reset --hard origin/main，本地遗留 commit 里的手册更新会被今天的重建一并带上，不会丢。
