@@ -1,0 +1,142 @@
+<title>NeurIPS 2026 最佳论文 | 表征相似度量错了地方</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">判断两个网络算得是不是一回事，我们习惯看激活长得像不像，这篇最佳论文说这两件事可以朝相反方向走，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">而且差多远没有上限</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">十二月七日，</span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">NeurIPS 2026</span><span leaf="">在悉尼开幕，这是它头一回在三个城市同时办会。主赛场评出四篇最佳论文，这个系列这个月已经读过其中一篇。今天读另一篇，作者是法国巴黎高等师范学院的两位研究者，题目讲的是怎么比较两个神经网络。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">比较两个网络在不在算同一件事，可解释性领域有个用了十几年的老办法。把隐藏层的激活摊开，当成高维空间里的一堆点，看两堆点经过旋转和缩放之后能重合多少。</span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">Procrustes</span><span leaf="">、</span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">CKA</span><span leaf="">、</span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">RSA</span><span leaf="">都是这个路子。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇论文说，这套办法看的是表征在空间中摆成了什么形状，看不到网络把输入空间怎么弯的。决定一个网络在算什么的，恰恰是后面这件事。</span></p>
+<p style="margin-bottom:22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">一张纸摊平，另一张卷成瑞士卷，从外面看天差地别，纸上的距离和角度却一点没变</span></span><span leaf="">。作者把这种落差写成一句话，可以任意大。</span></p>
+</section>
+<section style="margin:0 10px 46px;">
+<p style="font-size:11px;color:#A1A1AA;margin:0 0 4px;letter-spacing:2px;"><span leaf="">本文看点</span></p>
+<section style="border-top:1px solid #27272A;margin-top:20px;">
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">01</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">点云重合度骗过了所有人</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">02</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">拉回度规量的是弯曲</span></p>
+    </section>
+<section style="display:flex;align-items:baseline;padding:15px 0;border-bottom:1px solid #E4E4E7;">
+      <p style="font-size:11px;color:#A1A1AA;margin:0;width:46px;flex-shrink:0;letter-spacing:2px;"><span leaf="">03</span></p>
+      <p style="font-size:16px;font-weight:700;color:#27272A;margin:0;line-height:1.5;flex:1;letter-spacing:0.3px;"><span leaf="">两把尺子照出不同的世界</span></p>
+    </section>
+</section></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">01</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE GAP</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">看着像，算得完全不同</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先把这个现象摆清楚。作者训练了一个隐藏层的网络去做同一个分类任务，只改一件事，初始化权重的方差。小方差会得到一种叫丰富学习的状态，大方差会得到懒惰学习。这是两种被反复验证过、计算方式根本不同的解。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把两种网络的隐藏层激活画出来，用 PCA 降到二维，它们长得几乎一模一样，都是一张压扁的椭圆云。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">换任何一款主流相似度工具，都会告诉你这两个网络几乎相同</span></span><span leaf="">。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1_concept.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图，全篇的概念内核。左边一列是同一张二维流形的两种嵌入，一张摊成平面，一张卷成瑞士卷，中间的柱状图给出两种相似度读数。 extrinsic 一列很低，intrinsic 一列很高，说的是外形差得远、曲面上的距离角度却一致。右边反过来，两张看着相似的平面内在不同。点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">为什么会这样，作者先用一个干净的例子说明。同一张二维输入流形，可以平平地嵌进隐藏空间，也可以卷成瑞士卷。从外面数点的坐标，两者差得很远，可沿着曲面量距离和角度，它们完全一致。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">回到神经网络。丰富学习那一套学会了把输入空间往类别中心弯，测地线网格在类中心附近挤成一团。懒惰学习那一套几乎没动，还贴着随机初始化的样子。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig5_richlazy.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5 原图，四面板。a 是网络把二维流形映射到五个类别。b 是两种网络激活的 PCA，两张椭圆云看着相近。c 是拉回度规下的测地线网格，丰富学习一侧在红色类中心附近明显弯曲，懒惰学习一侧接近均匀。d 是相似度读数，深色的 Procrustes 接近满分，橙色的 MSA 明显低。点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Procrustes 给出的相似度接近满分，而 MSA 给出的数值比同一类网络里不同随机种子之间的波动还低。两种本质不同的算法，在一把尺子下比同一种算法的两次随机初始化还像。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">可解释性这些年一直在问同一个问题，两个网络像不像。这篇论文里最锋利的一句藏在论证里，外在相似和内在相似之间的落差可以任意大。这句话把问题挪开了。外形像，不代表算法像，外形不像，也不代表算法不像。</span></p></section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">02</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE METHOD</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">给弯曲做一张度规表</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">MSA 的出发点是一个被广为接受的看法，数据躺在低维流形上。网络做的事，是一层一层把这个流形拉伸、折叠、弯出任务需要的形状。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2_pullback.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。从左到右依次是潜在流形、嵌进数据特征空间的流形、神经网络激活流形。橙色箭头标出两个切向量怎么被网络搬运，右上角的小矩阵是那一点上量出来的度规。点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要量弯曲，得先给流形上的每一点配一把尺子，告诉你沿各个方向走一小步，在隐藏层里相当于走了多远。这把尺子叫拉回度规。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">它的构造出奇地直接。取网络在这一点对输入的雅可比矩阵，转置了乘自己，就得到一张局部的距离表。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:182px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">矩阵里第 i 行第 j 列那个数，说的是输入空间里第 i 个方向和第 j 个方向各走一步，在隐藏层里张开多大的夹角和长度。网络把空间弯得越厉害，这张表在不同点之间变得越快。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有了两张表，怎么比。作者提出一个叫谱比率的量。它去看两个矩阵广义特征值的最大和最小，取最小比最大的平方根，再用一去减。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:305px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个值永远落在零到一之间。两张表只差一个整体缩放时它给出零，方向上的拉伸比一旦不同它就抬起来。作者证明了它满足距离该有的几条规矩，对状态空间的旋转不变，对整体缩放不变，换坐标系也不变。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig4_framework.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4 原图，MSA 方法框架。同一个输入流形送进两个网络，各自得到一张隐藏层曲面和上面的局部度规，最右边汇成一列相似度色标，从零到一。点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最后一步是把流形上每一点的局部差异平均起来，得到两个网络之间的一个数。点怎么采样、流形有没有显式写出来都不重要，蒙特卡洛采样就能算，所以这套东西能搬到图像和扩散模型上。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">四把尺子各自守着什么规矩</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">方法</span><span style="width:66px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">视角</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">尺度不变</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">MSA</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">内在</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">是</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Procrustes</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">外在</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">否</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">CKA</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">外在</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">是</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11.5px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">RSA</span><span style="width:66px;font-size:11.5px;font-family:Georgia,serif;color:#52525B;" leaf="">外在</span><span style="flex:1;text-align:right;font-size:11.5px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">否</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，中列是量的是外在点云还是内在流形，右列是对整体缩放是否不变。四行取自原文 Table 1，旋转不变一项四种方法都满足故略去。MSA 还额外满足有界，其余三种不满足。</span></p>
+</section>
+<section style="margin-top:16px;margin-bottom:32px;padding:0 10px;">
+  <section style="position:relative;padding-bottom:20px;border-bottom:1px solid #E4E4E7;">
+    <p style="font-size:48px;font-weight:900;color:#E4E4E7;margin:0;line-height:1;letter-spacing:-2px;"><span leaf="">03</span></p>
+    <section style="margin-top:-8px;">
+      <p style="font-size:10px;color:#A1A1AA;font-weight:500;letter-spacing:3px;margin:0 0 6px;text-transform:uppercase;"><span leaf="">THE MEANING</span></p>
+      <h3 style="font-size:20px;font-weight:800;color:#27272A;margin:0;letter-spacing:0.5px;line-height:1.4;"><span leaf="">两把尺子谁都没量错</span></h3>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这让我想到画地图。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把同一颗地球摊到纸上，墨卡托投影会把格陵兰画得和非洲差不多大，等积投影又把它压回去。两张图摊在桌上天差地别，可地球上两座城之间的实际路程一点没变。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">反过来还有一类怪事。两张地图的轮廓几乎重合，一张却把山谷的坡度压平了，另一张没有。照着它们规划路线，会走出两条完全不同的路。论文里的平面和瑞士卷是前一种，欧氏平面和弯曲平面是后一种。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">CKA 和 Procrustes 比的是纸上画出来的轮廓，MSA 比的是地球本身的距离</span></span><span leaf="">。论文用三个场景把这件事坐实，除了前面那对网络和循环网络，还有一对更远的，文本到图像的扩散模型。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig10_diffusion_result.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 10 原图，三个面板。a 是不同时间点统计流形几何之间的相似度，对角线最亮。b 是对 MSA 距离做多维缩放后的信息几何。c 是重点，横轴为引导强度，纵轴为不同强度与无引导模型之间的 MSA 相似度，曲线随引导增强整体下降，说明提示词引导把生成分布的内在几何一路推开。点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在 Stable Diffusion 上，作者把提示词的嵌入铺成一小片流形，去看扩散过程中每一步的信息几何。他们发现，引导强度这个旋钮会把这片几何系统地掰来掰去。同一张图，无引导和有引导的模型画出来的内在地形并不相同，尽管输出看着都合理。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">现在说清楚它没有证明的部分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套尺子有脾气。它得先知道网络函数长什么样，放到神经科学数据上要拟合参数模型还要密集采样，而 RSA 和 CKA 稀疏采样也能用。它还得先说清输入流形是什么，图像这种又高维又不知道形状的，只能取低维切片来量。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者自己留了一个更大的开放问题，内在几何和下游输出之间到底是什么关系，这篇没有回答。第一章那个漂亮实验是在二维玩具流形上做的，丰富和懒惰两种状态靠初始化方差人为控制。到了真实网络，作者只展示了 ResNet 逐层和扩散模型的初步结果，还没证明量出来的弯曲能预测泛化。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把这些边界放回去，那个刺眼的结果反而更站得住。它没有宣布哪把尺子错了，它只是提醒，我们拿着一把量形状的尺子，去回答了一个关于弯法的问题。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">表征相似度的下一问，从像不像，走到把世界弯成了什么形状</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 NeurIPS 2026 最佳论文 Geometry-aware similarity metrics for neural representations on Riemannian and statistical manifolds，N Alex Cayco-Gajic 与 Arthur Pellegrino，法国巴黎高等师范学院，主赛道 Oral，arXiv 2603.28764v2。NeurIPS 2026 主赛道有效投稿 30709 篇，录取 7899 篇，录取率 25.7%，奖项名与投稿口径按官方 awards 页面与开幕公告核对。正文引语按 v2 全文逐字核对。图 1、图 2、图 4、图 5、图 10 取自 arXiv HTML 版作者原图，两个公式按原文 Definition 2.1 与方法章节重排，表格按原文 Table 1 重制。封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

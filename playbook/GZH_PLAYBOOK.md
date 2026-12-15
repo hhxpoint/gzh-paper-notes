@@ -28,6 +28,7 @@
 | 2026-12-03 | NeurIPS 2026 前缀权重 | Wu et al., D-PACE: Dynamic Position-Aware Cross-Entropy for Parallel Speculative Drafting（arXiv 2605.18810） | 同一个期望接受长度当权重用是增益，当损失用崩到 0.77 倍 |
 | 2026-12-10 | NeurIPS 2026 最佳论文 对齐删题 | Wang et al., Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models（arXiv 2512.13607） | 对齐数据删光数学代码题，代码反涨十分，优化的是 token 效率不是知识 |
 | 2026-12-12 | Nature MI 机器情绪几何 | Du et al., Multimodal large language models converge towards the human-like geometry of abstract emotion（DOI 10.1038/s42256-026-01338-1，arXiv 2509.24298） | 无标签三选一学出的情绪空间比人自评更像大脑，鸿沟可能是量表这把尺子造成的 |
+| 2026-12-15 | NeurIPS 2026 最佳论文 表征相似度 | Cayco-Gajic & Pellegrino, Geometry-aware similarity metrics for neural representations on Riemannian and statistical manifolds（arXiv 2603.28764v2） | CKA/RSA/Procrustes 量的是外在点云，漏掉网络怎么弯输入流形，两种落差可以朝相反方向走且任意大 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -574,3 +575,7 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-12 Windows 上 headless Chrome 打印完 PDF 后进程常不自行退出，逐篇调用会残留累积把整机内存吃光，表现为越跑越慢直到某篇 120 秒超时；正确做法是用 Popen 轮询 PDF 文件连续 4 秒大小稳定就判定写盘完成，随后 taskkill 进程树并每次重试前先 taskkill /IM chrome.exe 清场，重试 3 次基本能跑完全部文章。
 - 2026-12-12 家宽直连 github.com:443 会被 reset，git push 失败时先别反复重试，查本机代理端口（本次是 7897，curl -x 测 github 返回 200 即为可用代理），用 git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=... push 一次即成功；这种网络抖动属出口问题，不算凭据失效，不要 reconnect。
 - 2026-12-12 用默认 python 跑 sync 脚本会在 check 阶段报 No module named pymupdf（校验 PDF 要 import pymupdf），PDF 生成本身不依赖它；产物已生成时不必全量重跑，直接用带 pymupdf 的 envs/default Python 单独调 check() 和 push() 即可。
+- 2026-12-15 arxiv.org/pdf 直连 150 秒只下到一半（超时 exit 28），走本机代理 7897 二十二秒拿到完整 14MB 的 v2；HTML 子路径 arxiv.org/html/.../figures/*.png 走代理反而 SSL 握手失败 exit 35，换直连就通。PDF 用代理、图片用直连，分开处理最稳。
+- 2026-12-15 arxiv HTML 版的 figures/*.png 是作者原图，2560px 宽、比从 PDF 双栏裁切干净得多，先解析 paper.html 里的 src 拿文件名再逐张下，比例用 PIL 报一遍，避开 1.3 以下的方图。
+- 2026-12-15 封面横图（3:2）要填进更方的右栏（610:460≈1.33）时，若沿原图高度裁满、宽度会超界，resize 后底部补出一条黑边；正确做法是按目标比例反推裁切框，用高度定框、裁掉左右，绝不让 crop 越界。
+- 2026-12-15 封面数据区数字用 Georgia 30px 实际占高约 30px，数字与下方英文标签若只隔 18px 会叠成「1.0..s」，标签要落到 y=356 以下、与数字行分层才清楚；箭头用 PIL 画线段加三角，起点离数字右缘留 8px。

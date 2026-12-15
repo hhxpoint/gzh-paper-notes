@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-15",
+  "slug": "msa-similarity",
+  "title": "NeurIPS 2026 最佳论文 | 表征相似度量错了地方",
+  "source": "NeurIPS 2026",
+  "judgment": "主流相似度只量外在点云，漏掉网络怎么弯输入流形",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 7,
+  "characters": 3373
+}
