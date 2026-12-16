@@ -1,0 +1,110 @@
+<title>NeurIPS 2026 最佳论文 | 复核该照结论挑样本</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">红外相机和录音机替生态学家看野外，攒下了看不完的数据。专家复核时间有限，这篇最佳论文说该先看的，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">是能改变结论的那批</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">十二月七日，</span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">NeurIPS 2026</span><span leaf="">在悉尼开幕，头一回三座城市同时办会。主赛道评出四篇最佳论文，这个系列这个月已经读过其中两篇。今天读第三篇，来自麻省理工与谷歌研究院等机构，做的是帮生态学家看野生动物照片和听鸟叫。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">背景是这样。野外架的红外相机和录音机被动采集海量图像与音频，人工一张张看根本看不完。于是用机器学习模型先自动判别，哪里出现了什么物种。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">问题出在下一步。模型会犯错，而且错法带系统性。一次漏检一次误报，落在不同地点不同时间，对生态结论的影响天差地别。生态学家因此多半不敢全信模型，仍然要人工复核很大一部分数据。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">复核一份数据最省力的挑法，是看模型最没把握的那批，或者看得分最高的那批</span></span><span leaf="">。这篇论文说，这两条路都把目标放错了地方。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">生态学家要的是结论不是标签</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">把模型分数当成一路证据</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">复核该挑改变结论的那些张</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE TARGET</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先把这件事说清。生态学家拿相机陷阱和声学传感器，最终想要的并不是给每张图每个音频打对标签。他们想要的是种群层面的结论。某个物种在不在某个地点，探测概率随天气怎么变，环境温度海拔这些变量和物种出现有多大关系。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套推断有个成熟工具，叫占域模型。它把物种在不在某个地点这件事，和这次有没有拍到它分开。没拍到不等于不在，可能只是它那天没路过镜头。占域模型专门处理这种不完美的探测，被自然保护联盟的红色名录指南列为定量评估灭绝风险的合适工具。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">麻烦在于，占域模型原本假设喂给它的每条观测都是对的。换成机器学习生成的标签，这条假设就塌了。哪怕错误率很低，一次关键的漏检或误报就能把估计带偏，把环境变量的关系扭歪。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1_concept_raw.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图，全篇的概念内核。三栏从左到右。左栏是自主传感器攒下大规模数据，模型给出不完美分数，规模上去了却标注不起，直接信又有推断偏差。中栏是生态模型配上目标导向的复核排序，拿到标签后按停止准则收手。右栏是评估要看的三个生态量，平均出现率、地点排序、占域与探测的效应。点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">过去也有人把人工复核和机器学习结合起来估占域，比纯人工省。但一个老问题一直没解决，到底哪些数据最值得复核。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这件事难在，一条数据提供多少信息，取决于它在哪里什么时候拍到，取决于周围的生态背景，还取决于它和已经复核过的那些重复多少。作者从这里切入，把挑复核样本变成贝叶斯实验设计问题。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE EVIDENCE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的第一个改动，是不把机器学习的判别结果当成标签用，而是当成一路带噪声的证据，直接送进生态模型。做法是用两个正态密度去拟合模型的连续分数，低分那团对应没拍到物种，高分那团对应拍到了。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:500px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里的 s 是模型给第 i 个地点第 j 次重复观测的分数，f 是它对应的真实检测标签。两个分量一个在低分区一个在高分区，中心分别是 μ 零和 μ 一。分数不再非黑即白，它只是让某个地点更像是被占域了一点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">接着有个关键取舍。这类连续分数模型早就有，原先的版本把分数参数和生态参数放在同一个后验里一起估。作者发现这条路有隐患。分数分布一旦杂乱，占域模型会反过来把分数分量拽向解释空间模式的形状，被拽歪的分数又喂回占域推断，形成一个反馈回路。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">他们把这条反馈切断，先单独用分数和已复核标签校准分数模型，再把固定的证据送进生态模型，后者不能反过来改校准参数</span></span><span leaf="">。这个解耦版本在复核次数少的时候提升最明显。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">收益有多大。在没有任何复核的起点上，四项生态结论和全人工标注的一致性，声学数据从 0.441 涨到 0.735，相机陷阱从 0.422 涨到 0.886。模型还没让人看过一张，结论就已经接近全人工的水平。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/coefficient_conclusion_agreement_family_average_custom.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图，八个小面板，上排声学下排相机陷阱，四列分别是占域率一致性、地点排序相关、占域系数结论、探测系数结论。红虚线是只用复核标签的基线，蓝实线是解耦连续分数模型，绿线是原来的联合模型。横轴是复核次数，纵轴是和全标注基准的一致性。分数模型一开始就在红线上方，越靠左差距越大。点开可以放大。</span></p>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE POLICY</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个改动是这篇的核心。挑复核样本的目标，从让分类器更准，换成让生态结论更确定。作者用期望信息增益来打分。一条候选样本被复核后，能让关心的那组生态量的后验熵降多少，就先复核谁。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:700px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里的 φ 是关心的目标向量，装着每个地点的占域概率和占域、探测的回归系数。D 上标 t 是第 t 轮复核后手上的全部信息，f 是候选样本假设的复核结果。整式在问，看这一张之后，对目标的不确定性平均能减少多少。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条准则和常规定理里的主动学习分道扬镳。主动学习里的 BALD 挑的是模型最难预测的标签。难题在于，难以预测的样本对生态推断未必有用。它可能早就解决了，可能和别的样本重复，可能根本动不了后验。目标信息增益会挑熵更低但更能厘清地点状态的样本。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/coefficient_conclusion_agreement_custom.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3 原图，同样是八个面板，比较五种复核策略。图例从左到右是随机、BALD、目标信息增益、最高分、后验预测不确定性。赭黄的目标信息增益在低复核预算下爬得最快，绿色的最高分紧咬在后面。点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有意思的是，最高分这个看似朴素的策略出奇地强。确认存在的阳性样本很稀少，复核一张就能锚定地点占域、更新探测概率、给环境变量提供信号。它的软肋是重复，分数最高的那批往往模型早就算明白了，来回贡献同样的信息。所以目标信息增益在小预算下领先，最高分慢慢追上，有些阈值上反超。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">达到结论一致阈值所需复核次数，每个物种中位</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:132px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">评估维度</span><span style="width:80px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">最高分</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">ACORN</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">声学占域率</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">125</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">35</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">声学地点排序</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">120</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">15</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">声学占域系数</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">180</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">60</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">相机占域率</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">125</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">50</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">相机地点排序</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">75</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">50</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，两列数字是达到与全标注基准一致阈值所需的人工复核次数，越少越好。取自原文 Table 1 中解耦连续分数模型一栏。最上一行最高分需 125 次，ACORN 只需 35 次，论文记为 3.7 倍加速。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换算成专家时间更直观。声学数据里每个重复片段是十分钟录音，全量 1302 段要 217 小时。ACORN 把每个物种的复核压到 10 小时，省下 207 小时。相机陷阱那边，按每五百张图一个专家小时算，从 125.4 小时降到 3.5 小时。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者还查了目标信息增益到底挑了什么。它选的样本分数位次在声学是 87.7，相机是 91.1，最高分策略是 99.8 和 99.2。它明显不跟分数排序走，还挑了更多从没复核过的地点。难的样本和有用的样本，在这里分了家。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">04</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE MEANING</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这让我想到审计抽样。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">审计师不会把每笔账都查一遍，也不会专挑最难懂的那几笔。他挑的是那种一旦有出入，就会改变整份审计意见的科目。一笔金额巨大的应收账款，一笔关联交易，才是复核的重点。账面再整洁，和结论无关的细枝末节都不值得占用时间。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">复核的稀缺资源该按对结论的影响分配，而不是按模型的不确定度分配</span></span><span leaf="">。这篇论文做的，就是把复核的目标函数从分类器准确率那一刻，挪到生态推断这一刻。难的样本不等于有用的样本，这是它最该被记住的一句。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个系列前面读过好几篇和评测较劲的工作。一篇讲评测器卡住了递归自我改进，一篇讲自由度太多反成陷阱。这篇换了个角度。瓶颈不在模型，也不在评测，在于专家优化的那个目标从一开始就写错了地方。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">现在说清它没有证明的部分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">所有实验都在占域模型上做，一次只做一个物种一个季节。多物种、跨季节、带空间结构的模型都还在未来工作的清单里。复核策略走得贪心，按批更新，效用也是近似的。作者明说没有有限预算下的全局最优保证，也没有收敛保证。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一处反例值得摆出来。作者试过只复核片段里得分最高的那一小段，相机陷阱上效果接近，声学上却把全量复核后的 0.996 一致性拉到 0.895。省时间省过头，结论就失真。把边界写在这里，比藏起来更让人信那 3.7 倍。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">当人的注意力稀缺，先问这一份值不值得看，要看它能不能改变结论</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 NeurIPS 2026 最佳论文 Targeted Review for AI-Assisted Biodiversity Surveys Active Continuous-Score Occupancy Modeling，Timm Haucke、Lauren Harrell、Justin Kay、Mary K. Clapp 与 Sara Beery，主赛道 Atlanta Oral，arXiv 2609.25657v2。NeurIPS 2026 主赛道有效投稿 30709 篇，录取 7899 篇，录取率 25.7%，奖项名与投稿口径按官方 awards 页面核对。正文数字按 v2 全文逐字核对。图 1 取自论文 PDF 原图，图 2 图 3 取自 arXiv HTML 版作者原图 SVG，两个公式按原文式 5 与式 9 重排，表格按原文 Table 1 重制。封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 阅读 |
 | --- | --- | --- |
+| 2026-12-16 | [NeurIPS 2026 最佳论文 | 复核该照结论挑样本](articles/2026-12-16-acorn-review/index.html) | [PDF](articles/2026-12-16-acorn-review/article.pdf) |
 | 2026-12-15 | [NeurIPS 2026 最佳论文 | 表征相似度量错了地方](articles/2026-12-15-msa-similarity/index.html) | [PDF](articles/2026-12-15-msa-similarity/article.pdf) |
 | 2026-12-12 | [Nature MI | 机器的情绪空间比人自评更像大脑](articles/2026-12-12-affective-geometry/index.html) | [PDF](articles/2026-12-12-affective-geometry/article.pdf) |
 | 2026-12-10 | [NeurIPS 2026 最佳论文 | 对齐删掉题代码反涨十分](articles/2026-12-10-nemotron-cascade/index.html) | [PDF](articles/2026-12-10-nemotron-cascade/article.pdf) |

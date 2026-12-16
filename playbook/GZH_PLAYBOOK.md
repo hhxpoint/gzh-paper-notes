@@ -29,6 +29,7 @@
 | 2026-12-10 | NeurIPS 2026 最佳论文 对齐删题 | Wang et al., Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models（arXiv 2512.13607） | 对齐数据删光数学代码题，代码反涨十分，优化的是 token 效率不是知识 |
 | 2026-12-12 | Nature MI 机器情绪几何 | Du et al., Multimodal large language models converge towards the human-like geometry of abstract emotion（DOI 10.1038/s42256-026-01338-1，arXiv 2509.24298） | 无标签三选一学出的情绪空间比人自评更像大脑，鸿沟可能是量表这把尺子造成的 |
 | 2026-12-15 | NeurIPS 2026 最佳论文 表征相似度 | Cayco-Gajic & Pellegrino, Geometry-aware similarity metrics for neural representations on Riemannian and statistical manifolds（arXiv 2603.28764v2） | CKA/RSA/Procrustes 量的是外在点云，漏掉网络怎么弯输入流形，两种落差可以朝相反方向走且任意大 |
+| 2026-12-16 | NeurIPS 2026 最佳论文 生态复核 | Haucke et al., Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling（arXiv 2609.25657v2） | 专家复核该按下游生态结论的信息增益分配，不是按分类器准确率，难的样本不等于有用的样本 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -579,3 +580,10 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-15 arxiv HTML 版的 figures/*.png 是作者原图，2560px 宽、比从 PDF 双栏裁切干净得多，先解析 paper.html 里的 src 拿文件名再逐张下，比例用 PIL 报一遍，避开 1.3 以下的方图。
 - 2026-12-15 封面横图（3:2）要填进更方的右栏（610:460≈1.33）时，若沿原图高度裁满、宽度会超界，resize 后底部补出一条黑边；正确做法是按目标比例反推裁切框，用高度定框、裁掉左右，绝不让 crop 越界。
 - 2026-12-15 封面数据区数字用 Georgia 30px 实际占高约 30px，数字与下方英文标签若只隔 18px 会叠成「1.0..s」，标签要落到 y=356 以下、与数字行分层才清楚；箭头用 PIL 画线段加三角，起点离数字右缘留 8px。
+- 2026-12-16 NeurIPS 2026 首次三城同办，四篇主赛道 Best 分散在 Sydney / Paris / Atlanta，官方 awards 页按会场分组列出。查奖项必须通读整页，不能只看主会场那一组，否则会漏掉 Atlanta 和 Paris 的获奖论文。
+- 2026-12-16 arxiv HTML 版的曲线图是 `<object type="image/svg+xml" data="2609.25657v2/xxx.svg">` 外链 SVG，用 `https://arxiv.org/html/{id}/{name}.svg` 直连可下到作者矢量原图，Chrome 2x 渲染后比从 PDF 裁切干净得多；Figure 1 概念图仍是内联 SVG 拼不出来，回 PDF 按 caption 的 search_for 位置倒推 bbox 裁更稳。
+- 2026-12-16 Unsplash 搜索页给的是 slug（如 zOOK-inkNcU），拼不成 images.unsplash.com/photo- 直链，WebFetch 页面也抓不到 CDN ID。最快是从已知 photo-{时间戳}-{hash} 直链里挑几张 curl 测 HTTP 200 再 ViewImage 选图，别在 slug 上耗时间。
+- 2026-12-16 封面照片左缘若是深色树干或密林，150px 余弦渐白之后仍留一条发脏的灰边；优先挑左侧开阔草地或浅色天空的横图，生态类选明亮山谷比深色森林稳。
+- 2026-12-16 validate_gzh_html.py 把 `position:absolute` / `relative` 判为硬错，目录序号想靠左对齐别用绝对定位，改成 `display:flex` 行加固定宽度序号列即可。
+- 2026-12-16 check_prose 把论文英文标题自带的冒号（Targeted Review ... Surveys: Active ...）判为英文冒号硬错，来源说明里引用英文标题时把冒号去掉或换成逗号，正文指称不受影响。
+- 2026-12-16 图注颜色要和图例逐个对上，写「最高的那条」前先看图例，这篇 Figure 3 里橙色是 BALD、绿色才是最高分，凭印象写会指错曲线。
