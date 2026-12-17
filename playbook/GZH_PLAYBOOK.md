@@ -594,3 +594,5 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-17 本机代理 7897 会突然失效（curl -x 返回 exit 35 SSL 握手失败），此时 arxiv PDF 与 HTML 直连反而 http 200 可用；先试直连再找代理，别在坏代理上耗时间。
 - 2026-12-17 check_prose 的「洞察路标」把 big 句里的「从来」也计入，全篇预算只有 2，写「写的从来是 X，不是 Y」前先确认别处没用「真正」「本质上」，超了就删一个副词，不影响表达。
 - 2026-12-17 标题宽度按用户 prompt 的 20-26 走，前缀「NeurIPS 2026 最佳论文 | 」本身就占 11.74 宽，后段至少 9 个汉字才够 20；后段要含核心搜索词且尽量靠前，「生成模型评估有三倍墙」宽 21.74 达标。
+- 2026-12-17 sync 脚本内置 git push 走系统 schannel，直连报「failed to receive handshake」SSL 失败，但同一时刻 curl 直连 github 返回 200；本地 commit 已生成时别重跑 --push，进 .gzh_repo 用 git -c http.proxy -c https.proxy=http://127.0.0.1:7897 push origin main 一次补推即可，不要反复重试。
+- 2026-12-17 gh api 查远端比无 token 的 curl contents API 可靠，后者会静默返回空；curl 带 -x 代理访问 raw.githubusercontent.com 会 exit 35，直连即可。Pages 刚推完有构建延迟，文章页先 404 属正常，source=main 且 status=built 后几分钟再查就 200。
