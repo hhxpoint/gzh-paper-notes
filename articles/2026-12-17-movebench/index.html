@@ -1,0 +1,112 @@
+<title>NeurIPS 2026 最佳论文 | 换只动物深度模型就垫底</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">同一个深度模型，预测熟悉动物的未来时排第一，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">换一只没见过的动物就跌到末位</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">十二月八日，</span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">NeurIPS 2026</span><span leaf="">公布最佳论文。主赛道四篇最佳论文这个系列已经读完，今天读评测与数据集赛道的唯一一篇最佳，叫 </span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">MoveBench</span><span leaf="">。它交出的成果是一把尺子和一套题库。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">题目听上去很生态。全球一百一十个物种、八十只动物、两百六十万个定位点，预测动物下一步往哪走。可这篇论文交出的东西，是一个能让所有人重新丈量自己的赛场。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">在这个赛场上，一个叫 deepSSF 的深度模型拿到了反直觉的成绩</span></span><span leaf="">。测同一只动物未来的位置时，它综合排第一。换成一只训练时没出现过的新动物，它掉到最后一名，比一个只会瞎走的随机游走基线还差。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">这个落差值得追问。同一个模型，同一套数据，只是换了一种测试方式，名次就从天花板掉到地板。问题出在模型身上，还是出在我们以为泛化只有一种。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">点预测这把尺子会奖励一个废物答案</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">能量分数把准确性和不确定性一起记账</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">换只动物就垫底，泛化原来有两道门</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE RULER</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先从一个奇怪的读数说起。动物下一步往哪走，本来就是不确定的。同一只鸟在此刻可能往北，也可能往东，两条路都说得通。你要它给一个确定的点，就像逼一个人在两个都想去的方向里只选一个。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">过去很多工作用平均位移误差打分。预测点到真实点的距离，越近越好。听着合理，毛病在于它只奖励一个中心答案。一个分布有好几个峰的时候，把所有预测压到中间的几何中位数，误差反而最小。那个中间位置，往往哪条路都不是。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">论文里把这个毛病量化了。在一个研究的一次预测上，按 L2 误差算，最优答案竟然是让动物待着别动</span></span><span leaf="">。一共一千多次预测里，不动赢了九百二十一次，各种移动方法加起来只赢三十一次。一把尺子把最没信息量的答案捧成冠军，说明尺子本身有问题。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2_bars.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 的 b 与 c 面板，作者原图裁切。左边按 L2 误差判胜负，不动赢九百二十一次。右边换成能量分数，胜负几乎完全翻转，移动方法赢九百二十次。同一批预测，两把尺子给出相反结论。</span></p>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE SCORE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文改用能量分数。这是个 Proper Scoring Rule，专门给概率预测打分。它有一个好处，只要能从模型里采样出可能的未来位置就能算，不必知道预测密度的具体形式。这一条很要紧，因为确定性的基线模型根本给不出概率密度，换别的尺子比不了。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:535px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">式子分两段。第一段 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>ES</i></span><span leaf=""> 是预测点 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>X</i></span><span leaf=""> 到真值的平均距离，量的是准不准。第二段是两次独立采样之间的距离之半，量的是摊得够不够开。前者鼓励准确，后者鼓励把不确定性如实铺出来。两部分相减，只有既准又会说话的模型才拿低分。确定性的点预测在这一项上退化成普通 L2 误差，所以新旧尺子能放在同一张表里比。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">预测的对象本身也要说清。模型拿到一只动物到当前为止的轨迹和当前环境，输出的是它在未来某个时刻出现在空间各处的概率。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:238px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>P</i><sub><i>t</i>,&#x394;</sub></span><span leaf=""> 是时刻 t、提前量 Δ 的条件预测分布， τ 是到 t 为止的历史轨迹， c 是同期的环境变量。这个 Δ 不是随便取的，论文固定了四个尺度，一小时、十二小时、一天、七天。从近到远，动物活动范围跨了五个数量级，这把尺子要在完全不同的尺度上都能用。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数据规模也配得上基准两个字。来自一百四十七项独立研究、一百一十个物种、八百只动物、一百二十七个国家，两百六十万个定位点。再配上十六亿张环境栅格，覆盖一百六十个环境变量，底层是两万亿条环境测量。还有一张 AlphaEarth 地理基础模型生成的嵌入层。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE GAP</span></p>
+</section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1_pipeline.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 的 D 面板，作者原图裁切。输入是历史轨迹加环境变量，中间是运动模型，输出是未来某时刻的概率分布。全篇比的就是中间这个框。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">重头戏在两种切分。第一种叫时间切分，用同一只动物的后段观测做测试，前面那段训练。它问的是，认识这只动物，能不能预测它以后。第二种叫个体切分，用训练时根本没出现过的新动物来测。它问的是，认识这个物种，能不能预测没见过的一只。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">四组方法在两种切分下的名次几乎对调</span></span><span leaf="">。在时间切分上，多数方法都打赢了随机游走那个基线，deepSSF 综合排第一。换到个体切分，deepSSF 掉到最后一名，比随机游走还差。它不是没学会动，它是把这一只动物的脾气背了下来，换一只就失灵。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3_method.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3 下半部分，作者原图。上排是时间切分，下排是个体切分，横轴按物种类群与移动距离分组。虚线是相关随机游走基线。deepSSF 在上排普遍低于虚线，到下排普遍高于虚线，名次翻转是全文最硬的证据。点开可以放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一个细节容易被漏掉。随机游走基线的参数也是用训练数据拟合的，换个个体它同样吃亏。可 deepSSF 掉得比它更狠，说明深度模型从环境里抓到的那些个体特征，在新的动物身上成了负担。这一点论文写得很克制，我把它说透，模型记住的个体线索越精细，跨个体时的反噬越大。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">两种切分下的名次翻转</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:140px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">测试切分</span><span style="width:74px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">问的问题</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">deepSSF</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">时间切分</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">同一只的未来</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">综合第一</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">个体切分</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">没见过的一只</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">排末位</span></section><section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">随机游走基线</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">不做记忆</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;line-height:1.4;" leaf="">个体切分反超</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，三列从左到右是切分方式、考察的问题、deepSSF 的相对位置。取自原文 Figure 3 与正文第六节。名次为综合多个物种类群后的整体判断，不是单一数据集读数。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">协变量这一侧也有反常识。论文在缩减版数据上比了四套输入，少而精的环境变量、九十六个环境变量、只要 AlphaEarth、AlphaEarth 加全部环境。平均下来 AlphaEarth 最好，而且多数方法把它和环境变量堆在一起并不加分。只有 iSSF MLP 例外，它在纯环境变量上反而最强。没有一套输入对所有方法都最优，这一点和模型侧的结论一样。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3_cov.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3 上半部分，作者原图。四个面板是四类方法，每类比较四套协变量输入。折线在各面板间走势不同，说明协变量的效果和模型耦合，挑输入不能只看平均排名。点开可以放大。</span></p>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">04</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE MEANING</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这让我想到押题。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">一个学生把去年的真题和答案全背下来，再考同一批题的变形，分数很高。换一套从没见过的新卷子，他反而考不过那个只弄懂了解题方法的同学。你不能说他没学，他学了，只是学的是题目的答案，不是出题背后的路数。deepSSF 在这个基准里的处境就是这样，它把一只动物的行动轨迹记得滚瓜烂熟，换个个体就露馅。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">我的判断是，问题出在个体身份从环境里被悄悄反推了出来</span></span><span leaf="">。环境栅格里藏着地形、植被、人类设施的细节，同一只动物反复出现在相似的地方，模型有能力把这些痕迹当成身份标签。它于是走了捷径，用记忆代替机制。换一只动物，这套身份线索失效，预测就垮了。要检验一个模型到底学没学会运动规律，光看熟悉个体的分数不够，必须把新的个体请进来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个系列前面读过好几篇和尺子较劲的工作。有的说表征相似度量错了地方，有的说评估精度卡在三倍墙。这篇再添一笔，还是那句话，你怎么测，决定了你以为模型学会了什么。选错尺子会把躺平捧成冠军，选错切分会把记忆当成泛化。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">现在说清它没有证明的部分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这是一篇基准论文，它提供数据、指标和现状盘点，不提出新的预测方法。结论只覆盖参评的四个方法族，说这些模型垫底可以，说深度模型一律不行就过头了。所有分数都按每个研究的平均移动距离做了归一化，跨研究比较是宏观平均，落在某一只具体动物身上未必如此。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数据来源是已经发表的研究，分类和地理上的采样偏差被一并继承下来，动物分布密集的地区天然占优。作者明确写了一句，这个基准不该在未经进一步分析时拿来直接下生态学结论。它能量出方法的高下，量不出物种的真相。这两件事别混。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">在熟悉的对象上拿第一，说明它记性好，不说明它学会了道理</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 NeurIPS 2026 评测与数据集赛道最佳论文 MoveBench A Benchmark for Global-Scale Wildlife Movement Forecasting，Justin Kay、Shir Bar 等三十余位作者，机构含麻省理工、怀俄明大学、马克斯普朗克动物行为研究所等，arXiv 2609.15780v3，奖项名与赛道按官方 awards 页面核对。正文数字与论断按 v3 全文逐字核对。图 1 的 D 面板、图 2 的 b c 面板、图 3 上下两图均为论文作者原图，从 PDF 裁切或从 arXiv HTML 的矢量原图渲染。两个公式按原文式 1 与第三节定义重排。封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

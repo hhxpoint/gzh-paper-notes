@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-17",
+  "slug": "movebench",
+  "title": "NeurIPS 2026 最佳论文 | 换只动物深度模型就垫底",
+  "source": "NeurIPS 2026",
+  "judgment": "同一个深度模型测熟悉动物排第一，换新动物垫底，个体身份从环境被反推导致用记忆代替机制",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 6,
+  "characters": 3416
+}

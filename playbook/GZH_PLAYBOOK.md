@@ -31,6 +31,7 @@
 | 2026-12-15 | NeurIPS 2026 最佳论文 表征相似度 | Cayco-Gajic & Pellegrino, Geometry-aware similarity metrics for neural representations on Riemannian and statistical manifolds（arXiv 2603.28764v2） | CKA/RSA/Procrustes 量的是外在点云，漏掉网络怎么弯输入流形，两种落差可以朝相反方向走且任意大 |
 | 2026-12-16 | NeurIPS 2026 最佳论文 生态复核 | Haucke et al., Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling（arXiv 2609.25657v2） | 专家复核该按下游生态结论的信息增益分配，不是按分类器准确率，难的样本不等于有用的样本 |
 | 2026-12-17 | NeurIPS 2026 最佳论文 三倍评估墙 | Aiyer et al., Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale（arXiv 2605.13684v2） | 尺度上把二倍损失抹成一倍的常数改进，解锁定性二分，有界指标评估精度卡在 c=3，墙来自证明路径绕道填充数 |
+| 2026-12-17 | NeurIPS 2026 评测数据集最佳论文 换个体垫底 | Kay et al., MOVEBENCH: A Benchmark for Global-Scale Wildlife Movement Forecasting（arXiv 2609.15780v3） | 同一个深度模型测同一只动物的未来排第一，换一只没见过的动物垫底到不如随机游走，泛化有两道门，个体身份从环境里被反推出来导致模型用记忆代替机制 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -596,3 +597,10 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-17 标题宽度按用户 prompt 的 20-26 走，前缀「NeurIPS 2026 最佳论文 | 」本身就占 11.74 宽，后段至少 9 个汉字才够 20；后段要含核心搜索词且尽量靠前，「生成模型评估有三倍墙」宽 21.74 达标。
 - 2026-12-17 sync 脚本内置 git push 走系统 schannel，直连报「failed to receive handshake」SSL 失败，但同一时刻 curl 直连 github 返回 200；本地 commit 已生成时别重跑 --push，进 .gzh_repo 用 git -c http.proxy -c https.proxy=http://127.0.0.1:7897 push origin main 一次补推即可，不要反复重试。
 - 2026-12-17 gh api 查远端比无 token 的 curl contents API 可靠，后者会静默返回空；curl 带 -x 代理访问 raw.githubusercontent.com 会 exit 35，直连即可。Pages 刚推完有构建延迟，文章页先 404 属正常，source=main 且 status=built 后几分钟再查就 200。
+- 2026-12-17 arxiv HTML 版的内联 PNG 作者原图（如 Figure 1/2）下载后可能是截断坏图，下半截整片黑，PIL 开图报 truncated 或宽容模式下渲染出黑块；先 ViewImage 验一眼，坏图回 PDF 用图片块 bbox 裁，PDF 一般是完好的。
+- 2026-12-17 arxiv HTML 的主结果图是 object 外链 SVG，Chrome 直接开 SVG 会因 body 默认边距把右侧和图例裁掉；用无边距 HTML 包一层 <img src="xxx.svg"> 再 --window-size 按 viewBox 尺寸渲染，2x 出图才完整。
+- 2026-12-17 概念总览图（Figure 1）整图竖版比例 0.9 不可用，但里面常嵌一张真正的 pipeline 架构图（本文 D 面板 Inputs→Model→Output），单独裁那个面板得到 3:1 横图，比整图硬塞或按公式重绘都好，还是论文原图。
+- 2026-12-17 裁割稿图时相邻面板会渗进边缘（地图图下方带进 C 面板字母、pipeline 右侧带进 E 面板彩色环），按 get_text('dict') 的图注 bbox 和面板字母位置逐次收边界，宁可多裁几次也别带半个子图。
+- 2026-12-17 能量分数 MathML 用 U+2016 双竖线 ‖ 配 msub 下标 2 表示范数，真值用 ℓ（U+2113），提前量用 Δ（U+0394），减号 U+2212，条件分布写 P 下标 t,Δ 括号里 τ≤t 与 c≤t，Cambria Math 全部正常。
+- 2026-12-17 同日第二篇的目录用 date-slug 区分即可（12-17 已发 sst-eval-wall，本篇用 movebench），sync 脚本按 slug 建目录不会覆盖，首页按日期倒序两篇并列显示。
+- 2026-12-17 本机代理 7897 再次整体失效（curl -x 对 arxiv 与 github 均 exit 35），arxiv PDF 直连能通但 8MB 全文单次 120 秒下不完，用 curl -C - 续传配 --max-time 300 拿到完整 79 页，下完必须查末页文字非空才算完成。
