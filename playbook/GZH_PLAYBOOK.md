@@ -604,3 +604,5 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-17 能量分数 MathML 用 U+2016 双竖线 ‖ 配 msub 下标 2 表示范数，真值用 ℓ（U+2113），提前量用 Δ（U+0394），减号 U+2212，条件分布写 P 下标 t,Δ 括号里 τ≤t 与 c≤t，Cambria Math 全部正常。
 - 2026-12-17 同日第二篇的目录用 date-slug 区分即可（12-17 已发 sst-eval-wall，本篇用 movebench），sync 脚本按 slug 建目录不会覆盖，首页按日期倒序两篇并列显示。
 - 2026-12-17 本机代理 7897 再次整体失效（curl -x 对 arxiv 与 github 均 exit 35），arxiv PDF 直连能通但 8MB 全文单次 120 秒下不完，用 curl -C - 续传配 --max-time 300 拿到完整 79 页，下完必须查末页文字非空才算完成。
+- 2026-12-17 代理软件是 Clash Verge（verge-mihomo.exe），端口写死 7897 但节点会挂；用 external-controller 9097 加默认 secret set-your-secret 调 /proxies 列节点，并发测 delay 选最低的那个，PUT /proxies/GLOBAL 切换，github 立刻从 000 变成连续 200。
+- 2026-12-17 代理 push 报 HTTP 408 / unexpected disconnect，根因是 sync 全量重建让 21 篇 PDF 的 SHA 全变、单次推 45MB 超时；这些 PDF 字节大小完全没变只是 Chrome 重打时间戳，用 git checkout HEAD -- 每篇旧 article.pdf 恢复，只保留新篇加首页、README、playbook，推送量降到 3.3MB 一次成功。手册要先改再推，改完手册单独 commit 再推一次即可，仍是小文件。
