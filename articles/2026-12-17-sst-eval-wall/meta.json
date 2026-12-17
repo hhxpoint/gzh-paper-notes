@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-17",
+  "slug": "sst-eval-wall",
+  "title": "NeurIPS 2026 最佳论文 | 生成模型评估有三倍墙",
+  "source": "NeurIPS 2026",
+  "judgment": "抹平二倍尺度损失解锁定性二分，有界指标评估卡在 c=3，墙来自证明路径",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 4,
+  "characters": 3795
+}

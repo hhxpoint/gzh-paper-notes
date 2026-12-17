@@ -1,0 +1,119 @@
+<title>NeurIPS 2026 最佳论文 | 生成模型评估有三倍墙</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">一个看似只把一个尺度常数从二收成一的技术改动，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">在生成模型的评估墙上凿出了一道三倍的硬限</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">十二月七日，</span><span style="font-family:Arial,Helvetica,sans-serif;letter-spacing:0;" leaf="">NeurIPS 2026</span><span leaf="">在悉尼开幕，头一回三座城市同时办会。主赛道评出四篇最佳论文，这个系列这个月已经读过其中三篇。今天读最后一篇，来自马里兰大学、特拉维夫大学、以色列理工与谷歌研究院，是四篇里唯一一篇纯学习理论。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">它的题目很长，叫尺度敏感打碎，研究实值函数类究竟在什么尺度上可学习、什么尺度上可评估。听起来离日常很远。可它给出的一个定理，直接回答了生成模型评估里一个让人不安的问题。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">我们手上那些指标，到底能不能用来判断哪个模型更好</span></span><span leaf="">。这篇论文的答案是一道精确的墙。任何有界指标，要么连距离本身都能估出来，要么在比较两个模型时只能保证三倍以内的相对精度，而且这个三倍不能再小。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">反直觉的地方在于，撑起这道墙的，是多年沿用的一个证明习惯。把尺度上多出来的那个二拿掉，定性结论就换了颜色。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">二倍损失是固有代价还是绕路产物</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">直接给覆盖数上界抹平尺度差</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">三倍墙划出评估精度的天花板</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE GAP</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先说学习理论里一块压了二十多年的石头。PAC 学习的基本定理讲三件事等价。不可知学习做得到，经验误差一致收敛到真实误差，还有 VC 维有限。在二分类里这三者绑在一起，是整套理论的基石。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把标签从对错换成实数值，VC 维就换成一个带尺子的版本，叫 fat 打碎维数。它问的是，在精度 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 的尺度上，函数类能把多少个点任意打散。尺度越细，能打散的点越少，这个维数随尺度变。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">二分类那套等价关系搬到实值上，一直差一口气。阿隆等人九十年代证明，尺度 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 上维数有限，能推出尺度 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>cγ</i></span><span leaf=""> 上的一致收敛，那个常数 c 至少是十。巴特利特与朗把它压到任意大于二的常数。朗在二〇〇一年把可学习性推到最优尺度，也就是 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 的一半。可是一致收敛这一步，始终停在二倍上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">安东尼与巴特利特一九九九年的教科书里，索性把两个尺度之间必有二倍差距写成了一个猜想</span></span><span leaf="">。从那以后，这二倍被当成实值学习固有的代价，写在很多讲义里。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig_equiv.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">按原文定理一重绘，非论文原图。三个框是等价的三个条件。中间赭色的那一条是全文新证的方向，另外两条早有结论。底下想说的是，过去这里缺一个二倍，现在补上。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇论文要做的，就是把猜想里那个二拿掉。让一致收敛也落在精确的尺度 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 上，跟可学习和维数有限站在同一级台阶。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE ROUTE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要理解二倍从哪来，得看大家一直以来是怎么证的。一致收敛由覆盖数控制。覆盖数问的是，要用多少个半径为 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 的小球，才能把函数类在有限样本上的所有取值盖住。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">老路子是先数填充数，再去推覆盖数。填充数问能塞进多少个彼此隔开的小球。这两个数只差一个常数因子听上去很美，可要从填充过到覆盖，尺度上必然要放大，放大就是在这里漏掉的。一放大，二倍就出来了。所有人在这一天经地义的中转站里优化常数，没人怀疑路本身。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">这篇论文的做法是绕开填充数，直接给经验覆盖数上界</span></span><span leaf="">。不去那个中转站，尺度上的过路费就不必交。技术核心是一个对经验覆盖数的直接控制，这是全文最难的一步。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">路修直之后，三条结论同时落地。尺度 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 的一半可学习、尺度 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 一致收敛、所有比 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 大的尺度上维数有限，三者真的等价。这就是定理一。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:424px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">样本复杂度跟着一起收紧。设 d 是尺度 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i></span><span leaf=""> 上的 fat 维数，过去朗的结果要 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>Õ</i>(<i>d</i>/<i>ε</i><sup>3</sup>)</span><span leaf=""> 量级的样本，现在降到 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>Õ</i>(<i>d</i>/<i>ε</i><sup>2</sup>)</span><span leaf="">。对精度参数 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>ε</i></span><span leaf=""> 的依赖从三次方变成平方，差一组对数因子。这组对数因子到今天还去不掉，作者把它留成开放问题。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个收获是度量熵的三段式。把维数由有限切到无穷的那个临界尺度记作 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>γ</i><sup>⋆</sup></span><span leaf="">，熵的增长在三个区间里完全换挡。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">度量熵随尺度的三段变化</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:132px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">尺度区间</span><span style="width:80px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">熵的量级</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">读法</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">低于临界的一半</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">Θ(n)</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">线性，不收敛</span></section><section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">临界一半到两倍</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">O(log² n)</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;line-height:1.4;" leaf="">亚线性</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">高于临界两倍</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">O(log n)</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">指数降到一</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，纵列是熵随样本数 n 的增长。取自原文定理二。中间那一段的紧性只在临界尺度以下证出，且只到低阶项，临界尺度那一点本身没有覆盖。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这三行回答了别人提的两个老问题。阿隆等人问 log 平方能不能降到 log，答案是能，但要在临界尺度的两倍以上。鲁德尔森与维尔希宁问对数的指数能不能一路降到一，答案也是能，位置同样在两倍以上。而在临界尺度以下，log 平方基本降不动，作者给出了反例。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE WALL</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">现在把这套工具搬去评估生成模型。你训练了一个生成图片的模型，手上只有一批真实样本。你怎么知道它真学会了分布，而不是把训练集背了下来。常用的办法是找一个指标，量一量生成分布和真实分布之间的差距。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这一大类指标有个统一名字，积分概率距离。它的做法是挑一族测试函数，看真实分布和生成分布在这族函数上的期望最大能差多少。总变差距离和 Wasserstein 距离都是它的特例。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:319px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>F</i></span><span leaf=""> 是测试函数族，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>q</i><sup>⋆</sup></span><span leaf=""> 是真实分布，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>q</i></span><span leaf=""> 是模型分布。期望差的绝对值再取上确界，就是这把尺子量出来的距离。换一族函数，就换一把尺子。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">接着要分清两个问题，它们难度完全不同。第一个叫可估计，要求你用样本算出这个距离本身的值，误差要小。第二个叫可评估，只要求你在两个候选模型里挑出更接近真相的那个。可估计显然更强，能估出距离就能挑出更好的。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">二〇二六年的一篇工作已经证明，当测试函数是二值的，这类指标会分成干净的两类。要么可估计，因而能强评估，要么最好也只能在三倍因子内弱评估。可惜那套证明靠的是 VC 维，搬到实值函数就失灵。实值情形需要的复杂度量是 fat 维数，而它和一致收敛的连接一直带着二倍损失。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">这正是前面把二倍抹掉的用武之地</span></span><span leaf="">。作者指出，没有最优尺度上的一致收敛，这条论证就塌了，实值指标连一个非平凡的三倍可评估都拿不到。把常数从二改成一，定性结论才浮出水面。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig_dichotomy.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">按原文定理三重绘，非论文原图。一个有界指标按测试函数族的 fat 维数分成两支。左支能估出距离本身，评估因子做到一。右支只能比谁更接近，最优因子卡在三。底下那行是无可回避的下界。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">定理三说的是，任何有界积分概率距离，非此即彼。测试函数族在每个正尺度上维数都有限，指标就可估计，评估因子能做到一。只要存在某个尺度让维数爆成无穷，指标就掉进另一支，最优可评估因子恰好是三。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个三刻画的是排序能力的硬上界，跟估计误差不是一回事。对任何小于三的因子，作者都能造出一对模型，让样本在任何算法眼里都分不出谁更接近真相。他们把模型之间要制造的距离比压到三减一个任意小的量，再证明评估算法犯错的概率下界。三这个数在密度估计里早就出现过，二〇一九年有人证明它最优。这篇把它从二值函数推广到了实值函数。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 02</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">两支指标的能力对照</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:132px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">分支</span><span style="width:80px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">能做的事</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">评估因子</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">维数处处有限</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">估出距离本身</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">c = 1</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:132px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">某尺度维数无穷</span><span style="width:80px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">只能比谁更近</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">c = 3</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，三列从左到右是条件、能力、最优评估因子。取自原文定理三与命题一。有限域上每个有界指标都可估计，这里讲的是无限域上的定性二分。</span></p>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">04</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE MEANING</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这让我想到体温计。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">你要判断两个人谁更烧，用一支刻度到一度的体温计就够。可要说清两个人各自烧到多少度，得要一支精度更高的。刻度粗的那支，测不出零点几度的差别，再量多少回也一样。三倍墙就是这样一道刻度。它量的不是模型有多好，是你手里这把指标尺子的分辨极限。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">一个看似只值一个常数的尺度收紧，改变的是整套评估的结论</span></span><span leaf="">。过去那个二被当成问题的固有代价，作者却把它追回到证明路径上。他们没换问题，只是不绕那个填充数的弯，二倍就消失了。同理，评估里的三也不是模型的属性，它由测试函数族的复杂度决定。换一族函数，墙的位置就动。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个系列前面读过好几篇和尺子较劲的工作。有的说表征相似度量错了地方，有的说可优化的多样性不是意义。这篇再添一笔。当我们说评估一个生成模型，真正被检验的往往是我们选的那把尺子。尺子的分辨率，先于模型的好坏。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">现在说清它没有证明的部分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这个二分是定性的，在无限域上才最有意涵。有限域上每个有界指标都能用样本数关于域大小的量级估出来，因而强可评估。三倍墙讲的是一种渐近的、最坏情形下的意义，不是你手上那个测试集的具体读数。作者把有限域上评估因子从一走到三时样本复杂度怎么变，列成了开放问题。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果只覆盖有界实值函数类，度量只覆盖无穷范数对应的覆盖数。其他范数下的最优关系没做。样本复杂度还挂着对数因子，临界尺度那一点和中间那段区间都留白。全文三十二页是一篇纯证明，没有实验，也没有代码。这些边界摆在这里，比那个三更该被记住。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">评估精度的天花板，写的从来是尺子的刻度，不是被测对象的高度</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 NeurIPS 2026 最佳论文 Scale-Sensitive Shattering Learnability and Evaluability at Optimal Scale，Shashaank Aiyer、Yishay Mansour、Shay Moran、Han Shao 与 Tom Waknine，主赛道 Best Paper，arXiv 2605.13684v2。NeurIPS 2026 主赛道有效投稿 30709 篇，录取 7899 篇，录取率 25.7%，奖项名与投稿口径按官方 awards 页面核对。正文数字与论断按 v2 全文逐字核对。两张结构图按原文定理一与定理三重绘，注明非论文原图，两个公式按原文重排。封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

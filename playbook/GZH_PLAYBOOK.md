@@ -30,6 +30,7 @@
 | 2026-12-12 | Nature MI 机器情绪几何 | Du et al., Multimodal large language models converge towards the human-like geometry of abstract emotion（DOI 10.1038/s42256-026-01338-1，arXiv 2509.24298） | 无标签三选一学出的情绪空间比人自评更像大脑，鸿沟可能是量表这把尺子造成的 |
 | 2026-12-15 | NeurIPS 2026 最佳论文 表征相似度 | Cayco-Gajic & Pellegrino, Geometry-aware similarity metrics for neural representations on Riemannian and statistical manifolds（arXiv 2603.28764v2） | CKA/RSA/Procrustes 量的是外在点云，漏掉网络怎么弯输入流形，两种落差可以朝相反方向走且任意大 |
 | 2026-12-16 | NeurIPS 2026 最佳论文 生态复核 | Haucke et al., Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling（arXiv 2609.25657v2） | 专家复核该按下游生态结论的信息增益分配，不是按分类器准确率，难的样本不等于有用的样本 |
+| 2026-12-17 | NeurIPS 2026 最佳论文 三倍评估墙 | Aiyer et al., Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale（arXiv 2605.13684v2） | 尺度上把二倍损失抹成一倍的常数改进，解锁定性二分，有界指标评估精度卡在 c=3，墙来自证明路径绕道填充数 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -587,3 +588,9 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-16 validate_gzh_html.py 把 `position:absolute` / `relative` 判为硬错，目录序号想靠左对齐别用绝对定位，改成 `display:flex` 行加固定宽度序号列即可。
 - 2026-12-16 check_prose 把论文英文标题自带的冒号（Targeted Review ... Surveys: Active ...）判为英文冒号硬错，来源说明里引用英文标题时把冒号去掉或换成逗号，正文指称不受影响。
 - 2026-12-16 图注颜色要和图例逐个对上，写「最高的那条」前先看图例，这篇 Figure 3 里橙色是 BALD、绿色才是最高分，凭印象写会指错曲线。
+- 2026-12-17 纯理论论文（学习理论、证明类）往往没有任何 pipeline 架构图，唯一 Figure 常是密集符号构造示意，缩到手机不可读；按手册按定理重绘等价关系图与分支决策图，图注写明「非论文原图」，比硬裁构造示意可信。
+- 2026-12-17 样本复杂度里的软 O 记号 Õ 直接用 U+00D5 字符写在 MathML 的 mi 里，Cambria Math 正常显示，比用 mover 叠波浪稳；配 ε³ ε² 用真上标 mn，不要写 eps^3。
+- 2026-12-17 真实分布记号 q⋆ 的上标用星号运算符 U+22C6 写进 msup，比写 q* 星号或 q^star 干净，和转置 ⊤ 一样属于「符号用真字符」规范。
+- 2026-12-17 本机代理 7897 会突然失效（curl -x 返回 exit 35 SSL 握手失败），此时 arxiv PDF 与 HTML 直连反而 http 200 可用；先试直连再找代理，别在坏代理上耗时间。
+- 2026-12-17 check_prose 的「洞察路标」把 big 句里的「从来」也计入，全篇预算只有 2，写「写的从来是 X，不是 Y」前先确认别处没用「真正」「本质上」，超了就删一个副词，不影响表达。
+- 2026-12-17 标题宽度按用户 prompt 的 20-26 走，前缀「NeurIPS 2026 最佳论文 | 」本身就占 11.74 宽，后段至少 9 个汉字才够 20；后段要含核心搜索词且尽量靠前，「生成模型评估有三倍墙」宽 21.74 达标。
