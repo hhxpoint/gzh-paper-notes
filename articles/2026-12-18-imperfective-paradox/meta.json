@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-18",
+  "slug": "imperfective-paradox",
+  "title": "ACL 2026 最佳论文 | 目的论偏差让模型脑补结局",
+  "source": "ACL 2026",
+  "judgment": "表征层分得清在盖和盖好，推理时被目标会达成的先验劫持而脑补结局，换提示只把偏差从天真乐观甩到偏执怀疑，失败在解码不在编码",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 8,
+  "characters": 3510
+}

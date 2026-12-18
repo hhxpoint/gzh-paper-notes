@@ -32,6 +32,7 @@
 | 2026-12-16 | NeurIPS 2026 最佳论文 生态复核 | Haucke et al., Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling（arXiv 2609.25657v2） | 专家复核该按下游生态结论的信息增益分配，不是按分类器准确率，难的样本不等于有用的样本 |
 | 2026-12-17 | NeurIPS 2026 最佳论文 三倍评估墙 | Aiyer et al., Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale（arXiv 2605.13684v2） | 尺度上把二倍损失抹成一倍的常数改进，解锁定性二分，有界指标评估精度卡在 c=3，墙来自证明路径绕道填充数 |
 | 2026-12-17 | NeurIPS 2026 评测数据集最佳论文 换个体垫底 | Kay et al., MOVEBENCH: A Benchmark for Global-Scale Wildlife Movement Forecasting（arXiv 2609.15780v3） | 同一个深度模型测同一只动物的未来排第一，换一只没见过的动物垫底到不如随机游走，泛化有两道门，个体身份从环境里被反推出来导致模型用记忆代替机制 |
+| 2026-12-18 | ACL 2026 最佳论文 目的论偏差 | Ma & Miyao, The Imperfective Paradox in Large Language Models（arXiv 2601.09373v3，ACL 2026.acl-long.689） | 模型表征层分得清在盖和盖好，推理时却被目标会达成的先验劫持而脑补结局，换提示只把偏差从天真乐观甩到偏执怀疑，失败在解码不在编码 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -606,3 +607,8 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-17 本机代理 7897 再次整体失效（curl -x 对 arxiv 与 github 均 exit 35），arxiv PDF 直连能通但 8MB 全文单次 120 秒下不完，用 curl -C - 续传配 --max-time 300 拿到完整 79 页，下完必须查末页文字非空才算完成。
 - 2026-12-17 代理软件是 Clash Verge（verge-mihomo.exe），端口写死 7897 但节点会挂；用 external-controller 9097 加默认 secret set-your-secret 调 /proxies 列节点，并发测 delay 选最低的那个，PUT /proxies/GLOBAL 切换，github 立刻从 000 变成连续 200。
 - 2026-12-17 代理 push 报 HTTP 408 / unexpected disconnect，根因是 sync 全量重建让 21 篇 PDF 的 SHA 全变、单次推 45MB 超时；这些 PDF 字节大小完全没变只是 Chrome 重打时间戳，用 git checkout HEAD -- 每篇旧 article.pdf 恢复，只保留新篇加首页、README、playbook，推送量降到 3.3MB 一次成功。手册要先改再推，改完手册单独 commit 再推一次即可，仍是小文件。
+- 2026-12-18 NeurIPS 2026 五篇 Best 已全部写完，同会议没新榜时转去 ACL 2026 这类刚放榜且从没写过的会，三篇 Best 按官方 best_papers 页面核对，去重表逐行比对核心材料。
+- 2026-12-18 论文 Figure 全是实验图没有 pipeline 架构图时，按方法章节的 2×2 实验设计重绘结构图，行放动词有无终点列放语境是否点明中断，把关键探针组高亮，图注写明非论文原图，比拿曲线图硬充方法图可信。
+- 2026-12-18 逻辑蕴含符号 ⊨（U+22A8）与不蕴含 ⊭（U+22AB）用 Cambria Math 走 raw 通道做行内符号，独立式写成 PROG(run) ⊨ run 与 PROG(build) ⊭ build 的 MathML，不用 ASCII 拼法。
+- 2026-12-18 论文表征分析用编码器、行为实验用生成模型且不是同一批权重时，写「表征分得清推理却脑补」必须点明是间接推断不是同一模型内的直接干预，否则把作者的假设写成了定论。
+- 2026-12-18 三线表第二列放「有终点 明说中断」这类六七字会在 677 宽折行，缩成「有终点 中断」「无终点 未交代」即可单行，类别列按最窄屏倒推字数。

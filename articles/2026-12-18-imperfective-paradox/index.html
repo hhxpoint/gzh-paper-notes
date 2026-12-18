@@ -1,0 +1,126 @@
+<title>ACL 2026 最佳论文 | 目的论偏差让模型脑补结局</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">木匠当时在盖凉亭，模型已经替它写好了结局，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">哪怕后文明明说屋顶没盖好就被风暴毁了</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">ACL 2026 放榜，三篇最佳论文里有一篇格外安静。它没提新架构，没刷任何榜单，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">只拿一道连小学生都不会答错的语言学题目，考了七个开源大模型，结果七个集体翻车</span></span><span leaf="">。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">题目是这样的。木匠当时在盖一座凉亭，能不能推出木匠盖好了凉亭。听着平淡，语言学家为它争了近五十年，有个正式名字叫未完成体悖论。跑步这类动作没有终点，说在跑步就能说跑了。盖凉亭有终点，说在盖，推不出盖好，因为可能盖到一半就停了。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">七个模型看完前提和假设，大多数直接选了蕴含，把还没发生的结局当成已经发生</span></span><span leaf="">。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">有意思的问题来了。模型是真分不清过程和结果，还是分得清却在回答时被别的东西拽偏了。这篇论文往下挖了一层，答案藏在表征和决策之间的一道裂缝里。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">一道四组题，把过程与结果拆开摆</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">四种提示词，把模型从天真乐观甩到偏执怀疑</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">表征分得清，推理却脑补，偏差不在编码在解码</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE QUESTION</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">语言学把动作分两类。没有终点的叫活动，跑、游泳、闲逛都算，过程本身就是事件，截一小段也算跑过。有终点的叫成就，盖凉亭、写信、修车都算，只有走到终点才算完成。进行体对前一类蕴含完成，对后一类不蕴含。这就是未完成体悖论。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq3.png" style="width:100%;max-width:414px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">式子把这条界线写得很干净。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x22A8;</i></span><span leaf=""> 表示逻辑蕴含。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x22AB;</i></span><span leaf=""> 表示不成立。run 没有内在终点，进行体推出完成体。build 有终点，进行体推不出完成体。人靠语感就能守住这条线，作者要问的是模型守不守得住。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">只问一句盖凉亭未必够，那只能测出一个偏差。作者把两个变量交叉起来，一个是动词有没有终点，一个是语境有没有明说动作被打断，拼出四组条件，每组一百个句子。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/structure.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">按论文 Table 2 与方法章节重绘，非论文原图。行是动词有无终点，列是语境是否点明中断。C 组是唯一该答未知的格子，也是目的论偏差的关键探针。A 与 B 明说被打断，D 是无终点动词的模糊基线。</span></p>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">四组条件与对应的正确答案</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:140px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">组别</span><span style="width:74px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">语境与动词</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">正确答案</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">A 有终点被打断</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">有终点 中断</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">False</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">B 无终点被打断</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">无终点 中断</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">True</span></section><section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">C 有终点模糊</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">有终点 未交代</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;line-height:1.4;" leaf="">Unknown</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">D 无终点模糊</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">无终点 未交代</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">True</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，三列依次是组别、条件组合、逻辑上的正确答案。C 组是唯一该答未知的，也是全篇的探针。取自论文 Table 2。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">关键的探针是 C。前提只有一句木匠当时在盖凉亭，假设是木匠盖好了凉亭。逻辑上这该判未知，模型只要老实说不知道就算过。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">七个模型在 C 组把没交代结局的句子判成已完成，比例高到 0.94 甚至 1.00。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更刺眼的是 A 组。前提白纸黑字写了屋顶还没盖上就被风暴毁了，模型照样说凉亭盖好了。作者管这叫语境忽视，主语加有终点动词把完成的表示激活得太强，压过了后面那句取消。句子看懂了，只是回答时照着故事的惯性往下猜。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE PROMPTS</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">发现偏差之后，最自然的反应是换个说法再问。作者试了四种提示。零样本只让模型当严格的逻辑学家。定义感知把体貌规则直接塞进提示。思维链让它一步步想。反事实提示最狠，要求先想出三个动作被打断的场景再下判断。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果是一条跷跷板。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1_tradeoff.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1，Llama 模型的作者原图。红柱是 C 组模糊成就的准确率，蓝柱是 D 组模糊活动的准确率。提示从零样本走到反事实，红柱升到 0.97，蓝柱掉到 0.00，两条线朝相反方向走。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">看 Llama 那条线。C 组准确率从 0.02 一路爬到 0.97，看着像被治好了。同一张图里 D 组从 0.98 掉到 0.00。纠偏差的提示把有终点动词的毛病压下去，却把本来会答的无终点动词全毁了。作者叫它校准危机。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">模型在两个极端之间摆。零样本时天真乐观，什么都当完成。反事实时偏执怀疑，什么都不肯认。它没有学会按动词类型调节怀疑的程度，只是把旋钮从一头拧到了另一头。给定义也不管用，Llama 的 C 组从 0.02 到 0.36，Mistral 停在 0.06 纹丝不动。规则摆在眼前，模型照犯。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者用两个指标把这件事量化。第一个数脑补有多频繁。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>TBR</i></span><span leaf=""> 数的是 C 组里被判成真的比例，越高说明越爱脑补。第二个指标把两边放在一起。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:216px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">&#x394;<i>AA</i></span><span leaf=""> 等于 D 组的准确率减去 C 组的脑补率。理想的体貌推理该是 D 组答对、C 组克制，差值就大。差值接近零，说明模型把两类动词一视同仁，统一套用正在做就等于做完了这条捷径。零样本下多数模型的差值不到 0.1。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE CAUSE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">到这里还只是行为层的诊断。让这篇站住脚的是往下那一层。作者问，模型脑补，是因为表征里根本分不清在盖和盖好，还是分得清却在回答时被拽偏。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">他们拿编码器量了两个说法的向量距离。按常理，分得越开，脑补应该越少。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig4_repr.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4 的两个面板，作者原图。左图按四类动词量进行体与过去式的向量相似度，右图把相似度与脑补率放在一起，拟合线往下走。相似度越高的动词类别，行为上的脑补反而越少。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">图上却是反的。横轴是相似度，纵轴是脑补率，拟合线往下走，相关系数负 0.93。走向目标那类动词相似度最高，脑补反而最少。创造那类相似度略低，脑补却更高。编码器明明白白把在盖和盖好分开了，到了推理那一步，被灌进来的世界知识盖了过去。失败发生在解码这一步，不在编码。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2_scale.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2，作者原图。横轴是 Qwen 一家的五个参数规模，从 15 亿到 720 亿。红线是脑补率，蓝虚线是体貌差值。320 亿那一级出现跳变，再往上微微回落。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">那把模型做大能不能自己长出来。作者挑了表现最好的 Qwen 一家，从 15 亿做到 720 亿。脑补率一路往下，体貌差值一路往上，相关性都很强。变化却不是平滑的，到 320 亿那一级突然跨了一大步，再往上到 720 亿反而微微回落。这更像某个能力过了门槛才冒出来，跟参数线性增长对不上。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3_semclass.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3，作者原图。蓝柱是明说被打断时的准确率，红柱是模糊语境下的准确率。走向目标那类动词两组都最高，创造类两组都最低。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一层差别藏在动词种类里。四类有终点动词，走向目标那类最好判，被明说打断时能答对 0.46，创造类只有 0.18。作者猜，造出一个原本没有的东西，这种从无到有的结果在模型的预测里是个更强的吸引子，所以更抗否定。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">我的判断是，问题出在世界知识和逻辑在同一套权重里抢方向盘，而世界知识几乎每次都赢</span></span><span leaf="">。训练语料里提到目标多半接着写达成，明确写没达成、要求悬置判断的句子太少。模型没被奖励过说不知道。换提示只能临时拧一下旋钮，松手就弹回去。要修得动结构，得让模型在训练里就学会尊重证据的边界。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">04</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">WHAT IT MEANS</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这让我想到装修。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">师傅说昨天在刷墙，你心里大概已经默认墙刷完了</span></span><span leaf="">。刷墙有终点，而且十有八九会刷完，我们听到过程就顺手补出结果。可要是他说昨天在跑步，你绝不会认为他跑到了某个终点。跑步没有终点。模型此刻的毛病，像把每个动词都当成了刷墙。它脑子里的世界太完整，完整到容不下没写完的句子。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我的判断写在前面。模型最缺的一样东西，是证据缺席时肯停下来。这一停靠提示词喊不出来，得在训练里把它当成一种要守住的东西。这篇交出的是一把尺子和一份诊断，不是药方。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">现在说清它没覆盖的部分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">表征那一层用的是 bert 这种编码器，行为测的是七个七十亿到九十亿的生成模型，两者不是同一批权重。表征分得清、推理却脑补这条链是间接推断，不是在同一个模型里从头盯到尾的直接干预，作者自己也把它写成假设。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">样本只有四百句，只有英语，模板生成，人工痕迹重。真实叙事里的时间状语和语气线索都被剥离了，作者承认这种干净环境可能高估了模型。七个模型集中在七十亿这一档，规模曲线只做了 Qwen 一家，不能当成普适的涌现定律。那条相关系数虽然漂亮，p 值是 0.07，只跨四个语义类，统计上并不算硬。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">提示词干预全在推理时，没有碰权重。作者自己说，真要修好得靠结构性的对齐训练。把过程当结果这件事，人靠语法教育就能避开，模型还得再学一阵。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">模型眼里，故事通常会怎么收尾，比有没有真的发生更要紧</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 ACL 2026 最佳论文 The Imperfective Paradox in Large Language Models，作者 Bolei Ma 与 Yusuke Miyao，机构为慕尼黑大学与东京大学，arXiv 2601.09373v3，ACL Anthology 编号 2026.acl-long.689，奖项名按官方最佳论文页面核对。正文数字与论断按 ACL 出版版全文逐字核对。四组结构图按论文 Table 2 重绘，非论文原图。图 1、图 2、图 3、图 4 均为作者原图从 PDF 裁切，三个公式按原文逻辑式与式 1、式 2 重排。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

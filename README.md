@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 阅读 |
 | --- | --- | --- |
+| 2026-12-18 | [ACL 2026 最佳论文 | 目的论偏差让模型脑补结局](articles/2026-12-18-imperfective-paradox/index.html) | [PDF](articles/2026-12-18-imperfective-paradox/article.pdf) |
 | 2026-12-17 | [NeurIPS 2026 最佳论文 | 换只动物深度模型就垫底](articles/2026-12-17-movebench/index.html) | [PDF](articles/2026-12-17-movebench/article.pdf) |
 | 2026-12-17 | [NeurIPS 2026 最佳论文 | 生成模型评估有三倍墙](articles/2026-12-17-sst-eval-wall/index.html) | [PDF](articles/2026-12-17-sst-eval-wall/article.pdf) |
 | 2026-12-16 | [NeurIPS 2026 最佳论文 | 复核该照结论挑样本](articles/2026-12-16-acorn-review/index.html) | [PDF](articles/2026-12-16-acorn-review/article.pdf) |
