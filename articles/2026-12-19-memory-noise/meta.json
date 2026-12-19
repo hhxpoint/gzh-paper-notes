@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-19",
+  "slug": "memory-noise",
+  "title": "ACL 2026 最佳论文 | 往记忆里注噪声反而更像人",
+  "source": "ACL 2026",
+  "judgment": "往注意力 value 向量注高斯噪声按总编码精度收费，中等约束下对人类阅读时间的预测力反超干净基线，压缩与范畴化是预算催生的记账行为，检索与编码解耦",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 6,
+  "characters": 3916
+}

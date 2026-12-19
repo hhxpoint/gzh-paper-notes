@@ -1,0 +1,103 @@
+<title>ACL 2026 最佳论文 | 往记忆里注噪声反而更像人</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">把模型的记忆改得更差，它读句子的节奏反而更像人，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">难的是记得多，是肯省着记</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">ACL 2026 的三篇最佳论文，上一篇考的是模型，这篇改的是模型。它没提新架构，没碰任何榜单，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">做的事情只有一件，往 Transformer 的注意力里注入高斯噪声，然后逼着模型在很差的记忆里把下一词预测练到最好</span></span><span leaf="">。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">注噪声的方式很讲究。每个过去位置的编码精度随距离指数衰减，越远的词记得越糊。总编码精度单独计费，花多少精度扣多少预算。模型要在这份账单底下活下来，就得自己决定什么值得记清楚，什么糊着就行。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">结果，记忆被限制的模型，对人类阅读时间的预测力超过了记忆完美的基线</span></span><span leaf="">。在自定速阅读语料上，中等约束超过去噪的对照组。输出分布同时变样，预测空间变压缩，介词 such as before 和 after 开始抱团成簇，类别取代细粒度区分。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">记忆越差越像人，这句话听着别扭，值得掰开看。人脑的工作记忆出了名的窄，Miller 在 1956 年就数过七个上下。这篇的出发点是把这道窄门当资源约束写进模型，看它会把模型逼成什么样。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">噪声怎么注，衰减率怎么交给训练</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">预测力为何在中等约束见顶，检索与编码为何分家</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">预算教会模型挑重点，以及它与量化是同一件事</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE MECHANISM</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">过去三十年的工作记忆理论，力气多半花在检索这一侧。激活怎么衰减，线索怎么匹配，提取怎么出错，这条线从 Lewis 和 Vasishth 2005 年的激活模型一路排下来。落到语言模型上，它变成局部注意力偏置和上下文窗口截断，各种省内存的架构改动都算这一族。作者说编码那一侧长期是房间里的大象，大家都在问怎么从记忆里取，很少问记进去的时候质量如何。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇的立场来自 McElree 在 2006 年的说法，记忆资源的多少落在表征质量上。资源多，编码的不确定性就低，资源少，不确定性就高。落到实现，</span><span leaf="" style="font-family:Cambria Math,Cambria,Georgia,serif;"><i>&#x03C4;</i></span><span leaf=""> 是编码精度，噪声方差是它的倒数。往注意力机制的 value 向量里加高斯噪声，精度高噪声小，精度低噪声大。选 value 向量有两层理由，注意力机制在结构上像工作记忆里不同时刻的输入互相通信，而且噪声大小天然挂在键与查询的距离上，正好做位置衰减。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">前一版最有名的资源约束是 Hahn 等人 2022 年的二值删除，过去的输入要么被擦掉，要么完好无损。作者在这篇里说，删除抓不住人忘事的手感，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">过去输入的表征常常是被轻微扭曲了，没被整块抹掉</span></span><span leaf="">。连续的噪声替换离散的删除，是这篇在建模尺度上迈出的一步。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1_pipeline.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1，作者原图。a 面板是资源多噪声小的假设，b 面板是机制本体，高斯噪声注进自注意力的 value 向量，精度按查询与键的距离指数衰减，衰减率就是待学参数，c 面板是训练完成后每个头每层的衰减率。</span></p>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:175px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">式子是精度衰减定律。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03C4;</i><sub>0</sub></span><span leaf=""> 是能达到的最高精度，作者设成 10000，也就是标准差 0.01，它同时是查询位置自己的精度，意味着任何输入都带着不可消除的底噪。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03B8;</i></span><span leaf=""> 是衰减率，每个注意力头、每一层各一个，全部从训练数据里学出来。约束松，模型自己会把 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03B8;</i></span><span leaf=""> 学小。约束紧，模型得挑哪些头先牺牲精度。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:457px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">训练目标是两项的加权。第一项是交叉熵，管下一词预测得好不好。第二项把所有层、所有头、所有键位的编码精度加起来按 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>λ</i></span><span leaf=""> 计费，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>λ</i></span><span leaf=""> 越大，高精度的代价越贵。作者按 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>λ</i></span><span leaf=""> 取五个档位训了五个模型，外加一个完全不注噪的 GPT-2 基线，一共六个。骨架是 GPT-2 small，上下文压到 512，语料 Wikitext-103，一万六千步，细节全按标准配方。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第一个实验先看衰减率学成了什么样。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>λ</i></span><span leaf=""> 为零时，所有头的衰减率都停在零附近，模型把全部上下文记得清清楚楚，这与记忆和意外的权衡一致，预测要准就该全用上。约束一加码，画面变了。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">低层的头先衰减</span></span><span leaf="">，这些头通常管形态句法，依赖本来就偏局部。约束再往上加，衰减才扩散到高层，那些头处理长程语篇。人记语篇记得要义、丢表层形式， Sachs 在 1974 年就写过这个现象。模型在预算压力下排出的牺牲顺序，和人脑的策略对上了。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE EVIDENCE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二个实验把模型拉去对照人类阅读。做法是标准的心理语言学流水线，模型给每个词算意外程度，意外程度进回归，看它能不能解释人读这个词花了多久。预测力用两个回归模型的对数似然差来量，基线模型只有词长、词频和位置，加一行意外程度，提升多少算多少。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">三个阅读时间语料上的检验结果</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:140px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">语料</span><span style="width:74px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">采集方式</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">约束下的变化</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Provo</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">眼动追视</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">首注视时长温和上升</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">SPR NSC</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">自定速阅读</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">约束 0.01 超过基线</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Maze NSC</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">A-Maze 逐词</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">未见提升</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，左列是语料名，中列是采集方式，右列是记忆约束带来的预测力变化。SPR NSC 是效果最明显的一处，深色行。数据取自论文第 5 节与脚注 18。</span></p>
+</section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2_rt.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2，作者原图，四个面板。a 是预测力随约束强度变化，虚线是干净基线；b 是困惑度，约束越强困惑度越高；c 是意外程度的分布，低档极端值变少、中档变多；d 是注意力权重随距离的分布，中等约束局部性最强，更强约束反而摊平。点开可放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">结果最有分量的地方在 SPR NSC，约束 0.01 时预测力明确超过不注噪的基线，Provo 的首注视时长也有温和的上升趋势。同一批模型的困惑度更高，这呼应了近来的一条线，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">下一词预测得过准的模型，拟合人类阅读行为反而更差</span></span><span leaf="">，超级记忆造出的超细预测，在人的节奏上落不准。约束还改了意外程度的形状，低端的极端值变少，中档变多，模型的惊讶变得更像人的惊讶。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">图 2 的 d 面板藏着全文最微妙的一个发现。注噪模型的注意力普遍比基线更偏局部，这与检索偏置理论的预期一致。可局部性随约束的变化是非单调的，约束 0.001 时局部性最强，约束升到 0.01 以上，注意力权重反而摊平了。作者的解释是，精度衰得太快，模型对哪个词值得看越来越没把握，只好把权重摊匀。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">作者从这条非单调里读出的是解耦，编码与检索可以分开变化</span></span><span leaf="">。他们同时也说，检索偏置可能正是编码偏置养出来的，先看不清的，后来才少取。但强度推到顶，检索行为就跟编码约束脱开了钩。只拿局部注意力当工作记忆的模型，解释不了这一段。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第三个实验直接看预测的形状。作者造了一千条英文短语，骨架是限定词加名词加介词加限定词加名词加副词，第一名词一半有生命一半无生命，预测位置的整个词表分布被压到五十个主成分里，任意两条短语之间算欧氏距离。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq3.png" style="width:100%;max-width:273px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3_space.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3，作者原图。a 是从词表分布到预测空间的构造流程，b 是约束从 0 加到 1 的空间变化，点云从铺开到收拢，时序介词在强约束下分出独立一簇，c 是全部五十主成分上的两两距离汇总。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">距离随约束单调收紧，无约束时点云铺开，每条短语得到精细区分，约束拉满时整片收拢。有生命与无生命这组预期中的类别没有分开，分出来的是意料之外的一组，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">before 和 after 这类时序介词，在约束 0.01 以上抱成单独的一簇</span></span><span leaf="">。轮廓系数把这个分离量化出来，时序与空间介词的分离度随约束爬升，无生命那组纹丝不动。模型在预算下把预测从细粒度语义挪向了更高层的概括。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">WHAT IT MEANS</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这让我想到胶卷。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">三十六张的胶卷，摄影师按快门之前会先想</span></span><span leaf="">。数码时代连拍不要钱，先按几百张再挑。预算改变行为的形状，胶卷时代的克制长在按快门之前，数码时代的挑选长在按快门之后。模型免费记一切的时候，每个上下文都得到一条尖而细的预测分布；精度开始收费，它把预测收敛到类别上，因为类别是省钱的容器。压缩与范畴化在这里读作预算催生的记账行为，把后者当能力退化会读错方向。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者在讨论里把这条线接到了工程侧。更强的记忆约束对应更激进的量化，量化本来就是把连续值摁到离散档位、在精度损失里保住任务信息的操作，大模型部署里给显存记账的常规手段。工作记忆这个认知科学的老概念，和量化这个工程侧的常规操作，在这里是同一件事的两个名字。这层对应给模型压缩研究提供了一个少见的参照系，量化过的模型读句子的节奏会不会更像人，是个可以直接拿去验的预言。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">现在说清它没覆盖的部分。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">阅读时间的提升并不全面。自定速阅读上明显，首注视温和，眼动的总注视时长和 A-Maze 任务上没有效果，作者自己把这两处写进了脚注。A-Maze 让读者从候选词里逐词选词填句，这个任务本身就重记忆，结论不能外推到所有阅读测量。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">约束强度和人类工作记忆之间没有连接假设。0.01 这档在自定速阅读上最像人，但它对应人类容量的哪一级没人知道，作者也承认选不出一个先验的值。预测力随约束的曲线大概率是金发姑娘式的，在中间某处见顶，具体的顶要靠语料试出来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">骨架是 GPT-2 small，上下文 512，并行计算终究不是逐词递增的处理，作者建议换状态空间模型重做。精度衰减只看线性距离，语言的真实结构是层级的，线性上相邻的两个词在句法树里可能隔得很远，这是模型自带的盲区。语料单一，英语，规模单一，范畴化最终在哪类特征上出现，论文自己也说有待系统排查。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">精度开始收费，模型才学会挑重点</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 ACL 2026 最佳论文 Memory Efficiency and Resource-Rational Encoding in Sentence Processing，作者 Weijie Xu、Brian Dillon 与 Richard Futrell，机构为加州大学欧文分校与马萨诸塞大学阿默斯特分校，ACL Anthology 编号 2026.acl-long.1550，奖项名按官方最佳论文页面核对。正文数字与论断按 ACL 出版版全文逐字核对。图 1、图 2、图 3、图 4 均为作者原图从 PDF 裁切，三个公式按原文式 2、式 8、式 10 重排。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>
