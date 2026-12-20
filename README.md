@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 阅读 |
 | --- | --- | --- |
+| 2026-12-20 | [ACL 2026 最佳论文 | 局部注意力多出一个时序算子](articles/2026-12-20-local-attention/index.html) | [PDF](articles/2026-12-20-local-attention/article.pdf) |
 | 2026-12-19 | [ACL 2026 最佳论文 | 往记忆里注噪声反而更像人](articles/2026-12-19-memory-noise/index.html) | [PDF](articles/2026-12-19-memory-noise/article.pdf) |
 | 2026-12-18 | [ACL 2026 最佳论文 | 目的论偏差让模型脑补结局](articles/2026-12-18-imperfective-paradox/index.html) | [PDF](articles/2026-12-18-imperfective-paradox/article.pdf) |
 | 2026-12-17 | [NeurIPS 2026 最佳论文 | 换只动物深度模型就垫底](articles/2026-12-17-movebench/index.html) | [PDF](articles/2026-12-17-movebench/article.pdf) |

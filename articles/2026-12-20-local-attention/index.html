@@ -1,0 +1,97 @@
+<title>ACL 2026 最佳论文 | 局部注意力多出一个时序算子</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">把注意力窗口收窄到只看前一个词，模型的表达力反而一路顶到最高，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">看得少反而更强</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">ACL 2026 的三篇最佳论文，前两篇一篇考模型怎么读句子，一篇给模型记忆注噪声。这篇换了条路，不碰训练，不碰数据，只动掩码。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">每一处收益都来自架构里一个很小的改动</span></span><span leaf="">。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">论文的起点是一个悬了十年的现象。局部注意力把每个词的视线限制在前面几个词，本来是为了省算力，把平方开销降到线性。可它一次次被观察到能把质量提上去，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">就算把算力预算拉平，好处还是在它这边</span></span><span leaf="">。为什么，一直没人讲清楚。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">作者给出的答案是，局部注意力给模型多装了一个过去算子</span></span><span leaf="">。全局注意力只能问过去某处是否发生过某件事，局部注意力能问紧挨着的前一个词是什么。这两种问题互不相同，谁也答不了对方。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">最反直觉的一条在后面。窗口开到 1 的时候表达力最强，窗口开大，表达力反而往下掉。这跟看得多才懂得多这句常识正好拧着。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">注意力掩码如何对应到时序逻辑片段</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">全局与局部为何互不包含，混合为何最强</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">窗口缩到一为何表达力到顶，工程直觉错在哪</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE MASK</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">先从大家默认的想法说起。全局注意力让每个词都能看到前面所有词，代价是序列一长，计算量按平方往上涨。局部注意力把视线锁死在前面 k 个词，开销降到线性。教科书和工程实践都把这当成一笔交易，用一点表达力换速度。论文开篇就点出，这笔交易的说法解释不了一个现象。局部注意力在机器翻译和语言建模里一次次把质量提上去，就算算力预算拉平，赢的还是它。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者用的工具是线性时序逻辑。这套逻辑原本用来描述事件随时间怎么发生，近年被拿来刻画 Transformer 能认什么语言。关键的一步是把注意力掩码翻译成逻辑算子。掩码决定每个词能看到哪些过去位置，过去位置的范围不同，模型能回答的问题就不同。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:626px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两条掩码定义摆在一起，差别只在 m 的下界。全局掩码让当前位置 n 看到所有 m 小于 n，视线一路铺到开头。k 局部掩码把下界抬到 max(1, n 减 k)，视线只剩最近 k 个。论文用这两个式子搭桥，把架构上的选择变成逻辑上的选择。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/struct.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">按论文定理 4.1 至 4.3 重绘，非论文原图。每一行从左到右是注意力模式、对应的时序逻辑片段、这类注意力能识别的代表语言。前两行的逻辑片段各只有一个过去算子，第三行两个算子都在，能认的语言严格更多。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">桥搭好之后，对应关系就出来了。纯全局注意力认出的语言，恰好等于时序逻辑里只有一个过去算子 P 的那一类，P 能问过去某处是否发生过。纯 k 局部注意力对应一个有界过去算子，能问最近 k 步里是否发生过。两种头混着用，两个算子都在，能定义的语言最多。图里每一行从左到右，是注意力模式、逻辑片段、代表语言三类一一对应。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE SEPARATION</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套对应最锋利的地方，是它证明了两种视线谁也替不了谁。论文举了一对最小的例子，小到一句话就能说清。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">语言 aΣ∗ 收集所有以 a 开头的串。只认开头，全局注意力用 P 算子一眼就能定义它。局部注意力做不到，它只看得见最近几步，哪几个是开头根本不知道。反过来看语言 Σ∗a，收集所有以 a 结尾的串。局部注意力盯着最后一个词就能认出来。全局注意力这次失灵了，P 算子能说过去某处有 a，却锁不住 a 正好落在末尾。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">两种视线各自够得着的语言</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:140px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">语言</span><span style="width:74px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">含义</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">靠谁认出</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">aΣ∗</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">以 a 开头</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">全局 P</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Σ∗a</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">以 a 结尾</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">局部 Y</span></section><section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:140px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Σ∗abΣ∗</span><span style="width:74px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">含连续 ab</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;line-height:1.4;" leaf="">两者合起来</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，左列是语言，中列是它的含义，右列是认出它要靠哪个算子。前两行互相够不着对方，第三行要两个算子一起上。取自论文命题 2.3 与 2.4。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">两个例子一对，结论就很硬。全局和局部的表达力互相不包含，各自有对方够不着的语言。混合把两者的并集装进一个模型，能认的语言严格多于一头独用。论文把这件事写成了定理，有形式化的证明兜底。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">形式语言实验把证明落到了数字上。模型在长度不超过 40 的串上训练，拿 41 到 500 的长度测泛化，每个配置跑五个随机种子、三个学习率。图里三块面板分别是无位置编码、旋转编码、正弦编码，每一格是某类语言在某一种注意力下能完美泛化到的最长长度，越亮越长。看无位置编码那块的下半部分，全局列只在以 a 开头那一族亮，局部列只在以 a 结尾那一族亮，混合列把中间几行整片点亮。理论的边界和实验的亮块基本重合。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3_heatmap.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3，作者原图，三个面板分别是无位置编码、RoPE、SiPE。纵轴按时序逻辑片段分组，横轴是局部 L、混合 H、全局 G 三种注意力，局部与混合列上方标了窗口 k。颜色越亮表示能完美泛化到的最长串越长，最大值 500。点开可放大。</span></p>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE WINDOW</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">窗口该开多大，是这套理论给出的第二个反直觉判断。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:398px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">式子里的有界过去算子问的是最近 k 步里有没有满足条件的词，展开成一串普通过去算子的析取。论文证明，k 越大，这个片段的表达力反而越弱。k 取 1 时它退化成普通过去算子，表达力顶到最强。原因不难想，窗口一拉长，模型要照顾的位置变多，注意力权重被摊薄，那些需要精确锁定紧邻一步的语言就认不出来了。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig4_ppl.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4，作者原图，三个面板分别是可学习位置编码、RoPE、SiPE。横轴是局部窗口 k，纵轴是困惑度，越低越好。橙色混合、蓝色纯局部、虚线是纯全局基线。三种编码下混合都是最强的一族，而混合里又是 k=1 最低。点开可放大。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">自然语言那边也站在这个判断上。作者在 WikiText-2 上从头训练 GPT-2 small 风格的模型，只改注意力模式，窗口取 1、4、16、64、256 五档。三种位置编码下，混合都是最强的那一族，而混合里又是 k 等于 1 最低。相对纯全局基线，困惑度分别降了 69.7、15.2、11.5。窗口从 1 往上加，困惑度一路回抬，加到足够大，混合就跟纯全局打平甚至更差。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这让我想到看监控。要回答最后一个离开房间的人是谁，调出全程录像未必比只看最后一帧更准。录像里这个答案被几千帧淹没，最后一帧把它单独摆出来。全局注意力像全程录像，局部注意力像最后一帧，它们回答的是两类问题。把窗口开大，相当于把录像拉长，信息多了，要找的那一条也被埋得更深。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">常见的误解是把窗口当成容量旋钮，以为拧得越大记得越多。这套理论说，窗口决定的是能问什么问题，跟能装多少东西关系不大。需要判断开头、判断紧邻关系这类任务，把窗口拧大等于把答案推出视线。选型时先问任务要答哪一类问题，再决定窗口，顺序反了就白调。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">话说回来，这篇的边界得说清楚。作者自己承认算力有限，自然语言部分只是轻量验证，用的是 WikiText-2 和从头训的小模型，论文明确提醒这部分结论要谨慎看，模型更大、训练更长、数据更广，图景可能变。位置编码那块的结论更暧昧，正弦编码下局部和全局的差距没缩小，反而整体变差，旋转编码虽让大窗口追回一点，代价是别处又掉。理论上的严格分离，只在没有位置编码时干净成立。还有一条，固定深度下 k 等于 1 的优势会打折，论文把有界算子拆成一串普通算子要多花最多 k 减 1 层，十二层的模型还能承受，浅层模型未必。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">把窗口拧到最小，能问的问题反而最多</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 ACL 2026 最佳论文 Characterizing the Expressivity of Local Attention in Transformers，作者 Jiaoda Li 与 Ryan Cotterell，机构苏黎世联邦理工学院，ACL Anthology 编号 2026.acl-long.1739，奖项名按官方最佳论文页面核对，正文数字按 arXiv v3 全文逐字核对。对应关系图按论文定理 4.1 至 4.3 重绘，非论文原图，热力图与困惑度曲线为作者原图从 PDF 裁切。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

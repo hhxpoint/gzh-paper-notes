@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-20",
+  "slug": "local-attention",
+  "title": "ACL 2026 最佳论文 | 局部注意力多出一个时序算子",
+  "source": "ACL 2026",
+  "judgment": "全局注意力等于 LTL[P]、局部等于 LTL[Y≤k]、混合等于 LTL[P,Y≤k]，二者互不包含，窗口缩到一表达力最强，反驳窗口越宽信息越多越强",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 3124
+}

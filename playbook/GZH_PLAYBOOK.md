@@ -34,6 +34,7 @@
 | 2026-12-17 | NeurIPS 2026 评测数据集最佳论文 换个体垫底 | Kay et al., MOVEBENCH: A Benchmark for Global-Scale Wildlife Movement Forecasting（arXiv 2609.15780v3） | 同一个深度模型测同一只动物的未来排第一，换一只没见过的动物垫底到不如随机游走，泛化有两道门，个体身份从环境里被反推出来导致模型用记忆代替机制 |
 | 2026-12-18 | ACL 2026 最佳论文 目的论偏差 | Ma & Miyao, The Imperfective Paradox in Large Language Models（arXiv 2601.09373v3，ACL 2026.acl-long.689） | 模型表征层分得清在盖和盖好，推理时却被目标会达成的先验劫持而脑补结局，换提示只把偏差从天真乐观甩到偏执怀疑，失败在解码不在编码 |
 | 2026-12-19 | ACL 2026 最佳论文 记忆注噪 | Xu, Dillon & Futrell, Memory Efficiency and Resource-Rational Encoding in Sentence Processing（ACL 2026.acl-long.1550） | 往注意力 value 向量注高斯噪声按总编码精度收费，中等约束下对人类阅读时间的预测力反超干净基线，压缩与范畴化是预算催生的记账行为，检索与编码解耦 |
+| 2026-12-20 | ACL 2026 最佳论文 局部注意力表达力 | Li & Cotterell, Characterizing the Expressivity of Local Attention in Transformers（ACL 2026.acl-long.1739） | 注意力掩码对应时序逻辑片段，全局等于 LTL[P]、局部等于 LTL[Y≤k]、混合等于 LTL[P,Y≤k]，二者互不包含，窗口缩到一表达力最强，反驳窗口越宽信息越多越强 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -620,3 +621,5 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-19 桌面 700 宽下表格折行检查：数据区（表头下线到底线）高度超过 160px 即有折行，正常三行约 127px。
 - 2026-12-19 封面主标题带全角逗号会顶进照片羽化带（52px 字号 7 字 402px 超 375 安全线），标点改空格或删掉，标题 bbox 用 textbbox 量过再落版。
 - 2026-12-19 论文里「范式」这类学术词在中文正文里容易被检查器标需辨语境，表格列头改「采集方式」、正文改「任务」即可归零。
+- 2026-12-20 纯形式语言理论论文（时序逻辑/自动机表达力）没有任何注意力或数据流 pipeline 图，Figure 全是 DFA 状态图与热力图，按定理把它们之间的对应关系重绘成三列映射图，图注写明非论文原图，比裁 DFA 小图可信。
+- 2026-12-20 MathML 里上标星号用 U+2217 的 ∗ 或 msup 里的 mo ∗，正文里 Σ∗ 这类kleene星用真字符拼、不走下划线，check_prose 与公式图四角全白能一次过；封面数据区「全局」这类中文标签必须用雅黑，Georgia 无中文字形会渲染成方框。
