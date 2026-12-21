@@ -1,0 +1,100 @@
+<title>Nature 论文 | 混合专家赢在构象熵不赢在精度</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">摘掉混合专家，误差几乎没变，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">构象空间却塌了</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">12 月 17 日上线的一篇 Nature 论文，把大模型里的混合专家架构搬进了蛋白质结构预测。作者来自上海交通大学和哥本哈根大学，框架叫 IDPFold2，冲着蛋白质怎么动这个问题去的。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">静态结构攒到二十多万条，动态仍然是个空白</span></span><span leaf="">。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">人类蛋白里大约三分之一的残基没有固定形状。这些区域在低能垒和溶剂暴露之间来回摆，靠这种摆动做信号传递和混杂结合。AlphaFold 那套把一个序列映射到一个结构的思路在这里失灵，因为答案是一整片分布，不存在唯一的那一个结构。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">作者面对的默认做法是把整条序列送进同一个网络。以前的方法各占一头。擅长折叠区的采不到无序区介导的运动，专攻无序区的守不住二级结构。有人用人工掩码把两种区域切开，把折叠部分当刚体，代价是要预先知道边界在哪。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">IDPFold2 换了条路。在 AlphaFold3 的扩散模块里，把标准前馈层换成稀疏混合专家层，让路由器按上下文把残基分给不同专家。最反直觉的读数藏在消融实验里，</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">去掉专家之后，误差几乎没动，构象覆盖却显著塌缩</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">混合专家如何按拓扑把残基分给不同网络</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">激活参数相同的对照为何误差不变而覆盖塌缩</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">参考模拟没画到的地方，该算模型错还是算它对</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE ROUTER</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">蛋白质内部同时住着两种物理。折叠结构域像积木，位置相对固定，靠几个状态之间的切换干活。内在无序区像软绳，在很宽的形状范围里来回摆。把这两类残基塞进同一个前馈网络，网络要去拟合两套尺度差很远的运动，结果往往是顾一头丢一头。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者给的第一条证据来自架构本身。他们以 AlphaFold3 的扩散模块为底子，把每个 transformer 块里的标准前馈层替换成稀疏混合专家层。路由器读单残基表征，过一个线性层，给每个专家打 softmax 权重，每个 token 实际只选两个专家。一个共享专家始终参与，另有五个路由专家备选。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:302px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">生成过程走的是流匹配。真实结构从高斯噪声一步步走回来，每一步由网络预测一个速度场。论文把这个过程简化成线性插值，相邻两步之间固定间隔 0.005，总共 200 步。条件来自 ESM2-650M 的序列特征，坐标只保留碳 α 轨迹，不带着全部侧链原子。作者图的是计算开销和构象多样性，侧链之后用 cg2all 补回来。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:533px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更新的写法在第二条式子。每个残基表征先过带偏置的注意力，再按路由权重把五个专家的输出加权求和。这套结构总共 3.3 亿参数，每个 token 激活约 9000 万。十个块里每一块都挂一组专家，路由分配逐层独立。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1c.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1c，作者原图。从左往右看，蛋白序列和高斯噪声进入输入嵌入器，与 ESM2-650M 的序列特征汇合，进入十个块的主干。主干里的单残基表征先过带偏置注意力，再交给路由器分配权重，穿过共享专家和被选中的路由专家，更新后一路走到右边的构象集合。底部那条长箭头是 200 步流匹配迭代。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">路由器是不是真按拓扑分工，论文专门查了。他们挑了无序肽 Hst5 和人 TRF1 的 DNA 结合域，把每一层各专家的权重画出来。两个蛋白激活的专家明显不同，而且不同层的偏好并不一致。这说明路由器的分配跟着结构上下文走，不存在一套固定偏好。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE COLLAPSE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最值得看的数字在消融里。作者训了一个去掉混合专家的对照模型，其余架构完全一样，参数量 9000 万，正好等于完整模型每个 token 激活的量。这个前提很要紧，它把省算力这个解释排除掉了，两边在单次前向的计算预算上站在同一条线。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/ext2a.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文扩展数据图 2a，作者原图。上排是 439 个 SAXS 体系，下排是 659 个化学位移体系，每排左边是完整模型，中间是去掉专家的对照。散点是各蛋白的误差，虚线是原始输出的拟合曲线，实线是重加权后的曲线。最右侧箱线图里，SAXS 原始输出两组的差异标成不显著，重加权后变成极显著。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">SAXS 那一行里，原始输出的分布几乎重合，两组误差没有统计差异，P 值 0.48。化学位移那一行，完整模型在原始输出上就已经领先，P 值 0.01。重加权之后，两个基准上的差距都拉到极显著，P 值小于 0.0001。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">拿掉专家之后，误差在哪里拉开</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:112px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">基准</span><span style="width:86px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">输出阶段</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">两组差距</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:112px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">SAXS</span><span style="width:86px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">原始输出</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;line-height:1.4;" leaf="">无显著差异</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:112px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">SAXS</span><span style="width:86px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">重加权后</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">P &lt; 0.0001</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:112px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">化学位移</span><span style="width:86px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">原始输出</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">P = 0.01</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:112px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">化学位移</span><span style="width:86px;font-size:11px;font-family:Georgia,serif;color:#52525B;" leaf="">重加权后</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;line-height:1.4;" leaf="">P &lt; 0.0001</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，左列是实验基准，中列是看原始输出还是看重加权结果，右列是完整模型与去掉专家的对照之间的统计差异。取自论文正文与扩展数据图 2。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者给这个现象起了名字，叫熵塌缩。去掉专家的骨架照样能生成物理上说得通的结构，单个构象的误差也过得去，问题在于这些构象挤在一起，反复落在同一小片区域，撑不起一整片分布。重加权等于拿实验数据当尺子去校正，原始输出越是挤作一团，越需要这一步来救。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这让人想到团队里的分工。如果所有人用同一套方法处理同一类问题，每个人的单点产出可能都合格，可这个团队能覆盖的方案空间会塌缩。让不同人用不同方法，看上去浪费，实际是给团队留了对付没见过的问题的余地。混合专家在这篇论文里做的事差不多，它给构象分布留了余地。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">流行的讲法把混合专家当成省算力的技巧。这篇的对照摆在那里，总参数 3.3 亿，每 token 激活 9000 万，而对照模型正好 9000 万。在激活参数相当的前提下，效率不在这里分胜负，覆盖才在这里分胜负。混合专家在这里更像一层物理异质性的载体，它承认一条蛋白链上住着两种运动，逼所有残基共用一套变换就把边界抹平了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">覆盖这件事，论文另有直接的度量。把构象投到自由能景观的前两个慢变量上，去掉专家的模型在自由能误差上只略微升高，统计上不显著，覆盖率却显著低估。三个亚稳态它都找得到，可每个状态该占多大比例，它报不出来。这一层和单点误差是两回事，只看误差会把塌缩漏掉。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE MAP</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一条判断更刺眼。在 17 个 CATH 结构域上，参考模拟每个体系跑 100 微秒，温度设在 300 开尔文。IDPFold2 采样到了参考模拟和 BioEmu 都很少碰到的部分展开态，同时把天然态的盆地守住了，自由能误差跟 BioEmu 相当。模型画出来的地图比参考更大。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文自己承认，长时间模拟和关键功能态拿来当参考会有偏，它们代表不了生理条件下的完整动力学。那模型画得比参考更宽，未必是错。麻烦在于，这件事没法用这份参考证明。作者的处理是把它写成一种可能性，同时承认原始分布里可能还留着偏差。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3a.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3a，作者原图。横轴是有序程度，从 0 到 1，纵轴是 SAXS 曲线的归一化误差，越低越好。红点是完整模型在各蛋白上的误差，虚线是原始输出的拟合趋势，实线是重加权后的趋势。右边两组小图是曲线下面积与平均误差随采样数的变化，样本从上百到上千，实线基本贴平。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">实验观测那一侧更扎实。PeptoneBench 收了 439 个有 SAXS 曲线的蛋白和 659 个有核磁化学位移的蛋白。四块昇腾 910B 上，每个体系生成 1000 个构象约用 3.3 分钟。从完全有序到完全无序的整段区间里，IDPFold2 压过现有深度学习方法。有意思的是，基于模板拼装的方法在重加权前后跟它咬得很紧，配对检验没有显著差异。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">CASP16 的八个集合预测目标里，它只在三个上采样到与参考匹配的结构。剩下五个，它和 BioEmu 都没做到。两个模型在这里显出一处分工，BioEmu 偏向局部精度，单个结构更准，IDPFold2 铺开的地图更大。这个取舍在复合物上又重复了一次。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">88 个异源多聚体的 SAXS 集合上，样本数统一到每个目标 100 个结构，重加权后的 IDPFold2 明显赢了 AlphaFold3。可到了链间接触，86 个有结构的复合物里只有 7 个做到组装均方根偏差小于 5 埃。另有 48 个保住了大部分天然接触，每条单链自己的偏差也过关，误差集中在界面。作者把原因归到动态多聚体的训练数据太少，界面稳定性学不准。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界也得说清楚。生成的是彼此独立的平衡快照，没有时间顺序，讲不了蛋白质怎么从状态 A 走到状态 B。部分体系要靠最大熵重加权才能对上实验数据，说明原始分布还带着偏差。每个测试体系只用固定种子 42 跑一次，没有独立重复，生成稳定性根本没测。兆道尔顿级组装体受注意力平方开销限制，细胞里的核酸和小分子也不在模型里，磷酸化这类修饰的条件预测还没做。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">模型能画多大的地图，比每个点多准更能决定它有没有用</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 Nature 论文 Conformational ensemble prediction for multidomain proteins and complexes，作者 Junjie Zhu、Sören von Bülow、Hongyi Liu、Kresten Lindorff-Larsen 与 Hai-Feng Chen，DOI 10.1038/s41586-026-11440-4，2026 年 12 月 17 日上线。奖项与投稿口径不涉及，期刊论文不设最佳论文奖。所有数字按开放获取 PDF 全文核对，公式按 Methods 中式 (1) 与式 (7) 重排。架构图、消融图与实验图为作者原图从 PDF 裁切，公式用 MathML 渲染。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>
