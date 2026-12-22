@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-22",
+  "slug": "discotrace",
+  "title": "EMNLP 2026 最佳论文 | 多答几种解读反而不像人",
+  "source": "EMNLP 2026",
+  "judgment": "把回答拆成话语行为与问题解读的配对序列，九个社区策略各异，模型交叉困惑度远高于人类，给社区版规仍补不齐，过度覆盖低概率解读，人类挑着往深里答，反驳覆盖越全越稳妥",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 4307
+}
