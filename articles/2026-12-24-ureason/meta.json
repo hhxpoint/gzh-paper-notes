@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-24",
+  "slug": "ureason",
+  "title": "EMNLP 2026 杰出论文 | 删掉推理链反而画得更准",
+  "source": "EMNLP 2026",
+  "judgment": "丢掉原题和中间推理只留模型自己写的精炼提示，八个开源统一模型全部反超，Bagel 从 17.8% 升到 62.6%，推理链准确率却有 93.4%，中间草稿 token 在注意力里竞争造成语境干扰，反驳推理链留得越完整画面越忠实",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 4121
+}

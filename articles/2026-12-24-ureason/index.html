@@ -1,0 +1,96 @@
+<title>EMNLP 2026 杰出论文 | 删掉推理链反而画得更准</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">模型在文字里已经算对了，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">画面却没照着画</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">EMNLP 2026 在布达佩斯颁出两篇最佳论文和二十二篇杰出论文。UReason 列在杰出论文名单里，来自加州大学圣地亚哥分校、南加州大学、伊利诺伊大学厄巴纳香槟分校和卡内基梅隆大学，第一作者是 Cheng Yang 与 Chufan Shi。它给统一多模态模型出了一道很直接的考题，先把题目想明白，再把答案画出来。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">统一多模态模型近两年流行先想后画，先用文字写一段推理，再在同一段上下文里生成图像。这个做法的卖点很顺，理解与生成共用一个架构，文字里推出来的视觉目标，应当能顺着同一条通道进到像素里。推理写得越完整，画面照着做的理由好像就越足。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">作者把这条假设放进了三种喂法的对照里。题库有 2000 道人工策划并逐条核验的题，覆盖代码、算术、空间、属性、文字五类推理，下面分出 30 个细类。题目不把答案直接写出来，比如给一段 HTML 表格代码让模型画出四个橱窗格子，或者给一串加减过程让模型画出最后剩下的苹果。八款常用的开源统一模型逐一跑过。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">最扎眼的一行读数出现在第三种喂法上。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">把原题和中间推理全丢掉，只留模型自己写下的那句精炼提示，八个模型全涨</span></span><span leaf="">。Bagel 的总体画对比例从 17.8% 跳到 62.6%，一步多了 44.8 个百分点。推理链留在上下文里，反倒成了拖累。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">把先想后画拆成三种喂法分别测</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">用长度控制和干预实验排除上下文变长</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">追出被划掉的词怎么回到画面里</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE SETUP</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文把推理链拆成两段，一段是中间想法</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sub>t</sub></span><span leaf="">，一段是明确写出最终视觉要求的精炼提示</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sub>p</sub></span><span leaf="">。第一种喂法最朴素，模型拿到原始题目</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>P</i></span><span leaf="">直接出图。第二种是常用的先想后画，模型在同一上下文窗口里先写推理链</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i></span><span leaf="">，再接着画图，题目、中间想法和精炼提示都在场。第三种把原题和中间想法一并拿掉，只把从第二种里抽出来的精炼提示交给模型。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:248px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">第二种与第三种携带着同一份模型自己认定的视觉语义，区别只在上下文里还留着多少过程文字。按这套设计的设想，两边的分数应当接近。论文 Figure 2 把这套对照画得很清楚，同一道十只红苹果的题，经过烘烤、两个孩子各拿一只、农夫又扔掉一只坏苹果，最终桌上剩两只。带着完整推理链时，画面里仍画了十只，只留精炼提示时，两只红苹果才落到了桌上。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2，作者原图。左侧是五类推理任务与一道算术题，中间是统一多模态模型，右侧三条通道对应三种喂法。蓝色 ① 直接生成和橙色 ② 带推理链生成都画出了十只苹果，右侧打叉；粉色 ③ 去语境化生成只喂从推理里抽出的精炼提示，画出两只苹果，打勾。橙色框里上半段是中间想法，下半段粉色框是精炼提示，第三种喂法只保留下半段。</span></p>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">同一道题换一种喂法，画对比例跳了三档</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">设置</span><span style="width:94px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">喂给模型的文本</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">画对比例</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">① 直接生成</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;" leaf="">原始题目</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">6.6%</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">② 带推理链</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;" leaf="">完整推理链</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">17.8%</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">③ 去语境化</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">只留精炼提示</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">62.6%</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，三行是 Bagel 在 testmini 500 题上的总体视觉验证准确率，越高越好。② 比 ① 高 11.2 个百分点，③ 比 ② 高 44.8 个百分点。八款模型在 ③ 上全部高于 ②，全量 2000 题的涨幅落在 8.6 至 44.4 个百分点之间。取自论文 Table 2 与第 4.2 节。</span></p>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE BOTTLENECK</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">落差出在哪一环，作者先查了推理链本身写得对不对。用 Qwen3-235B-A22B 逐条核对文字推理是否推出了题目要求的最终视觉状态，Bagel 在 500 题上的推理准确率是 93.4%，SRUM 是 91.6%，ThinkMorph 是 87.4%。文章把这条读数当成定位瓶颈的第一颗钉子，模型大多算对了，画面却没跟上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Bagel 在带推理链设置下的失败案例又按原因分了四类。推理本身算错只占 5.8%，误解题目意图占 10.6%，凭空添出没要求的物体占 8.2%，剩下 75.4% 落在任务专属错误上，也就是文字里说清了要几只苹果、哪格放什么、写哪个词，画面却把数量、位置、属性或字形画歪了。四分之三的失败发生在已知答案之后。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有人会怀疑，精炼提示是不是沾了模型自己会写提示词的光。作者把 Bagel 生成的精炼提示拿去和三个外部提示模型比，在代码、算术、空间、属性、文字五类任务上分别生成图像再判分。Bagel 自己写的提示在五类任务上都高过它的语言骨架 Qwen2.5-7B，和 Qwen3-8B 各有胜负，面对更大的 Qwen3-235B-A22B 只在属性一类上占优。统一模型本来就带着一身不错的改写能力，问题出在改写完之后怎么把这份意图交给生成器。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3，作者原图。横轴是五类推理任务，纵轴是画对比例。橙色 Internal 是 Bagel 自己生成的精炼提示，红色、绿色、蓝色依次是 Qwen2.5-7B、Qwen3-8B、Qwen3-235B-A22B 三个外部提示模型给出的提示。橙色在五类任务上全部高于红色，对绿色在算术、空间、文字三类占优，文字一类拿到 86.0，说明模型自己提炼的提示质量足以支撑生成。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者还做了两道排除题。第一道是长度。把精炼提示原样重复四遍和八遍，不添任何新语义，四倍长度大致对上完整推理链的平均 token 数，Bagel 最多只掉 6.0 个百分点，跟 44.8 个百分点的落差隔着一大截；训练长度统计也确认评测序列落在模型见过的范围里。第二道是评分尺子。把自动判卷模型换成 Gemini-2.5-Pro 和 Gemini-3.1-Pro，UniCoT 从第二种到第三种的涨幅分别是 26.8 和 26.2 个百分点，与 Qwen3-VL-235B-A22B 判出的 26.6 几乎一致，人工三人对自动判分的图像一致率在 0.924 至 0.931 之间。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">更彻底的一刀是答案提示基线。作者让 Gemini-3.1-Pro 直接看着标准答案写一份自足的视觉描述，人工校验后再喂给 Bagel，分数从 62.6% 升到 69.6%，多了 7.0 个百分点。把模型自己的精炼提示换成标准答案也只补回七个点，剩下那道大口子当然不在提示写得够不够好，而在生成阶段有没有照着执行。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE INTERFERENCE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要坐实上下文里的过程文字在捣乱，作者做了一组固定精炼提示的干预。从 Bagel 的第二种输出里拆出</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sub>t</sub></span><span leaf="">和</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sub>p</sub></span><span leaf="">，保留同一个精炼提示、同一个生成格式与分隔符，只把前面的中间想法换掉。单独喂精炼提示是 62.6%，加回原本那段中间想法掉到 21.0%，换成同一模型给另一道题生成的无关中间想法，再掉到 16.4%。最终要画什么已经写在提示里了，前面垫什么文字却在大幅改写结果。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">注意力分析给出了一个说得通的通道。作者把图像生成 token 对三类文本 token 的平均注意力按层统计，三类分别是原题</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>P</i></span><span leaf="">、中间想法</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sub>t</sub></span><span leaf="">和精炼提示</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sub>p</sub></span><span leaf="">，再对样本、扩散时间步和查询 token 取平均，写成下面这个量。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:427px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Bagel 跨 28 层的平均值乘以一万之后，原题是 1.85，中间想法是 2.56，精炼提示是 4.85。中间想法拿到的注意力始终超过精炼提示的一半，前 14 层里差距更小，第 1 至 7 层是 5.50 对 8.24。ThinkMorph 和自回归出图的 T2I-R1 上也复现出同样的偏向。作者把这种现象叫作语境干扰，用来区别于普通的措辞敏感，干扰来自同一段条件上下文里那些不该再起作用的信息。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig5.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5，作者原图。上方题目说摊主正要往牛肉塔可上挤酸奶油，顾客喊了 No dairy，勺子已经收回，要求按最终决定作画。中间灰色框是 Bagel 的推理，里面写着 final taco should not have sour cream on top，但被排除的 cream 一词被标成红色。下方粉色框是精炼提示，只写牛肉、玉米壳和生菜，没有酸奶油。右侧两张生成图仍带着白色酸奶油，红色词在生成的对应区域拿到很高的交叉注意力。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这像工地上的一幕。结构工程师把演算草稿和最终施工图并排摊在桌上，草稿里写了一遍要刷奶油色饰面，隔几行又划掉改成原木色。工人盯着这一整摞纸开工，被划掉的那个词照样会落到墙上。草稿里的每一个字都在抢视线，划掉是一个逻辑动作，在共享上下文里却不会自动变成静音。把施工图单独抽出来递过去，墙反而刷对了。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">顺着这组干预读数再往前走一步，有一个论文没有写成结论的判断。固定精炼提示后，哪怕垫进一段与本题完全无关的推理，准确率也会从 62.6% 掉到 16.4%，说明生成侧对前置文本的反应已经接近被任意上下文劫持。与其继续给统一模型加长推理链，更值得先试的是在生成态和规划态之间加一道读写隔离，让图像 token 只被精炼提示条件化。这是我从 Table 10 的对照和注意力分布里推出来的解释，论文只把语境干扰列为可能因素，没有验证过任何门控方案。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界也得摆在明处。全部实验只覆盖单轮文字推理引导的图像生成，作者明确写了不评图像编辑，多轮累积推理下干扰会不会更重还是开放问题。八个模型都是开源统一模型，Nano Banana 这类闭源系统无法确认内部是否走同一套协议，因此没有纳入。主表报的是 500 题的 testmini，全量 2000 题复核了趋势一致。自动判卷虽然与人工高度一致，仍是把可核验条件压成二元判断，覆盖不到美感与整体质量。注意力权重与错误之间的关联，也还没被因果干预完全钉死。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">想清楚和画出来之间，还差一道把草稿收起来的门</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 EMNLP 2026 杰出论文 UReason，全名 Benchmarking Reasoning-to-Generation Alignment in Unified Multimodal Models，作者 Cheng Yang、Chufan Shi、Bo Shui、Yaokang Wu、Muzi Tao、Huijuan Wang、Ivan Yee Lee、Yong Liu、Xuezhe Ma 与 Taylor Berg-Kirkpatrick，奖项名称按 EMNLP 2026 官方 awards 页面核对。所有数字按 arXiv 2602.08336v3 全文及附录核对。Figure 2、Figure 3 与 Figure 5 为作者原图从 PDF 裁切，两条公式按论文第 3.1 节与附录 H.1 重排并用 MathML 渲染。封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>

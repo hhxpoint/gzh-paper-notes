@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 阅读 |
 | --- | --- | --- |
+| 2026-12-24 | [EMNLP 2026 杰出论文 | 删掉推理链反而画得更准](articles/2026-12-24-ureason/index.html) | [PDF](articles/2026-12-24-ureason/article.pdf) |
 | 2026-12-22 | [EMNLP 2026 最佳论文 | 多答几种解读反而不像人](articles/2026-12-22-discotrace/index.html) | [PDF](articles/2026-12-22-discotrace/article.pdf) |
 | 2026-12-21 | [Nature 论文 | 混合专家赢在构象熵不赢在精度](articles/2026-12-21-idp-moe/index.html) | [PDF](articles/2026-12-21-idp-moe/article.pdf) |
 | 2026-12-20 | [ACL 2026 最佳论文 | 局部注意力多出一个时序算子](articles/2026-12-20-local-attention/index.html) | [PDF](articles/2026-12-20-local-attention/article.pdf) |
