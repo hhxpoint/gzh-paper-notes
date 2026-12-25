@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-25",
+  "slug": "reconvla",
+  "title": "AAAI 2026 杰出论文 | 重建注视区比报坐标抓得准",
+  "source": "AAAI 2026",
+  "judgment": "同一 LLaVA-7b 基座上，外接检测器裁剪只把 CALVIN 五步全成功率从 49.0% 抬到 50.2%，让模型先报边界框坐标再出动作塌到 0.0%，不加推理输出只在训练时重建注视区潜变量则升到 64.1%，整图重建反低于基线 2.5 个百分点，视觉定位应作为训练期潜空间重建监督压进一小块目标区域",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 6,
+  "characters": 4603
+}

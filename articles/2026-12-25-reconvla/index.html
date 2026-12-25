@@ -1,0 +1,115 @@
+<title>AAAI 2026 杰出论文 | 重建注视区比报坐标抓得准</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">想让机械臂抓准目标，把那一小块区域交给模型自己去重建，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">比让它先报出坐标更管用</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">AAAI 2026 在新加坡颁出五篇杰出论文，官方奖项页写的名称是 AAAI-26 Outstanding Paper Awards。ReconVLA 列在其中，作者来自香港科技大学（广州）、西湖大学、浙江大学与莫纳什大学。它研究的题目很具体，机器人看着一桌杂物，怎么知道该抓哪一个。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">视觉语言动作模型把视觉语言模型接到动作输出上，近两年靠大规模机器人数据拿到了不错的通用性。这类模型在预测动作时到底看哪里，很少有人把注意力图摊开细看。作者先做了这件朴素的事，看到的画面是散的，视线铺满整张图，有时还牢牢落在无关物体上。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">工业界和学界给出的补丁通常有两条。一条是外挂一个检测器，把目标裁出来连同原图一起喂给模型。另一条是让模型先输出目标框的坐标，再输出动作，把定位明明白白写成一段可读的文字。两条路子都默认，把目标位置说得越清楚，手就越稳。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">论文在 CALVIN 上把这两条路子和自己的办法放在同一基座上比了一遍。最扎眼的一行出现在链式坐标那一栏，连续五步全做对的比例从 49.0% 掉到 0.0%，平均完成步数只剩 0.63。而模型一个坐标都不报，只在训练时学会把目标那一小块重建出来，五步全对升到 64.1%。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">把目标说出口让长程动作垮掉，把目标压进视觉监督里反而抓稳了</span></span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">在同一基座上比三种定位路线</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">用潜空间重建把注意力收进注视区</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">从注意力图和消融里圈出起作用的那一块</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE COMPARISON</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">常规视觉语言动作模型的写法很干净。给一张当前图像</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i></span><span leaf="">和一句语言指令</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>S</i></span><span leaf="">，视觉编码器与文本分词器分别给出图像 token</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>h</i><sub><i>I</i></sub></span><span leaf="">和文字 token</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>h</i><sub><i>S</i></sub></span><span leaf="">，大语言模型自回归吐出动作 token，动作反分词器再把它还原成机械臂能执行的控制量。论文把这个流程写成下面这条式子，其中</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>Q</i></span><span leaf="">是动作反分词器，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>E</i></span><span leaf="">是视觉编码器，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>T</i></span><span leaf="">是文本分词器。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:494px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这条式子把视觉到动作的映射压成一条直线，目标在哪这件事被藏在图像 token 里，没有单独的监督。作者把三种补定位的办法画在同一张概念图里。显式定位借外部检测器裁出目标图，和原图一起送进模型。链式坐标定位让模型按顺序先吐边界框四个数，再吐动作。隐式重建是本文的做法，从模型自己的视觉输出出发，去噪重建目标那块区域，推理时不多吐一个字。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2，作者原图。三栏依次是显式定位、链式坐标定位与本文的隐式重建。左栏由 grounding expert 裁出粉色目标区域与原图并列送入模型；中栏先输出蓝色边界框再输出绿色动作；右栏模型先产出蓝色重构 token，它和噪声一起送进去噪器，还原出粉色目标区域图。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对照在 CALVIN 的 ABC 到 D 划分上做。这个基准有 34 个任务、4 个场景，长程挑战把 5 个子任务串成一串，每次评测跑 500 条轨迹，报告每个位置的成功率和平均完成长度。D 场景在训练里没出现过，用来量泛化。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 01</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">三种定位路线在同一基座上的读数</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">路线</span><span style="width:94px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">平均长度</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">五步成功率</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">原始基线</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;" leaf="">3.36</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">49.0%</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">显式裁剪</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;" leaf="">3.61</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">50.2%</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">先报坐标</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">0.63</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">0.0%</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">隐式重建</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">3.95</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">64.1%</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，三列取自论文 Table 1，全部在 CALVIN ABC 到 D 上跑 500 条 rollout，右列是连续五步全成功的比例，中列是平均完成的子任务数。先报坐标路线连第一步都只做到 47.0%，第二步 14.3%，第三步 1.6%，后两步归零。隐式重建比基线高 15.1 个百分点，比显式裁剪高 13.9 个百分点。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">显式裁剪只多挣来 1.2 个百分点，论文把原因归到整图加裁剪图的重复信息上。链式坐标的塌方更值得细看，第一步成功率就跌到 47.0%，动作通道在还没进入长程之前就已经失准。作者给的推断是，坐标数值与动作数值挤在同一段自回归输出里，两者都要精细回归，训练本身难度陡增，推理时一旦报歪，后面每一步都跟着错。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE MECHANISM</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">ReconVLA 借了人眼注视的意思。人看一张杂乱的桌面，视野很大，看得清的只有落点周围那一小块，周围一片模糊。作者把要操作的那一小块叫注视区，让模型在训练时把这一块重新画出来。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">具体做法是先用一个冻结的视觉分词器把注视区图像压成场景 token</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>z</i><sub>0</sub></span><span leaf="">，再往上面加噪得到</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>z</i><sub><i>t</i></sub></span><span leaf="">。一个可训练的去噪器拿模型自己产出的重构 token</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>h</i><sub><i>R</i></sub></span><span leaf="">当条件，预测加进去的噪声</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>ε</i></span><span leaf="">。总损失在动作交叉熵之外多出这一项视觉重建损失，写成下面这条式子。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:394px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套设计绕开了直接回归像素。论文选用连续变分自编码器做视觉分词器，理由是它在保留细粒度图像特征上的保真度更好，重建目标落在潜空间里，模型不必去背每个像素的 RGB 数值。指令 token 被放到图像 token 前面，让图像 token 通过因果注意力先读到任务要求，作者报告这个排法没有伤到原有的语言建模能力。骨架用的是 LLaVA-7b，语言主干 Qwen2-7b，视觉编码器 siglip-so400m-patch14-384。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3，作者原图，也是这篇的架构图。右半边是动作通道，图像经视觉编码器与投影器变成红色图像 token，文字经分词器变成黄色指令 token，和蓝色系统 token 一起进大语言模型，吐出绿色动作 token。左半边是重建通道，注视区经冻结的视觉分词器变成青色场景 token，加噪后送进可训练的去噪器，去噪器以语言模型输出的紫色重构 token 为条件预测噪声。雪花标记冻结模块，火焰标记可训练模块。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">要把重建能力练到没见过的场景里，作者另攒了一份预训练数据，来自 BridgeData V2、LIBERO 与 CALVIN，用微调后的 Grounding DINO 从图文对里自动圈出注视区，原图与裁剪图配成对，合计超过 10 万条轨迹、200 万个样本。预训练阶段重建损失和动作损失一起反传，之后再到具体任务上微调。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">TABLE 02</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">三项设计各自买到了什么</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">配置</span><span style="width:94px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">平均长度</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">五步成功率</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">全配齐</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">3.95</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">64.1%</span></section><section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">去掉预训练</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;" leaf="">3.85</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">58.2%</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">重建整张图</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;" leaf="">3.42</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">46.5%</span></section><section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">原始基线</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;" leaf="">3.36</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">49.0%</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，取自论文 Table 2，全部在 CALVIN ABC 到 D 上评测，右列为五步全成功比例，中列为平均完成步数。全配齐指重建损失、注视区裁剪与大规模预训练三项都在。去掉预训练后第一步成功率 96.8% 反而高于全配齐的 95.6%，但五步掉 5.9 个百分点。重建整张图去掉了注视区裁剪与预训练，五步 46.5% 低于基线 49.0%，平均长度 3.42 仍略高于基线 3.36。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这张消融表把两件事分得很清。预训练主要买的是长程稳定性，第一步抓对的差别很小，往后越走差距越明显。注视区裁剪决定了重建信号有没有用，把整张图都交给重建损失，五步反而输给什么都不加的基线。论文在第 4.4 节写整图重建仍优于基线，这个说法在平均长度与前三个子任务上成立，第四步与第五步都低于基线，读表时得按列分开看。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这像批改一摞作文。让老师先大声报出错处所在页和行，再动笔改，报页码这件事本身会把整篇稿子的视线打散。更稳的做法是让他反复在错处圈画，圈多了眼睛自然只往那一小块落，笔也跟着落准。把坐标说出口，等于逼着模型在动作之外再撑起一套精细输出。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">THE EVIDENCE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">注意力图给了机制一层直观证据。论文 Figure 4 取了两类任务，一类是把方块推落进抽屉，一类是把西瓜放进黄碗。基线在两类任务里的热力图都摊得很开，热力图亮斑大片落在跟任务无关的位置，西瓜那例里机械臂抓错了目标。加上注视区重建监督之后，热力图的亮斑收紧到西瓜和方块上，动作序列也跟着把物体送到了该去的地方。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig4.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 4，作者原图。左侧任务是推方块落进抽屉，右侧任务是把西瓜放进黄碗，每侧第一行是基线，第二行是 ReconVLA，每组最左边是叠加热力图的第一视角观察。基线热力图亮斑分散，右侧任务抓错物体；ReconVLA 的亮斑贴住目标，右侧任务把西瓜准确送进黄碗。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">精确操作的收益最明显。在所有任务里，叠方块最难，需要把一块抬起来准确码到另一块上。基线在这一项上 59.3%，加了注视机制升到 79.5%，多了 20.2 个百分点。全基准上，论文报的 ABCD 到 D 划分里 ReconVLA 平均完成 4.23 步，五步成功率 70.5%，在 ABC 到 D 上对 OpenVLA 的第五步领先 20.6 个百分点，对 UniVLA 领先 7.6 个百分点。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">真实世界实验用一台 6 自由度 AgileX PiPer 机械臂，配 RealSense D515 与 ORBBEC Dabai 两个深度相机，四个任务平均每个采 150 条轨迹，每个模型每项测 20 次。论文 Figure 6 里，ReconVLA 在放水果入碗与叠碗两项都接近或超过 90%，翻杯子和收桌子也明显高过 OpenVLA 与 PD-VLA。换成训练里没出现过的新物体，两条对照落在 0 至 15% 之间，ReconVLA 仍有约 65% 和 50%，正文把对照的表现概括为接近 0%，图上 PD-VLA 在未见水果那一项还留着约 15%。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig6.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 6，作者原图。横轴是四个已见任务与两个未见物体任务，纵轴是成功率。浅绿是 OpenVLA，浅蓝是 PD-VLA，赭红是 ReconVLA。前四项 ReconVLA 全部最高，后两项未见物体任务上赭红仍接近 65% 与 50%，两条对照贴近底部。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把 Table 1 和 Table 2 并排看，会冒出一个论文没有合起来讨论的判断。先报坐标与重建整张图，其实是同一种偏差的两种样子，都在要求模型把整个场景的几何细节摊开成外部可监督的信号。前者摊在输出 token 里，后者摊在重建目标里，两边都把动作通道可用的注意力分走了一截。起作用的约束是把视觉监督压到一小块注视区，让模型只回答这一小块长什么样，其余位置保持模糊。这个解释是我从两组消融的读数推出来的，论文把坐标失败和整图重建失败分在两节，没有把它们归到同一条机制上。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界也得摆在明处。论文没有单列局限性章节，下面几条从实验设置里读出来。仿真泛化只测了 ABC 到 D 一个未见环境，注视区的训练标签由微调后的 Grounding DINO 自动裁出，检测器在开放场景里出错的比例没有报。真实世界每项只跑 20 次试验，未见物体只换了两类目标，统计功效有限。重建分支没有做去噪步数、损失权重与算力开销的敏感性分析，坐标定位塌到 0.0% 究竟源于输出格式冲突还是坐标数值回归精度，论文也没拆开验证。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">把目标压进一小块注视区去重建，动作通道才腾得出余力走完五步</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">素材来自 AAAI 2026 杰出论文 ReconVLA，全名 ReconVLA, Reconstructive Vision-Language-Action Model as Effective Robot Perceiver，作者 Wenxuan Song、Ziyang Zhou、Han Zhao、Jiayi Chen、Pengxiang Ding、Haodong Yan、Yuxin Huang、Feilong Tang、Donglin Wang 与 Haoang Li，奖项名称与名单按 AAAI 官方 awards 页面核对。全部数字按 arXiv 2508.10333 全文逐表核对，Figure 2、Figure 3、Figure 4 与 Figure 6 为作者原图从 PDF 抽取，两条公式按论文第 3.1 节与第 3.2 节重排并用 MathML 渲染。封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>
