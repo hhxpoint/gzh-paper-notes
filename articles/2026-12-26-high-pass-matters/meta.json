@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-26",
+  "slug": "high-pass-matters",
+  "title": "AAAI 2026 杰出论文 | 去掉高通超图分类塌到三成",
+  "source": "AAAI 2026",
+  "judgment": "四条定理把特征振荡幅度与泛化界、MAP 似然挂钩，HyperSheaflets 用细胞层与紧框架给高频留独立滤波器；Cora 上完整模型 81.60%，去掉低通仍有 81.08%，去掉高通只剩 30.77%，Table 2 掉分最狠的六个数字全落在同配集，高通守住的是同组内辨出个体的差别",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 6,
+  "characters": 3945
+}

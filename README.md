@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 阅读 |
 | --- | --- | --- |
+| 2026-12-26 | [AAAI 2026 杰出论文 | 去掉高通超图分类塌到三成](articles/2026-12-26-high-pass-matters/index.html) | [PDF](articles/2026-12-26-high-pass-matters/article.pdf) |
 | 2026-12-25 | [AAAI 2026 杰出论文 | 重建注视区比报坐标抓得准](articles/2026-12-25-reconvla/index.html) | [PDF](articles/2026-12-25-reconvla/article.pdf) |
 | 2026-12-24 | [EMNLP 2026 杰出论文 | 删掉推理链反而画得更准](articles/2026-12-24-ureason/index.html) | [PDF](articles/2026-12-24-ureason/article.pdf) |
 | 2026-12-22 | [EMNLP 2026 最佳论文 | 多答几种解读反而不像人](articles/2026-12-22-discotrace/index.html) | [PDF](articles/2026-12-22-discotrace/article.pdf) |
