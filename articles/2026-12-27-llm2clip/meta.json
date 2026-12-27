@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-27",
+  "slug": "llm2clip",
+  "title": "AAAI 2026 杰出论文 | 大模型进 CLIP 先磨可分性",
+  "source": "AAAI 2026",
+  "judgment": "原始大模型句向量直接替换 CLIP 文本塔，图文检索均分从 74.4 掉到 66.5，同图双字幕对比微调把可分性从 5.2 抬到 29.5 后冻结大模型并移出原文本塔才升到 84.8；Table 9 两路特征拼接在图搜文与文搜图还分别高 0.8 与 0.7 个点，删掉原文本塔是成本取舍不是精度最优",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 4,
+  "characters": 4031
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>AAAI 2026 杰出论文 | 大模型进 CLIP 先磨可分性</title></head>
+<body style="margin:0;padding:0;background:#FFFFFF;">
+<title>AAAI 2026 杰出论文 | 大模型进 CLIP 先磨可分性</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">把大模型直接换进 CLIP，检索平均分从 74.4 掉到 66.5，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">先磨可分性才升到 84.8</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">AAAI 2026 在新加坡颁出五篇杰出论文，官方奖项页写的名称是 AAAI-26 Outstanding Paper Awards。LLM2CLIP 列在其中，作者来自同济大学、微软与麦考瑞大学，对应 arXiv 2411.04997 的第六版。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">CLIP 靠数亿到数百亿图文对把图像与文字放进同一个向量空间，文本塔的窗口只有 77 个词，遇上长而细的段落描述就吃力。把更强的大语言模型接进来补上这一课，听上去顺理成章。默认前提也跟着来了，大模型懂语言又见过世界，换上它自然更长于检索，两个文本编码器都留着再加一项显式配准，信息只会更多。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">这篇论文把顺理成章拆成两道单独的检验。第一道问原始大模型的句向量能不能把同一张图的两条字幕找出来。第二道问把大模型接进双塔时该留谁、冻谁、丢谁。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">第一道的答案很干脆。在 COCO 5K 测试集上，Llama3-8B 的同图双字幕 top-1 准确率只有 5.2%，CLIP 文本编码器有 25.2%，做完字幕对比微调的 Llama3-8B-CC 升到 29.5%。拉开差距的是</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">同一张图的两条字幕互为对照</span></span><span leaf="">这道训练题。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">量出原始大模型句向量的可分性缺口</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">冻结大模型并把原文本塔移出双塔</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">从消融表读出哪些流行设计可以省掉</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">SEPARABILITY</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文把第一阶段称作字幕对比微调，目标是让大模型的输出特征适合对比学习。句子向量由所有输出词取平均得到，去掉因果掩码让词与词双向可见，用 LoRA 改一层低秩参数，再加一项监督 SimCSE 损失。正对来自 DreamLIP 里同一张图的两条不同字幕，系统提示词写成给出一条字幕并检索一条相近的相关字幕。为保住通用语言理解，训练里还混进 150 万条来自 Echo Embeddings 的纯文本对。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">按第 3.1 节写成的损失形式如下。每条正向样本与被同一张图对应的另一条字幕靠近，与批内其余字幕拉开，温度系数记作 τ。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>s</i><sub>i</sub></span><span leaf=""> 表示一条字幕的句向量，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>s</i><sub>i</sub><sup>+</sup></span><span leaf=""> 表示它的同图正对。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:263px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">具体配置是 LLaMA 3.1 8B，LoRA 秩 16、缩放 32，序列长度 512，有效批大小 2048，在 32 张 A100 上跑完 3000 万条样本的一个轮次，优化器用 AdamW，学习率 2×10⁻⁴ 配 300 步线性预热。第二阶段默认只用 1500 万条带 DreamLIP 字幕的 CC3M 与 CC12M 子集。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">表 1 · 论文表 A1</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">同图双字幕检索，差距出在特征可分性</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">句向量来源</span><span style="width:94px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">是否微调</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">COCO 5K Top-1</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">CLIP-L/14</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;" leaf="">原文本塔</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">25.2</span></section><section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">EVA02-L/14</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;" leaf="">原文本塔</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">27.1</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Llama3-8B</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">原始</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">5.2</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Llama3.2-1B</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">原始</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">5.6</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Llama3-8B-CC</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;" leaf="">字幕对比微调</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">29.5</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">Llama3.2-1B-CC</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;" leaf="">字幕对比微调</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">29.4</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，每行都是把同一张图的两条字幕做互检，取 top-1 命中率，单位为百分点。原始大模型读得懂句子，却分不开不同图的字幕。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这把图书馆换目录系统的情形搬了过来。把一部百科全书直接塞进旧索引柜，按原来的词条排法检索，它反而不如旧卡片顺手，因为相邻条目挤在一起。先按本馆的索书规则重编一遍，让条目之间拉得开，书里的知识广度才有机会兑现。大模型在这里扮演的就是那部百科全书，字幕对比微调是重新编目。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。两条 COCO 5K 查询的 top-1 字幕检索结果，微调前的 Llama3 召回与画面无关的句子，微调后对上自行车道与蓝色 E2 飞机。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">附录表 A1 还给了 1B 规模的对照。Llama3.2-1B 原始只有 5.6%，做完同一套微调升到 29.4%，和 8B 微调版的 29.5% 只差 0.1 个点。参数量在这个环节几乎不说明问题，决定结果的是特征空间有没有被磨得可分。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">REPLACE</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">磨好句向量之后，第二个难题是 CLIP 里已经有一个文本编码器，两个文本空间从未一起训练过。作者试了四种接法，保留两者各算一次对比损失，再加一项文本之间的显式配准损失，把两路输出拼接后再对比，以及直接把原 CLIP 文本塔丢掉。最终选的是最后一种，并把大模型梯度全部冻住，只在它后面接四层线性适配层，视觉侧照常打开 ViT 梯度。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1.png" style="width:100%;max-width:86%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图，LLM2CLIP 的完整数据流。橙色一路是完成字幕对比微调并冻结梯度的 LLM，雪花标记表示不更新参数，后接适配层与投影层产出语言特征；蓝色一路沿用 CLIP 视觉编码器与投影层产出视觉特征，两路由 CLIP Loss 连接。密度字幕同时把开放世界知识带进语言侧。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">按第 3.2 节的方法 a 写成下式。</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>E</i></span><span leaf=""> 是冻结的微调大模型，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>A</i></span><span leaf=""> 是四层线性适配层，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>V</i></span><span leaf=""> 是预训练视觉编码器，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>P</i></span><span leaf=""> 是投影层。原 CLIP 文本编码器已经不出现在这条式子里。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:447px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">冻结带来的好处在附录表 A4 里很具体。两台各 8 张 A100 40GB 的节点上，把字幕特征离线预计算好，批大小从在线 LoRA 的 768 提到 16384，训练时长从 17 小时降到 1.3 小时，五组检索的平均图搜文与文搜图还从 83.9 与 80.7 升到 85.9 与 83.3。这两组跑在不同批大小下，能说明离线预计算节省显存并留出更大批，不能简单说快了十三倍。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">主结果铺在五个检索集上。SigLIP2 的 So/14 视觉塔在约 400 亿图文对上预训练过，再叠 6000 万条 LLM2CLIP 数据，长字幕平均 top-1 图搜文与文搜图从 81.8 与 75.8 升到 91.2 与 86.4，短字幕的 Flickr 与 COCO 四项各自涨 1.3 至 2.1 个点。多语言一侧更明显，EVA-L-224 在 XM3600 上原本只有 14.0 与 8.0，换上冻结大模型后升到 68.3 与 56.0，训练样本全部是英文。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">表 2 · 论文表 9 主消融</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">两个文本编码器并用，没带来稳定增益</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">整合方式</span><span style="width:94px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">测试文本塔</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">平均图搜文 文搜图</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">替换原文本塔</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;" leaf="">大模型</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">83.9 / 82.1</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">双损失各算一次</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">大模型</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">83.6 / 81.8</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">再加显式配准</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">大模型</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">83.7 / 81.4</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">两路特征拼接</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;" leaf="">拼接向量</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">84.7 / 82.8</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，四行都用同一视觉编码器与同一批数据，右列是五个检索集的平均 top-1。拼接方案在两项上分别高出替换方案 0.8 与 0.7 个点，作者出于简洁没有采用。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里有一处值得单独挑出来。正文把拼接方案归进边际或负收益那一类，可表 9 的拼接行在图搜文与文搜图两项上分别写到 84.7 与 82.8，都比直接替换的 83.9 与 82.1 高。删掉原文本塔省下了双份文本编码的推理开销，也省了一份损失，代价是放弃了零点几个点的精度。这是成本上的取舍，不能当成精度上的最优解来读。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">ABLATION</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把大模型改造成句向量模型，近两年的常见配方包含掩码下一词预测、双向注意力、平均池化与对比损失。论文表 6 在 Llama 3.1 1B 与 CC3M 子集上逐项拆开，数字排布得相当不客气。完整配置是 80.4 与 77.9，换成无监督 SimCSE 掉到 59.2 与 57.7，只留掩码下一词预测掉到 70.1 与 67.0，把它加回监督对比还略微退到 79.7 与 77.2。双向注意力换回因果注意力是 80.0 与 77.5，平均池化换成末尾符是 80.0 与 77.3。</span></p></section>
+<section style="margin:2px 10px 34px;">
+  <p style="margin:0 0 10px;font-size:10px;color:#A1A1AA;letter-spacing:2.4px;"><span leaf="">表 3 · 论文表 6 阶段一消融</span></p>
+  <p style="margin:0 0 16px;font-size:14px;font-weight:700;color:#27272A;letter-spacing:0.3px;"><span leaf="">监督对比信号撑起几乎全部涨幅</span></p>
+  <section style="border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;padding:12px 0 10px;">
+    <section style="display:flex;align-items:baseline;padding:0 0 7px;"><span style="width:104px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">阶段一配置</span><span style="width:94px;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">平均图搜文</span><span style="flex:1;text-align:right;font-size:9.5px;letter-spacing:1.2px;color:#A1A1AA;" leaf="">平均文搜图</span></section>
+    <section style="border-top:0.8px solid #27272A;padding-top:6px;">
+    <section style="display:flex;align-items:baseline;padding:8px 0;background:#FAFAFA;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">监督 SimCSE 默认</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#52525B;font-weight:600;" leaf="">80.4</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">77.9</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">无监督 SimCSE</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">59.2</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">57.7</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">仅掩码下一词预测</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">70.1</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">67.0</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">掩码预测加监督对比</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#27272A;font-weight:600;" leaf="">79.7</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">77.2</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">因果注意力</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;" leaf="">80.0</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">77.5</span></section><section style="display:flex;align-items:baseline;padding:8px 0;"><span style="width:104px;font-size:11px;color:#27272A;letter-spacing:0.2px;white-space:nowrap;" leaf="">末尾符池化</span><span style="width:94px;font-size:11px;font-family:Georgia,serif;color:#8A8A93;font-weight:400;" leaf="">80.0</span><span style="flex:1;text-align:right;font-size:11px;font-family:Georgia,serif;color:#52525B;line-height:1.4;" leaf="">77.3</span></section>
+    </section>
+  </section>
+  <p style="margin:12px 0 0;font-size:10.5px;color:#A1A1AA;line-height:1.75;letter-spacing:0.2px;"><span leaf="">读法，左列只改一项，其余与默认一致。注意力方向与池化位置的差别都在半个百分点上下，损失函数的差别超过二十个点。</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">由此可以给出一个论文没有明说的判断。去掉因果掩码、改双向注意力在正文里被列作三项架构设计之一，消融数字却表明它几乎可以省掉，掩码下一词预测在跨模态场景里也成了负担。不可省的是同一张图的两条字幕互为对照这个代理信号，它把预训练语言模型那套句向量改造里最费事的部件压成了边角。换句话说，跨模态要的从语言模型里借来的是可区分的几何，不是它原本的纯文本训练目标。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数据配比也有一条清晰的取舍。附录表 A3 里，合成密集字幕占满 100% 时，ShareGPT4V 长字幕检索是 97.6 与 98.0，高于 50% 混合的 97.2 与 97.6；同一行的 Flickr 与 COCO 短字幕平均却退到 82.7 与 80.4，低于 50% 混合的 83.9 与 82.1。作者定在 1 比 1，图的是两头都够用，不是任何单头的最优。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">边界也得摆出来。论文没有单列 Limitations 章节，从实验表能读到三道约束。ImageNet 零样本分类在三组配置上全部小幅下滑，CLIP L/14-336 从 76.6 到 75.8，CLIP L/14 从 75.5 到 74.3，同模型线性探测却从 84.8 升到 85.2、从 83.9 升到 84.4。作者把这一降一升归到有限规模微调下长尾类别可分性被压低，并说加大数据量或许能缓解，留待后续验证。多语言一边，低资源语言的绝对分数仍然很低，毛利语从 1.1 到 11.0，克丘亚语从 8.9 到 9.4，泰卢固语从 3.3 到 38.6。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">04</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">TAKEAWAY</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇拿到杰出论文的地方，在于把一句看似显然的升级拆成两件可分别验证的事。语言能力与世界知识要经由一个可分的特征空间才能被检索任务用上，而两个未配准的空间摆在一起，多一层损失也未必换来多一分结果。作者自己给出的解释是检索词表宽而高频，分类要求全部封闭类别上均匀可分，密集字幕微调会把预算挪向高频语义。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">换更强的文本塔之前，先问它的句向量能不能把同一张图的两条字幕分开。</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">来源 Huang et al., LLM2CLIP, AAAI-26 Outstanding Paper Award, arXiv 2411.04997v6；奖项核对自 aaai.org 官方 Conference Paper Awards and Recognition 页面；封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>
+</body></html>
