@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-28",
+  "slug": "cadyt",
+  "title": "AAAI 2026 杰出论文 | 在导数上找因果伪边归零",
+  "source": "AAAI 2026",
+  "judgment": "四个互相独立的常微分方程组成空图检验，CADYT AB3 零伪边，VARLINGAM、PCMCI+、DYNOTEARS 分别在 30%、60%、100% 的跑次里造边；把因果放进状态导数，用多步积分高斯过程与 AMC/MDL 打分，积分阶数直接改变有环系统的结构结论",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 4881
+}

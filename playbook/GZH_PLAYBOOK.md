@@ -41,6 +41,7 @@
 | 2026-12-25 | AAAI 2026 杰出论文 隐式注视区重建 | Song et al., ReconVLA: Reconstructive Vision-Language-Action Model as Effective Robot Perceiver（arXiv 2508.10333，AAAI-26 Outstanding Paper Award） | 同一 LLaVA-7b 基座上，外接检测器裁剪只把 CALVIN 五步全成功率从 49.0% 抬到 50.2%，让模型先报边界框坐标再出动作塌到 0.0%（平均长度 0.63），不加任何推理输出只在训练时重建注视区潜变量则升到 64.1%（平均长度 3.95）；消融里去掉预训练掉 5.9 个百分点、整图重建反低于基线 2.5 个百分点，视觉定位应作为训练期的潜空间重建监督压进一小块目标区域，反驳把目标位置说得越显式抓得越准 |
 | 2026-12-26 | AAAI 2026 杰出论文 高通滤波与超图分类 | Li et al., High-Pass Matters: Theoretical Insights and Sheaflet-Based Design for Hypergraph Neural Networks（AAAI-26 Outstanding Paper Awards） | 四条定理把特征振荡幅度与泛化界、MAP 似然挂钩，HyperSheaflets 用细胞层与紧框架给高频留独立滤波器；Cora 上完整模型 81.60%，去掉低通仍有 81.08%，去掉高通只剩 30.77%，十二个数据集同向复现；Table 2 掉分最狠的六个数字全落在同配集，说明低通在同配超边里磨平组内差异，高通守住的是辨出同组个体的差别，反驳超图神经网络主要靠低通平滑、高频起伏多半是噪声 |
 | 2026-12-27 | AAAI 2026 杰出论文 大模型进 CLIP 先磨可分性 | Huang et al., LLM2CLIP: Powerful Language Model Unlocks Richer Cross-Modality Representation（arXiv 2411.04997v6，AAAI-26 Outstanding Paper Awards） | 原始大模型句向量直接替换 CLIP 文本塔，图文检索均分从 74.4 掉到 66.5，同图双字幕对比微调把可分性从 5.2 抬到 29.5 后冻结大模型并移出原文本塔才升到 84.8；Table 9 两路特征拼接在图搜文与文搜图还分别高 0.8 与 0.7 个点，删掉原文本塔是成本取舍不是精度最优，反驳换更强文本编码器就能直接兑现世界知识 |
+| 2026-12-28 | AAAI 2026 杰出论文 导数上找因果零伪边 | Tagliapietra, Ensinger, Zimmer & Mian, Causal Structure Learning for Dynamical Systems with Theoretical Score Analysis（arXiv 2512.14361v1，AAAI-26 Outstanding Paper Awards） | 四个互相独立的常微分方程组成空图检验，CADYT AB3 一次伪边都没画出，VARLINGAM、PCMCI+、DYNOTEARS 分别在 30%、60%、100% 的跑次里造边；把因果放进状态导数，用多步 Adams-Bashforth 积分高斯过程精确推断导数并以算法马尔可夫条件与最小描述长度打分，钻石图与物理系统多数领先；Figure 4 显示积分阶数直接改变有环系统结构结论，AB1 变差而 AB2 与 AB3 稳定，反驳离散滞后建模足以处理连续时间系统以及积分阶数只是数值细节 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -656,3 +657,7 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-27 封面照片左缘偏深且 190px 渐白仍压不住接缝时，把渐白加宽到 210px 并提亮 1.05，比换照片更快且过渡干净；意象从上篇落日金色田野轮换到明亮海面。
 - 2026-12-27 Chrome 按固定高度 14000 截全页会带大段底部空白，先用 numpy 算非白内容行裁到实际高度再均分四段，分段截图才不会漏正文。
 - 2026-12-27 消融表里精度更高的方案被作者以简洁为由弃用时，要照表写出具体高出的点数并点明这是成本取舍，不要替作者写成精度最优。
+- 2026-12-28 Chrome headless 渲染 MathML 公式与整页截图在本机偶发 20 秒超时不产图，脚本里保留 Chrome 首选尝试并回退 Edge headless（独立 --user-data-dir 加 --default-background-color=00000000），真实透明底公式与分段质检图都能稳定拿到。
+- 2026-12-28 PDF 内嵌位图带 soft mask（smask）时直接 extract_image 会出黑底，用 pymupdf.Pixmap(doc, xref) 取 RGB 与 Pixmap(doc, smask_xref) 取 alpha 合成到白底再入库，四角校验全白才可用。
+- 2026-12-28 连续时间因果发现论文的 Figure 1 就是作者概念流程原图（比例 2.61），优先裁原图配 Figure 2/4，比自绘示意更可信；行内导数、偏导、边增益与上下标一律走 sym() raw 通道，中文段落 _ 与 ^ 为 0。
+- 2026-12-28 封面意象从海面轮换到晴朗蓝天风筝（Pexels 36574274），四条独立方程没有连线与四只风筝各自升空呼应，右照片左缘 190px 渐白后接缝干净。
