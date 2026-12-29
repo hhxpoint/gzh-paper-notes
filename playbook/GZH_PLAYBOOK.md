@@ -42,6 +42,7 @@
 | 2026-12-26 | AAAI 2026 杰出论文 高通滤波与超图分类 | Li et al., High-Pass Matters: Theoretical Insights and Sheaflet-Based Design for Hypergraph Neural Networks（AAAI-26 Outstanding Paper Awards） | 四条定理把特征振荡幅度与泛化界、MAP 似然挂钩，HyperSheaflets 用细胞层与紧框架给高频留独立滤波器；Cora 上完整模型 81.60%，去掉低通仍有 81.08%，去掉高通只剩 30.77%，十二个数据集同向复现；Table 2 掉分最狠的六个数字全落在同配集，说明低通在同配超边里磨平组内差异，高通守住的是辨出同组个体的差别，反驳超图神经网络主要靠低通平滑、高频起伏多半是噪声 |
 | 2026-12-27 | AAAI 2026 杰出论文 大模型进 CLIP 先磨可分性 | Huang et al., LLM2CLIP: Powerful Language Model Unlocks Richer Cross-Modality Representation（arXiv 2411.04997v6，AAAI-26 Outstanding Paper Awards） | 原始大模型句向量直接替换 CLIP 文本塔，图文检索均分从 74.4 掉到 66.5，同图双字幕对比微调把可分性从 5.2 抬到 29.5 后冻结大模型并移出原文本塔才升到 84.8；Table 9 两路特征拼接在图搜文与文搜图还分别高 0.8 与 0.7 个点，删掉原文本塔是成本取舍不是精度最优，反驳换更强文本编码器就能直接兑现世界知识 |
 | 2026-12-28 | AAAI 2026 杰出论文 导数上找因果零伪边 | Tagliapietra, Ensinger, Zimmer & Mian, Causal Structure Learning for Dynamical Systems with Theoretical Score Analysis（arXiv 2512.14361v1，AAAI-26 Outstanding Paper Awards） | 四个互相独立的常微分方程组成空图检验，CADYT AB3 一次伪边都没画出，VARLINGAM、PCMCI+、DYNOTEARS 分别在 30%、60%、100% 的跑次里造边；把因果放进状态导数，用多步 Adams-Bashforth 积分高斯过程精确推断导数并以算法马尔可夫条件与最小描述长度打分，钻石图与物理系统多数领先；Figure 4 显示积分阶数直接改变有环系统结构结论，AB1 变差而 AB2 与 AB3 稳定，反驳离散滞后建模足以处理连续时间系统以及积分阶数只是数值细节 |
+| 2026-12-29 | AAAI 2026 杰出论文 描述逻辑概念拆不成两步 | Ozaki & Ribeiro, Model Change for Description Logic Concepts（arXiv 2603.05562v1，cs.LO，AAAI-26 Outstanding Paper Awards） | 把描述逻辑概念的模型变化分成驱逐、接纳与修订三种，修订要在一次动作里赶走 M⁻ 并收进 M⁺；Example 17 在 B={∃r.⊤} 上先驱逐 (I₂,d₁) 得 ∃r³.⊤ 再接纳 (I₁,d₁) 又回到含 (I₂,d₁) 的 ∃r.⊤，反序则落回 ∃r³.⊤ 连 (I₁,d₁) 一起删掉，而 ∃r.A 明明分得开两者；Table 1 里 EL⊥ 驱逐兼容 (Thm.11) 接纳不兼容 (Thm.13)，ALC 两项全否 (Thm.12/13)，只有有限签名上有限树形模型的互模拟闭包才让 ALC 修订兼容 (Thm.32)，EL⊥ 修订兼容性留作公开问题，反驳会做单向删与加就能拼出同时增删的修订 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -661,3 +662,7 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-28 PDF 内嵌位图带 soft mask（smask）时直接 extract_image 会出黑底，用 pymupdf.Pixmap(doc, xref) 取 RGB 与 Pixmap(doc, smask_xref) 取 alpha 合成到白底再入库，四角校验全白才可用。
 - 2026-12-28 连续时间因果发现论文的 Figure 1 就是作者概念流程原图（比例 2.61），优先裁原图配 Figure 2/4，比自绘示意更可信；行内导数、偏导、边增益与上下标一律走 sym() raw 通道，中文段落 _ 与 ^ 为 0。
 - 2026-12-28 封面意象从海面轮换到晴朗蓝天风筝（Pexels 36574274），四条独立方程没有连线与四只风筝各自升空呼应，右照片左缘 190px 渐白后接缝干净。
+- 2026-12-29 纯理论论文无位图时，正文图一裁 PDF 原表（get_drawings 定位横线，clip 略收 1pt 不带表注），再按论证需要自绘一张 MathML 结构图并注明「非论文原图」，比硬拿表格充方法图更诚实。
+- 2026-12-29 自绘图在 840px 画布上按 12 至 15px 排字，文章内缩到 630px 后只剩 8 至 9px，将字号整体放大 1.25 至 1.3 倍并复核盒宽不溢出再重渲染才清楚；自绘图里的上下标 MathML 同样要写 mspace 拉开逗号间距。
+- 2026-12-29 Unsplash 没有可用搜索页时，直接按已知 photo ID 拼 images.unsplash.com 直链批量下载并做拼板挑图；雪山云海图 1454496522488 亮度过关，但左下暗色山脊会压住渐白接缝，把裁切窗右移到 0.85、上缘 0.12 并把渐白加宽到 280px 后接缝干净。
+- 2026-12-29 check_prose 的「重定语句」提醒线是 max(1, 汉字数//1500)，三千五百字只许 2 句含四个以上「的」的长句，把偏正长句拆短或改成动词结构即可压回线内，改完复跑确认翻案句与其余告警仍为 0。

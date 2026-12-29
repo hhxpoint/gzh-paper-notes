@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-29",
+  "slug": "model-change",
+  "title": "AAAI 2026 杰出论文 | 描述逻辑概念拆不成两步",
+  "source": "AAAI 2026",
+  "judgment": "把描述逻辑概念的模型变化分成驱逐、接纳与修订，修订要在一步里赶走 M⁻ 收进 M⁺；Example 17 先驱逐后接纳回到含 M⁻ 的 ∃r.⊤，先接纳后驱逐落回连 M⁺ 也删掉的 ∃r³.⊤，而 ∃r.A 明明分得开两者；EL⊥ 驱逐兼容接纳不兼容，ALC 两项全否，只有有限签名上有限树形模型的互模拟闭包才修订兼容，反驳单向删加能拼出修订",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 5073
+}

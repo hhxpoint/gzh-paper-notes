@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 阅读 |
 | --- | --- | --- |
+| 2026-12-29 | [AAAI 2026 杰出论文 | 描述逻辑概念拆不成两步](articles/2026-12-29-model-change/index.html) | [PDF](articles/2026-12-29-model-change/article.pdf) |
 | 2026-12-28 | [AAAI 2026 杰出论文 | 在导数上找因果伪边归零](articles/2026-12-28-cadyt/index.html) | [PDF](articles/2026-12-28-cadyt/article.pdf) |
 | 2026-12-27 | [AAAI 2026 杰出论文 | 大模型进 CLIP 先磨可分性](articles/2026-12-27-llm2clip/index.html) | [PDF](articles/2026-12-27-llm2clip/article.pdf) |
 | 2026-12-26 | [AAAI 2026 杰出论文 | 去掉高通超图分类塌到三成](articles/2026-12-26-high-pass-matters/index.html) | [PDF](articles/2026-12-26-high-pass-matters/article.pdf) |
