@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CVPR 2026 荣誉提名 | SAM 3D 捞回失败样本</title></head>
+<body style="margin:0;padding:0;background:#FFFFFF;">
+<title>CVPR 2026 荣誉提名 | SAM 3D 捞回失败样本</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">最难标的样本，不该被数据流程直接丢掉，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">多生成几次就可能把它捞回来</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">CVPR 2026 的 Best Paper Honorable Mention 颁给了 Meta 超级智能实验室的 SAM 3D，与 NitroGen 并列。CVF 出版页写明这篇三维重建论文收录于第八千二百二十至八千二百三十二页。它从一张自然图像里预测物体的形状、纹理与空间布局，真实物体的人类偏好测试至少拿到 5 比 1 的胜率。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">这些结果很容易让人只记住模型架构。论文确实有两点模型，几何模型先出粗形状与位姿，纹理与精修模型再补细节，背后是流匹配与双流注意力。但把它与 Trellis 等工作放在一起看，真正拉开差距的是训练数据从哪里来。自然图像与三维网格的配对太贵，普通标注员会画目标框，却造不出一个网格。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">SAM 3D 的办法是让模型先提出候选，人来挑。常规流程从八个候选里选一个，不合格就淘汰，模型太难时再把少量样本交给三维艺术家。附录提出一条更反直觉的路，对早先已经淘汰的样本重新生成五十次，用奖励模型筛选，再让人复核。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">原先没有任何可用候选的失败样本，恢复出可用标注的比例达到 86.8%</span></span><span leaf="">。这个数字才是本文最该细读的地方。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看人挑模型怎样替代人造模型</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看淘汰怎样误删了模型的盲区</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看五十次搜索怎样改写失败的定义</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01　HUMAN SELECTION</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">人不会造网格，但会从八个里挑</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文先把单图重建写成一个条件分布问题。输入是图像 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>I</i></span><span leaf=""> 与目标掩码 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>M</i></span><span leaf="">，输出是形状 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>S</i></span><span leaf="">、纹理 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>T</i></span><span leaf=""> 与旋转、平移、缩放 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;">(<i>R</i>, <i>t</i>, <i>s</i>)</span><span leaf="">。真实成像把三维信息压成二维像素，这个过程有损，所以作者让模型学一个近似分布，而不是追求唯一答案。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:359px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">数据引擎把普通标注员能做的事与艺术家能做的事拆开。第一阶段找目标物体并给掩码。第二阶段让标注员看候选网格，逐对比较，每次保留更好的一个，直到看完候选，再按质量线决定收下还是淘汰。常规候选数是八。第三阶段才处理位姿，标注员把选中的网格放进二维半点云里，调旋转、平移与缩放。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2_arch.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。左侧输入同时保留裁剪后的物体与完整场景，几何模型预测粗形状和布局，右侧双流只在多模态自注意力层交换信息，下方再由纹理与精修模型补细节。架构负责把候选生成出来，数据引擎负责决定哪些候选值得学习。</span></p>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig5a.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5 原图左栏。目标选择与掩码由人和 SAM 协作，形状与纹理由标注员在模型候选间比较。任务被拆成能逐项判断的小决定。</span></p>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig5b.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 5 原图右栏。选出的网格还要在二维半点云里调整位姿，所有候选都不合格时才交给三维艺术家。普通人不用凭空画出背面，只需判断哪个背面更可信。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套分工把标注从制造改成审阅。审阅仍然昂贵，却能撬动更大的候选池。论文累计标注近一百万张图像，得到约三百一十四万个无纹理网格与约十万个有纹理网格。冷启动时主要靠既有模型与检索系统，训练推进后，SAM 3D 自己的模型最终贡献约八成标注数据。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">可以把它想成招聘里的作品集审核。大多数岗位并不要求面试官从零做出项目，只要求他从几份作品里识别谁真正解决了问题。可一旦所有作品都来自同一个模板，审核标准再清楚也只能在这个模板里打转。这个比喻也提前指出了数据引擎的边界，挑得出更好，不代表能挑出从未出现过的结构。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02　DISCARDED DATA</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">被淘汰的样本，藏着最贵的那一部分</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文没有把失败样本只当噪声处理。候选不合格时，它可以成为偏好优化的负例，也可以进入待恢复队列。常规流程看的是当前模型能不能交差，奖励模型流程问的是同一张图在多试几次之后能不能交差。这是两种完全不同的淘汰规则。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">附录 A.7 给出了一条恢复流程。对早先失败的输入重新生成五十个候选，先让视觉语言模型或 DPO 的隐式奖励做锦标赛式排序，再把胜出候选交给人排序与核验。结果不是小修补。恢复率从零升到 86.8%，食物类别的成功标注占比从原来的 4% 升到 36%。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig15_recovery_new.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">据论文 Figure 15 重绘，非论文原图。失败样本先用五十个随机种子重新生成，视觉语言模型锦标赛与评分先压缩候选池，再经人工复核进入重标与监督微调。86.8% 指早先失败样本里重新获得可用标注的比例。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里最容易误读的是 86.8% 的分母。它统计的是原先被丢弃、后来被恢复的那批困难样本的标注产出，与全体图像成功率及单次生成准确率都无关。作者同时给出下游证据，把恢复数据加入训练后，尾部留出集、Epic Kitchens 与 SA-3DAO 的几何指标都有改善，个别提升很小，例如 SA-3DAO 的 F1 只从 0.26 到 0.26，不能把每个数都写成大涨。</span></p></section>
+<section style="margin:8px 10px 12px;padding:16px 0;border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;"><p style="font-size:13px;font-weight:700;color:#27272A;margin:0 0 14px;"><span leaf="">表 7　逐步拿掉真实世界训练阶段</span></p><section style="display:flex;align-items:baseline;padding:0 0 8px;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:56%;font-size:11px;color:#A1A1AA;">训练阶段</span><span leaf="" style="width:22%;text-align:right;font-size:11px;color:#A1A1AA;">F1</span><span leaf="" style="width:22%;text-align:right;font-size:11px;color:#A1A1AA;">Chamfer</span></section><section style="display:flex;align-items:baseline;padding:7px 0;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:56%;font-size:12px;color:#52525B;">完整模型</span><span leaf="" style="width:22%;text-align:right;font-family:Georgia,serif;font-size:14px;color:#27272A;">0.2344</span><span leaf="" style="width:22%;text-align:right;font-family:Georgia,serif;font-size:14px;color:#27272A;">0.0400</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span leaf="" style="width:56%;font-size:12px;color:#52525B;">去掉 MITL-3DO 训练</span><span leaf="" style="width:22%;text-align:right;font-family:Georgia,serif;font-size:14px;color:#27272A;">0.2211</span><span leaf="" style="width:22%;text-align:right;font-family:Georgia,serif;font-size:14px;color:#27272A;">0.0486</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span leaf="" style="width:56%;font-size:12px;color:#52525B;">去掉 Art-3DO 训练</span><span leaf="" style="width:22%;text-align:right;font-family:Georgia,serif;font-size:14px;color:#27272A;">0.2027</span><span leaf="" style="width:22%;text-align:right;font-family:Georgia,serif;font-size:14px;color:#27272A;">0.0578</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span leaf="" style="width:56%;font-size:12px;color:#52525B;">去掉 MITL-3DO 的 DPO</span><span leaf="" style="width:22%;text-align:right;font-family:Georgia,serif;font-size:14px;color:#27272A;">0.2156</span><span leaf="" style="width:22%;text-align:right;font-family:Georgia,serif;font-size:14px;color:#27272A;">0.0498</span></section><p style="font-size:11px;color:#A1A1AA;margin:12px 0 0;line-height:1.7;"><span leaf="">F1 越高越好，Chamfer 越低越好。中间与右侧数字均来自论文 Table 7，模型与指标只在 SA-3DAO 上比较。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文还写出一处值得单独看的倒挂。Table 4 里，加入 MITL-3DO 的监督微调后，纹理胜率从上一步的 60.7% 变为 66.9%，再做同一数据的偏好优化却降到 66.4%。同一步的 F1 从 0.2027 升到 0.2156，Chamfer 从 0.0578 降到 0.0498。几何更准与纹理更受欢迎在这里走了相反方向，偏好优化不是所有指标一起上涨的按钮。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">我的判断是，奖励模型在这里更像一台盲区探照灯。它把已经会做的样本继续筛得更熟，同时把偶发成功的长尾样本重新送回人工。收益来自覆盖的变化，来自模型终于看见过去被自己漏掉的那类输入。这个解释与 Table 12 的小幅下游改善相符，也提醒我们，数据池扩大不必然等于模型能力大涨。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03　SEARCH BUDGET</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">搜索预算该花在训练数据，还是推理时刻</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把失败样本捞回来，需要生成五十次，还要训练奖励模型和人工复核。它与推理时多采样几次有相似的计算形状，目的却很不同。训练数据搜索改变下一轮模型见过的分布，推理搜索只改变当前这一次回答。SAM 3D 把这笔预算花在标注端，最终仍通过蒸馏把几何模型的函数评估次数从二十五降到四。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这也给出了一个可迁移的判断。一个系统看起来不会做某类任务时，先分清它是能力缺失，还是采样与筛选没有给能力留下痕迹。若偶尔能做对，只是成功率低，先把这些稀有成功例子捞回训练集，可能比直接扩大模型更省。若五十次也做不对，搜索就救不回来，论文对此的答案是交给三维艺术家补上新的监督。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">跨领域地看，这像医学筛查里的复核队列。初筛淘汰的人里总会有假阴性，把所有初筛阴性者再次全面检查成本太高，先用另一套评分挑出高风险者人工复查，才有机会把漏掉的人捞回来。关键不在第二次检查有多复杂，而在初筛的淘汰结果被当成暂时结论，而不是最终判决。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文的局限同样具体。几何模型只输出六十四立方的粗形状，复杂薄结构与手脸会丢细节。物体逐个生成，没有学习接触、稳定、穿插等物理关系，纹理预测还不知道物体位姿。恢复流程也依赖人工判断，附录写明两位标注员只有不到 75% 的时候意见一致，视觉语言模型与人的二选一一致率为 68.9%。所谓恢复仍然是一次有人工噪声的筛选。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对做数据平台的人来说，这篇论文最值钱的部分是一张被丢弃样本的账。每条失败样本至少该记下生成次数、候选数、奖励排序、人工结论与失败类别。没有这些字段，所谓数据飞轮只是一次次把难样本删掉，再夸大规模。把搜索预算优先投给训练数据的盲区，是 SAM 3D 留下的更普遍的经验。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">04　TAKEAWAY</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">淘汰规则也是模型能力的一部分</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">SAM 3D 没有证明更多数据永远更好，也没有证明奖励模型能替代人类。它证明的是，生成、筛选、淘汰与恢复应该被当成同一套学习系统来设计。一次不合格只说明当前候选失败，不能自动推出整张图片没有训练价值。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">数据引擎的产出既要统计生成了多少样本，也要统计它愿意为失败样本再花多少次搜索。</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">来源 SAM 3D Team，arXiv 2511.16624v2，CVPR 2026 Best Paper Honorable Mention；奖项核对自 CVPR 官方 Best Papers 公告，出版信息核对自 CVF Open Access；封面照片来自 Pexels。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>
+</body></html>

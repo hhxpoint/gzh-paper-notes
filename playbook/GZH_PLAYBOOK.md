@@ -43,6 +43,7 @@
 | 2026-12-27 | AAAI 2026 杰出论文 大模型进 CLIP 先磨可分性 | Huang et al., LLM2CLIP: Powerful Language Model Unlocks Richer Cross-Modality Representation（arXiv 2411.04997v6，AAAI-26 Outstanding Paper Awards） | 原始大模型句向量直接替换 CLIP 文本塔，图文检索均分从 74.4 掉到 66.5，同图双字幕对比微调把可分性从 5.2 抬到 29.5 后冻结大模型并移出原文本塔才升到 84.8；Table 9 两路特征拼接在图搜文与文搜图还分别高 0.8 与 0.7 个点，删掉原文本塔是成本取舍不是精度最优，反驳换更强文本编码器就能直接兑现世界知识 |
 | 2026-12-28 | AAAI 2026 杰出论文 导数上找因果零伪边 | Tagliapietra, Ensinger, Zimmer & Mian, Causal Structure Learning for Dynamical Systems with Theoretical Score Analysis（arXiv 2512.14361v1，AAAI-26 Outstanding Paper Awards） | 四个互相独立的常微分方程组成空图检验，CADYT AB3 一次伪边都没画出，VARLINGAM、PCMCI+、DYNOTEARS 分别在 30%、60%、100% 的跑次里造边；把因果放进状态导数，用多步 Adams-Bashforth 积分高斯过程精确推断导数并以算法马尔可夫条件与最小描述长度打分，钻石图与物理系统多数领先；Figure 4 显示积分阶数直接改变有环系统结构结论，AB1 变差而 AB2 与 AB3 稳定，反驳离散滞后建模足以处理连续时间系统以及积分阶数只是数值细节 |
 | 2026-12-29 | AAAI 2026 杰出论文 描述逻辑概念拆不成两步 | Ozaki & Ribeiro, Model Change for Description Logic Concepts（arXiv 2603.05562v1，cs.LO，AAAI-26 Outstanding Paper Awards） | 把描述逻辑概念的模型变化分成驱逐、接纳与修订三种，修订要在一次动作里赶走 M⁻ 并收进 M⁺；Example 17 在 B={∃r.⊤} 上先驱逐 (I₂,d₁) 得 ∃r³.⊤ 再接纳 (I₁,d₁) 又回到含 (I₂,d₁) 的 ∃r.⊤，反序则落回 ∃r³.⊤ 连 (I₁,d₁) 一起删掉，而 ∃r.A 明明分得开两者；Table 1 里 EL⊥ 驱逐兼容 (Thm.11) 接纳不兼容 (Thm.13)，ALC 两项全否 (Thm.12/13)，只有有限签名上有限树形模型的互模拟闭包才让 ALC 修订兼容 (Thm.32)，EL⊥ 修订兼容性留作公开问题，反驳会做单向删与加就能拼出同时增删的修订 |
+| 2026-12-30 | CVPR 2026 荣誉提名 SAM 3D 捞回失败样本 | SAM 3D Team, SAM 3D: 3Dfy Anything in Images（arXiv 2511.16624v2，CVPR 2026 Best Paper Honorable Mention） | 失败样本重新生成五十个候选，经视觉语言模型或 DPO 隐式奖励锦标赛排序与人工复核，可用标注产出从 0% 恢复到 86.8%，食物类别成功标注占比从 4% 升到 36%；Table 12 下游提升有限，SA-3DAO F1 仅从 0.26 到 0.26，Table 7 去掉 MITL-3DO 或 Art-3DO 训练则明显掉分，说明搜索预算该优先寻找训练数据盲区，淘汰规则也是模型能力的一部分 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -666,3 +667,7 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2026-12-29 自绘图在 840px 画布上按 12 至 15px 排字，文章内缩到 630px 后只剩 8 至 9px，将字号整体放大 1.25 至 1.3 倍并复核盒宽不溢出再重渲染才清楚；自绘图里的上下标 MathML 同样要写 mspace 拉开逗号间距。
 - 2026-12-29 Unsplash 没有可用搜索页时，直接按已知 photo ID 拼 images.unsplash.com 直链批量下载并做拼板挑图；雪山云海图 1454496522488 亮度过关，但左下暗色山脊会压住渐白接缝，把裁切窗右移到 0.85、上缘 0.12 并把渐白加宽到 280px 后接缝干净。
 - 2026-12-29 check_prose 的「重定语句」提醒线是 max(1, 汉字数//1500)，三千五百字只许 2 句含四个以上「的」的长句，把偏正长句拆短或改成动词结构即可压回线内，改完复跑确认翻案句与其余告警仍为 0。
+- 2026-12-30 CVPR 2026 官方奖项公告用 Best Paper Honorable Mentions，SAM 3D 与 NitroGen 并列，标题写「荣誉提名」，不要写成最佳论文正奖。
+- 2026-12-30 多栏 pipeline 图不一定能在栏间切开，Figure 15 的文字横跨边界，按 x 坐标硬拆会切词，应保留论文原架构图并按论证重绘单张三列以内的流程图，图注写明「非论文原图」。
+- 2026-12-30 恢复率必须写清分母，86.8% 是早先失败样本经五十次生成与人工复核后的可用标注产出，不是全体图像成功率；Table 12 的下游 F1 仍从 0.26 到 0.26，不能把恢复率直接等同模型精度大涨。
+- 2026-12-30 正文与来源里出现论文标题的英文冒号也会被 check_prose 计入标点告警，首次提及改为中文描述、来源保留 arXiv 编号即可，既避免冒号也不损失可检索性。
