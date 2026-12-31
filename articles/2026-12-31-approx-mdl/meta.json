@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-31",
+  "slug": "approx-mdl",
+  "title": "NeurIPS 2026 最佳论文亚军 | 相对误差有界仍会发散",
+  "source": "NeurIPS 2026",
+  "judgment": "固定多花 C 比特的加性松弛在 λ≥1 时保住有限累积期望平方预测误差，乘性 1+ε 松弛在任意 λ>0 下都存在公平硬币反例使误差发散，0<λ<1 时确定性过拟合每步平方误差恒为 1/2，验收近似优化应优先报绝对比特松弛而非相对误差倍数",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 4,
+  "characters": 3338
+}
