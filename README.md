@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 阅读 |
 | --- | --- | --- |
+| 2027-01-01 | [NeurIPS 2026 最佳论文亚军 | 评估结论八成翻转仍可预测](articles/2027-01-01-eval-design-space/index.html) | [PDF](articles/2027-01-01-eval-design-space/article.pdf) |
 | 2026-12-31 | [NeurIPS 2026 最佳论文亚军 | 相对误差有界仍会发散](articles/2026-12-31-approx-mdl/index.html) | [PDF](articles/2026-12-31-approx-mdl/article.pdf) |
 | 2026-12-30 | [CVPR 2026 荣誉提名 | SAM 3D 捞回失败样本](articles/2026-12-30-sam3d/index.html) | [PDF](articles/2026-12-30-sam3d/article.pdf) |
 | 2026-12-29 | [AAAI 2026 杰出论文 | 描述逻辑概念拆不成两步](articles/2026-12-29-model-change/index.html) | [PDF](articles/2026-12-29-model-change/article.pdf) |

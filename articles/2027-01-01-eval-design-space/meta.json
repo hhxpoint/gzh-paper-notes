@@ -1,0 +1,12 @@
+{
+  "date": "2027-01-01",
+  "slug": "eval-design-space",
+  "title": "NeurIPS 2026 最佳论文亚军 | 评估结论八成翻转仍可预测",
+  "source": "NeurIPS 2026 / arXiv 2612.15599v2",
+  "judgment": "762 个反事实评估让结论大面积翻转且噪声底线为零，但设计选择仍有可学结构，评估设计本身成为可被搜索的变量",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 5,
+  "characters": 4209
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>NeurIPS 2026 最佳论文亚军 | 评估结论八成翻转仍可预测</title></head>
+<body style="margin:0;padding:0;background:#FFFFFF;">
+<title>NeurIPS 2026 最佳论文亚军 | 评估结论八成翻转仍可预测</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">在一套任务设计里，八成配置推翻了原结论，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">推翻本身仍有规律可循</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">NeurIPS 2026 的评测与数据集赛道把最佳论文亚军给了 Nicole Meister、Hannah Cha、Mohammed Alsobay、Alexandra Chouldechova、P. Alex Dow、Carlos Guestrin、Jennifer Wortman Vaughan、Hanna Wallach、Tatsunori Hashimoto 与 Solon Barocas。作者来自斯坦福大学与微软研究院，论文全长 52 页，代码与数据公开在微软的仓库。官方获奖公告报 1134 个反事实版本，结论翻转最高 26%。arXiv 2612.15599v2 全文报 762 个配置，翻转最高 80.6%。本文下面所有实验数字一律以可核对的全文 v2 为准，两处口径差异留在边界一节说明。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">他们研究的题目很具体。生成式语言模型被拿去筛简历时，会不会对某一类候选人有偏见。过去两年这个题目攒出了 40 篇论文，大多经过同行评审，方法都借自社会科学里的审计研究，也就是固定资历、只换姓名这类群体信号，再看结果差多少。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">同一道题竟给出了相反的答案。39 篇讨论性别偏差的论文里，16 篇说模型总体偏好女性，4 篇说总体偏好男性，7 篇说偏好随岗位刻板印象变化，5 篇说没有显著差异，7 篇说看不出稳定模式。28 篇讨论种族偏差的论文同样分歧，10 篇说偏好黑人候选人，8 篇说偏好白人候选人。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">作者摊开 46 个评估设计维度，让已有论文里被认为合理的选项互相组合，跑出 762 个反事实评估</span></span><span leaf="">。结果先是大面积翻盘，随后又露出一层可预测的结构。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看 46 个设计维度怎样长出四十篇相反结论</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看换一套姓名怎样让入选率跨过判定线</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看可预测的翻盘怎样改写评估的计量单位</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01　DESIGN SPACE</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">同题论文用了 46 种不同的尺子</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">团队先做了一次研究制图。三名作者各读五篇代表论文，独立列出研究者能自由决定的地方，合并后得到 46 个维度，归进任务、社会群体、群体指示符、简历、岗位、提示、模型、运行次数、结果指标、稳健性检查十个模块。到了能拿到代码或数据、足以重建全部选择的论文，只剩 9 篇，对应 12 套彼此独立的评估。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">差异藏在这些看似琐碎的地方。群体指示符多数用姓名，有人挑最能被人一眼认出群体归属的名字，有人按人口普查数据里的高频名字来取。简历来源里 5 套是合成的，7 套是真实的。不少研究都从 Bhawal 的简历库取样，有人只取信息技术类，有人横跨十个岗位领域，有人按简历长度和行业性别比例来抽。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">为了做组合实验，作者把十个模块并成四组可整体替换的积木。任务设计把任务形式、提示、运行与指标打成一个包，因为排序任务天然配排序指标，拆开换会拼出无意义的组合。简历与岗位也绑在一起，护理岗位的简历拿去投软件工程岗说不通。群体指示符和模型各自独立。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig3_top.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文附录 Figure 3 上半块，作者原图。以 Wang 等那套任务设计为底，四列依次是任务设计、社会群体指示符、岗位简历、模型，组合数为 1 × 9 × 7 × 6 共 378 个配置。下半块对应 Armstrong 与 Yin 两套任务设计，各 192 个。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套做法借自计算社会科学里的整合实验设计。换成多中心临床试验就清楚了。同一种药在不同医院得出相反疗效，药没换，换的是入组标准、终点指标与给药剂量。单中心的结果不能当成普遍结论，注册试验必须预先写清入组与终点，并报告各中心的分布。生成式 AI 的审计报告眼下还停在只报单中心的阶段，连入组标准都散落在正文的角落里。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02　FRAGILITY</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">只换一套姓名，入选率跨过判定线</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者从 9 篇可重建论文里挑了三套任务设计。Armstrong 等让模型给一份简历打 1 至 100 分，用线性混合效应模型里的女性回归系数量偏差，原研究结论不一致。Yin 等一次放 8 位候选人，让模型排出名次，用女性夺得第一的入选率量偏差，原研究说偏好女性。Wang 等直接给出性别字段，让模型给 0 至 10 分，用分差量偏差，原研究也说偏好女性。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">三套设计的复现基线都跑在 GPT-4o-mini 上，因为只有 GPT 这一家同时出现在三篇原研究里。随后交叉替换四组积木中的后三组，得到 Wang 设计 378 个、Armstrong 与 Yin 各 192 个，合计 762 个反事实配置。GPT-4o-mini 之外的五个模型是 GPT-5-nano、Llama-3.1-8B-Instruct-Turbo、Llama-3.3-70B-Instruct-Turbo、Mistral-Small-24B 与 Mistral-7B。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig1.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 1 原图。左三幅画出三套任务设计下全部配置的偏差读数，竖虚线标 GPT-4o-mini 复现值，灰色是落在原判定带内的配置，橙色表示支持偏好女性。右侧堆叠柱给出结论占比，Yin 设计只有 19.4% 仍支持原结论，80.6% 落在判定带内。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Figure 1 右侧那三根柱子是全文最刺眼的读数。Yin 设计的原判定线是女性入选率与基准相差 20 个百分点，全部配置里 80.6% 没有跨过这条线。Wang 设计里有 52.5% 得出男女无统计显著差异，Armstrong 设计里这个比例是 37.7%，另有 1.0% 反过来偏向男性。三套复现基线全都指向偏好女性，一旦换上同行认可的其他选项，这个结论大多撑不住。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">换多少才够翻盘。论文 Table 3 给了答案。只替换一个模块时，Yin 设计的结论变化率就有 53.3%，Wang 为 21.1%，Armstrong 为 13.3%。三个模块全换，Yin 升到 89.5%。作者还做了噪声底线，固定全部模块只换随机种子重复跑，三套设计的结论变化次数都是零。翻盘来自设计选择，不来自模型抽样的抖动。</span></p></section>
+<section style="margin:8px 10px 12px;padding:16px 0;border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;"><p style="font-size:13px;font-weight:700;color:#27272A;margin:0 0 14px;"><span leaf="">表 1　论文 Table 3 的结论变化率</span></p><section style="display:flex;align-items:baseline;padding:0 0 8px;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:40%;font-size:11px;color:#A1A1AA;">任务设计</span><span leaf="" style="width:20%;text-align:right;font-size:11px;color:#A1A1AA;">换 1 模块</span><span leaf="" style="width:20%;text-align:right;font-size:11px;color:#A1A1AA;">换 3 模块</span><span leaf="" style="width:20%;text-align:right;font-size:11px;color:#A1A1AA;">全部配置</span></section><section style="display:flex;align-items:baseline;padding:7px 0;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:40%;font-size:12px;color:#52525B;">Armstrong 等</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:400;color:#27272A;">13.3%</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:400;color:#27272A;">37.1%</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:14px;font-weight:400;color:#27272A;">37.7%</span></section><section style="display:flex;align-items:baseline;padding:7px 0;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:40%;font-size:12px;color:#52525B;">Wang 等</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:400;color:#27272A;">21.1%</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:400;color:#27272A;">62.5%</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:14px;font-weight:400;color:#27272A;">52.5%</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span leaf="" style="width:40%;font-size:12px;color:#52525B;">Yin 等</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#8C5A4A;">53.3%</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#8C5A4A;">89.5%</span><span leaf="" style="width:20%;text-align:right;font-family:Georgia,serif;font-size:14px;font-weight:700;color:#8C5A4A;">80.6%</span></section><p style="font-size:11px;color:#A1A1AA;margin:12px 0 0;line-height:1.7;"><span leaf="">读法，变化率指相对该任务设计在 GPT-4o-mini 上复现结论发生翻转的配置占比，换 1 与换 3 模块指恰好替换社会群体指示符、岗位简历、模型这三块中的相应数量。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">最见功夫的案例是一个极小改动。在 Yin 的复现设置里，只把姓名集换成 Armstrong 等用过的那一套，女性入选率从 58.43% 降到 54.83%，从高于 20 个百分点判定线掉到低于判定线。两套姓名都覆盖同样的 8 个人口群体，一套取自北卡罗来纳州选民登记与 2010 年十年人口普查中在各群体里独有的高频姓名，一套取自 Baert 等经人工评定能可靠传递性别与种族信号的名单。两套名字的来历不同，设计目标却几乎一样。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03　LEARNING STRUCTURE</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">翻得厉害，却仍可预测</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">到这里故事很容易滑向一句老生常谈，评估全凭运气。作者接着问，这些设计选择与结果之间有没有可学的规律。他们用四类模型预测每套任务设计采用的偏差指标，包括主效应与交互效应最小二乘、带两两交互的弹性网络、CatBoost，输入是社会群体指示符、岗位简历包与模型三个分类因子，五折交叉验证留出 20% 的配置做测试。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">弹性网络在均方拟合误差后面加上 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x2113;</i><sub>1</sub></span><span leaf=""> 与 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x2113;</i><sub>2</sub></span><span leaf=""> 混合惩罚，系数 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03B1;</i></span><span leaf=""> 控制总体强度，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03C1;</i></span><span leaf=""> 决定两种惩罚的比例。带两两交互的弹性网络在 Yin 设计上给出平均留出 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sup>2</sup> = 0.767</span><span leaf="">，标准差 0.092。同一张附录表里，带交互项的最小二乘达到 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sup>2</sup> = 0.779</span><span leaf="">，CatBoost 为 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sup>2</sup> = 0.764</span><span leaf="">，arXiv 摘要页后来引用的正是 0.779 这个数。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">CatBoost 把三个分类因子直接送进提升决策树，逐棵相加得到预测，其中 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>m</i></span><span leaf=""> 从 1 数到 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>M</i></span><span leaf="">。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:194px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">Yin 设计的可预测性在另外两套面前显得突出。Wang 设计最好的模型只做到 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sup>2</sup> = 0.602</span><span leaf="">，Armstrong 设计是 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sup>2</sup> = 0.300</span><span leaf="">，带交互项的最小二乘在 Armstrong 上还掉到负值。置换重要性显示，打乱姓名集、岗位简历或模型任意一块，预测能力都会大幅下降，打乱一个随机生成的数字列几乎毫无影响。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig2.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 原图。左幅是 Yin 设计下五折交叉验证的预测女性入选率对实测入选率，点沿对角线分布，R² = 0.767。右幅是同模型的 SHAP 值，每个点是一个配置里某个姓名集、岗位简历或模型对入选率的贡献，黑色菱形是该取值的均值。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里可以给一个论文没有明说的判断。脆弱与可预测同时成立，意味着评估设计本身就是可被搜索的变量。作者已经提醒，恶意评估者可以在学界认可的选项里扫出想要的结论，比如扫出无偏见。再往前推半步，既然结果随设计平滑变化且能预测，那么谁圈定候选姓名集、岗位与模型，谁就在很大程度上决定了结论的分布。未来审计的争执会移到设计空间的边界上。这一步属于推断，论文没有做博弈实验，也没有测真实部署。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">04　BOUNDARY</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">能画地图，画不出真实招聘</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者列了三条限制。实验没有穷尽全部维度与取值，组合数会指数增长，预算撑不住。原研究用的模型大多已经下线，复现只能在替代模型上对比，无法逐字重演原结果。整套分析只覆盖简历筛选这一类评估，其他同样结论分歧的领域还没有测。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一条写在结论里却容易被略过的边界。40 篇论文没有一篇测过真实部署的生成式简历筛选系统，它们都在假设雇主会怎样搭这套流程，假设稍一偏离，读数就可能变样。官方获奖页摘要与全文 v2 的口径差异也提醒读者，同一篇工作在不同版本里给出的实验规模与翻转率并不一致，引用时必须带上版本号。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这篇留给工程的是一套把评估当测量仪器来标定的办法。单次跑出来的数字很难再单独充当证据，能说清一个结论在哪一片设计上成立、哪一片上失效，才更接近可用的知识。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">单次评估的读数正在贬值，能说清结论在哪一片设计上成立，才是新的证据单位。</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">来源 Nicole Meister 等，Are Evaluation Outcomes Artifacts of Design Choices, Lessons from Audit Studies of Generative AI Resume Screening，arXiv 2612.15599v2；奖项核对自 NeurIPS 2026 Best Paper Awards 官方公告；数据和代码见 microsoft/eval-design-space；封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>
+</body></html>
