@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>NeurIPS 2026 最佳论文亚军 | 等人类给出线索才学会让行</title></head>
+<body style="margin:0;padding:0;background:#FFFFFF;">
+<title>NeurIPS 2026 最佳论文亚军 | 等人类给出线索才学会让行</title>
+<section style="max-width:677px;margin:0 auto;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#52525B;line-height:1.8;letter-spacing:0.3px;overflow-x:hidden;">
+<section style="margin:10px 10px 40px;padding:32px 24px 24px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;background:#FFFFFF;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:2px;margin:0 0 18px;font-weight:400;"><span leaf="">QUOTE</span></p>
+  <p style="font-size:18px;font-weight:700;color:#27272A;margin:0;line-height:1.7;letter-spacing:0.5px;"><span leaf="">让机器人等人类给出线索再动手，</span><span style="border-bottom:2px solid #52525B;"><span leaf="">它反而学会主动让行</span></span><span leaf="">。</span></p>
+</section>
+<section style="padding:0 10px 46px;">
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">NeurIPS 2026 评测与数据集赛道把最佳论文亚军给了 Jaehwi Song、Suchae Jeong、Byeongguk Jeon、Sungdong Kim、Hyungmok Son 与 Kimin Lee。六人来自韩国科学技术院，论文全长 40 页，arXiv 编号 2606.31682v2，数据集按 CC BY 4.0 公开。HABIT 录下 10563 段双臂操作示范，共 164.19 小时，覆盖 60 个任务，每一段里都有真人与机器人共享同一张工作台。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">此前的大规模机器人示范几乎都在无人环境采集，机器人是场景里唯一的行动者。作者写得直接，这些行为在无人数据里缺席，原因在于没有人在场时根本无法示范出来。家里递工具要有人接，并行干活要给人让路，听从指向要先有人抬手，空房间里这些动作都排不进录像。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">把人放进画面只完成了一半。作者在试采时发现，操作员熟悉子任务顺序后会凭记忆抢跑，机器人还没看见人类抬手指向，机械臂已经移向目标。</span><span style="border-bottom:2px solid #52525B;font-weight:600;color:#27272A;"><span leaf="">触发动作的那条线索落在相机输入之外，这段配合就无从学习</span></span><span leaf="">。</span></p>
+<p style="font-size:15px;line-height:1.9;color:#52525B;margin:0 0 20px;text-align:justify;"><span leaf="">因此采集协议加了一条硬规矩，双方都只能在直接看见搭档动作之后才行动，任何未被录像拍到的协调信号一律禁止。这篇要拆开的是，这条规矩怎样把人的在场变成可学的信号，以及它给策略带来什么代价。</span></p>
+</section>
+<section style="padding:0 10px 44px;">
+<p style="font-size:11px;color:#A1A1AA;letter-spacing:2.4px;margin:0 0 16px;"><span leaf="">本文看点</span></p>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">01</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看任务工作流怎样把两个人锁进同一张有向图</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">02</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看同一基座只换数据后碰撞率怎样从六成归零</span></span></section>
+<section style="display:flex;align-items:baseline;margin:0 0 10px;"><span style="width:34px;flex-shrink:0;color:#A1A1AA;font-family:Georgia,serif;font-size:13px;">03</span><span style="flex:1;font-size:14px;line-height:1.8;color:#27272A;"><span leaf="">看学会等线索的策略离开人以后为什么停住</span></span></section>
+</section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">01　WORKFLOW</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">把配合写成有向图，再禁掉抢跑</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">光给一句「一起擦架子」不够用。同一句指令下，人和机器人怎样分工、谁先谁后，每次都不同，示范之间彼此打架。作者改用任务工作流，把每个子任务做成一个节点，人执行的标成 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>H</i><sub>i</sub></span><span leaf="">，机器人执行的标成 </span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>R</i><sub>j</sub></span><span leaf="">，有向边规定必须遵守的先后。把论文的文字定义写成记号，就是下面这条。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq1.png" style="width:100%;max-width:559px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">有向边分两类，连接同一代理两个子任务的单代理边，以及从人指向机器人的跨代理边。Collaborator 与 Supervisor 的工作流以跨代理边为主，两人的动作被紧绑在一起；Coworker 以单代理边为主，两条各自推进的链条只共享一张桌面。60 个任务按三类角色各分 20 个，机器人子任务 157 种，人类子任务 182 种，组合出 308 对互不相同的人机子任务。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig_setup.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 3 原图。左侧为采集单元，两台 Franka Research 3 机械臂配 Robotiq 夹爪，红圈标出五路同步 RGB 相机，机器人侧三路，人类侧两路。右侧圆环按三类角色给出任务数与示范数，每类 20 个任务，示范数分别为 3198、3969、3396。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">训练策略时只用了机器人侧那三路画面，人类头戴视角与外视角留在发布数据里供后续研究。这处取舍划定了可学线索的边界，策略能读到的只有机器人侧相机所见。采集协议针对这条边界做了三件事。安全优先，机器人一旦可能撞到人或人手里拿的东西，操作员立刻收臂，让退让成为默认反应。人类动作速度逐段变化，逼策略跟着搭档的节奏走。指向之前的等待时间从预设区间里抽样，逼策略盯住手势而不是照着语言指令提前动手。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig_workflow.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 2 上半块原图，Collaborator 角色的任务工作流。左侧有向图给出 H1 到 R1 到 H2 到 R2 的顺序，右侧按时间排列机器人视角与人类视角的对应画面，彩色框标出每个子任务的起止。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这套协议跟手术室里的器械传递很像。器械护士若凭背下的流程提前把钳子递上去，会挡住外科医生正在移动的手；把等医生伸手再递录进培训片，配合才变成可教的动作。HABIT 在采集环节把抢跑判成违规，等于把这条规矩写进了录像本身。论文的原话是，触发机器人动作的信号落在相机输入之外，会让行为变得不可学习。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">02　EVIDENCE</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">同一基座只换数据，碰撞从六成降到零</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">实验用两个开源视觉语言动作模型，</span><span leaf="" style="font-family:'Cambria Math',Cambria,Georgia,serif;"><i>&#x03C0;</i><sub>0.5</sub></span><span leaf=""> 与 GR00T N1.6。训练步数固定 5000，批大小固定 128，任务、环境、遥操作员都相同，唯一变量是人在不在场。Robot-only 基线里机器人独自完成自己那一份；Supervisor 任务两边都收到同一条带序号的语言指令，HABIT 额外添上指向手势，把目标有没有被文字点明这个混淆因素排掉。每个格子跑 20 次真机试验，数据集平均每格约 200 段示范。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig6a.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 6a 原图，π0.5 在六个评测任务上的成功率，红色是 Robot-only，蓝色是 HABIT。Collaborator 两项必须有真人搭档，标为 N/A。Coworker 两项涨得最多，Supervisor 的 Donut Serving 两项同为 95%。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">在 Waste Sorting 上，π0.5 从 40% 升到 95%，在 Box Packaging 上从 10% 升到 85%。Food Storage 从 50% 升到 70%，Donut Serving 两项都是 95%。GR00T N1.6 的方向一致，四个可比格依次是 0% 到 10%、0% 到 55%、25% 到 35%、25% 到 65%，绝对分整体低于 π0.5。作者把 Donut Serving 的持平归因于任务只需一步够到目标，语言里的序号已足够消歧；Food Storage 要先拿面包再走向四个容器之一，分支点上的指向手势才派上用场。</span></p></section>
+<section style="margin:8px 10px 12px;padding:16px 0;border-top:1.4px solid #27272A;border-bottom:1.4px solid #27272A;"><p style="font-size:13px;font-weight:700;color:#27272A;margin:0 0 14px;"><span leaf="">表 1　论文 Figure 6a 中 π0.5 的四项成功率</span></p><section style="display:flex;align-items:baseline;padding:0 0 8px;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:40%;font-size:11px;color:#A1A1AA;">评测任务</span><span leaf="" style="width:22%;font-size:11px;color:#A1A1AA;">角色</span><span leaf="" style="width:38%;text-align:right;font-size:11px;color:#A1A1AA;">无人数据 到 HABIT</span></section><section style="display:flex;align-items:baseline;padding:7px 0;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:40%;font-size:12px;color:#52525B;">Waste Sorting</span><span leaf="" style="width:22%;font-size:11px;color:#A1A1AA;">Coworker</span><span leaf="" style="width:38%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:400;color:#27272A;">40% 到 95%</span></section><section style="display:flex;align-items:baseline;padding:7px 0;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:40%;font-size:12px;color:#52525B;">Box Packaging</span><span leaf="" style="width:22%;font-size:11px;color:#A1A1AA;">Coworker</span><span leaf="" style="width:38%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:400;color:#27272A;">10% 到 85%</span></section><section style="display:flex;align-items:baseline;padding:7px 0;border-bottom:0.8px solid #E4E4E7;"><span leaf="" style="width:40%;font-size:12px;color:#52525B;">Food Storage</span><span leaf="" style="width:22%;font-size:11px;color:#A1A1AA;">Supervisor</span><span leaf="" style="width:38%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:400;color:#27272A;">50% 到 70%</span></section><section style="display:flex;align-items:baseline;padding:7px 0;"><span leaf="" style="width:40%;font-size:12px;color:#52525B;">Donut Serving</span><span leaf="" style="width:22%;font-size:11px;color:#A1A1AA;">Supervisor</span><span leaf="" style="width:38%;text-align:right;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#8C5A4A;">95% 到 95%</span></section><p style="font-size:11px;color:#A1A1AA;margin:12px 0 0;line-height:1.7;"><span leaf="">读法，每项为 20 次真机试验的成功率，左为 Robot-only，右为 HABIT。Donut Serving 标赭色，两项持平，编号语言指令单独已够用。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">把成功拆开看，角色专属失败率比总成功率更能说明学到了什么。论文给每个机器人子任务打三个二值分，操作完成、工作流合规、人类安全，三条全过才算成功，写成式子就是论文 Eq. 1。</span></p></section>
+<section style="margin:6px 10px 30px;padding:18px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;text-align:center;"><span leaf="" style="display:block;width:100%;"><img src="assets/eq2.png" style="width:100%;max-width:283px;height:auto;display:block;margin:0 auto;"></span></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">只抓到杯子却抢在人类铺好餐巾之前抬走碗碟，或者顺手把人的手臂撞开，按这套评分都不算成功。Figure 8 里，Waste Sorting 的碰撞率在 π0.5 上从 60% 掉到 0%，在 GR00T N1.6 上从 65% 掉到 25%。Food Storage 的手势跟随失败在 π0.5 上从 50% 掉到 15%，在 GR00T N1.6 上从 15% 掉到 5%。Shelf Cleaning 的抢跑违例在 GR00T N1.6 上从 40% 掉到 15%。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig8.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 8 原图，三类角色各取一个代表任务的角色专属失败率。左为 Shelf Cleaning 的抢跑违例，中为 Waste Sorting 的碰撞率，右为 Food Storage 的手势跟随失败率，红色 Robot-only，蓝色 HABIT。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">附录 E.4 的事件级标注又补了一层。π0.5 在 Waste Sorting 的 43 次冲突事件与 Box Packaging 的 49 次冲突事件里全部退让，退让率 1.00。它的同步滞后分别是 2.47 秒与 4.61 秒，明显短于 GR00T N1.6 的 4.43 秒与 7.56 秒。安全约束先于任务完成的优先级，被写进了示范数据里。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">03　DEPENDENCY</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">等线索换来的配合，也带着对线索的依赖</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">作者还问了一个更靠近工程的问题，这套数据能不能当先验用。他们把六个评测任务从 HABIT 子集里剔除，用剩下任务做两轮中期训练，每任务最多抽 100 段示范，再拿 50、100、200 条下游示范分别微调 π0.5。Waste Sorting 上 50 条中期训练追平 200 条直接微调，都到 65%。Shelf Cleaning 上直接微调给到 200 条仍停在 45%，中期训练只用 100 条就到 60%。</span></p></section>
+<section style="border-top:1px solid #E4E4E7;padding-top:16px;margin:0 10px 12px;">
+  <section style="margin:0;overflow:hidden;">
+    <span leaf="" style="display:block;width:100%;"><img src="assets/fig9.png" style="width:100%;max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+  </section>
+</section>
+<p style="font-size:12px;color:#A1A1AA;text-align:left;margin:0 10px 34px;letter-spacing:0.3px;line-height:1.7;"><span leaf="">论文 Figure 9 原图，π0.5 的中期训练与直接微调对比。实线为先在中训练 HABIT 再微调，虚线为直接微调。横轴是下游示范条数，左为 Shelf Cleaning，右为 Waste Sorting。</span></p>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">附录 H 的共训实验给出了这篇最有信息量的一个边界。只用 HABIT 训练的 π0.5 被放进没有人的 Food Storage 场景，只能靠编号语言指令把面包放进指定容器。作者在图注里写明，策略会等一个永远不会到来的手势，成功率因此无法测量。把 Robot-only 与 HABIT 合起来共训，同样的梯度步数下，有人在场的 Food Storage 从 50% 与 70% 升到 95%，无人在场也恢复到 75%。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">这里可以给一个论文没有明说的判断。HABIT 教会机器人的，是把动作触发条件绑定到镜头里看得见的搭档线索上。礼貌这类说法解释不了另一半读数，这条绑定带来协作，也带来对线索的依赖。Donut Serving 上两项同为 95%，人类手势没添出额外收益，因为编号指令已经把目标定死；Food Storage 在分叉点留下触发空白，收益才出现。按这个角度看，人在场数据的价值取决于语言指令在哪个位置留出了空白，以及镜头能不能拍到填补空白的那一下。这一步属于推断，论文没有做更细的线索撤除实验。</span></p></section>
+<section style="padding:0 10px 8px;">
+  <p style="font-size:11px;color:#A1A1AA;letter-spacing:3px;margin:0 0 8px;"><span leaf="">04　BOUNDARY</span></p>
+  <p style="font-size:21px;font-weight:800;color:#27272A;margin:0 0 22px;line-height:1.5;letter-spacing:0.3px;"><span leaf="">一间实验室，十名操作员，二十次试验</span></p>
+</section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">论文 Limitations 写得坦白。数据来自单一环境、约十名本单位全职采集员、一对一人机配置，体型、动作风格、环境条件与多智能体互动的覆盖都有限。真机评测每格只跑 20 次，主结果没有给误差条和显著性检验。Collaborator 任务必须有真人搭档，没有 Robot-only 基线。策略训练只用了三路机器人侧相机，发布数据里的两路人类视角尚未被评测。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">还有一处口径差异值得记下。正文 Figure 6 与 Figure 9 给 π0.5 的 Waste Sorting 在 HABIT 下是 95%，附录 Table 6 与 Table 7 的同条件原版数据写 65%。本文在跨条件比较时一律取正文主图，不把附录表里的绝对值混进来，读者引用时也最好带上图号。</span></p></section>
+<section style="padding:0 10px;"><p style="margin:0 0 22px;font-size:15px;line-height:1.9;text-align:justify;color:#52525B;letter-spacing:0.3px;"><span leaf="">对做机器人数据的人，这篇留下的操作提示很具体，采集协议本身该写进数据集说明。把抢跑当作采集违规拦在门外，把触发线索留在镜头里面，比事后靠堆模型规模补出社交行为更省算力；同时要留好无人数据来源，给线索消失的时刻备一条退路。</span></p></section>
+<section style="margin:8px 10px 44px;padding:22px 0;border-top:1px solid #27272A;border-bottom:1px solid #27272A;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#27272A;line-height:1.6;letter-spacing:0.3px;"><span leaf="">教会机器人配合的，是让它在录像里学会等待可见的触发条件，代价是它从此依赖这些条件。</span></p>
+</section>
+<section style="padding:0 10px 10px;">
+  <p style="font-size:12px;color:#A1A1AA;line-height:1.75;margin:0 0 30px;letter-spacing:0.3px;"><span leaf="">来源 Jaehwi Song 等，HABIT，Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation，arXiv 2606.31682v2；奖项核对自 NeurIPS 2026 Best Paper Awards 官方公告；项目页与数据集见 habit-dataset.github.io；封面照片来自 Unsplash。</span></p>
+</section>
+<section style="padding:0 10px;">
+  <section style="text-align:center;margin:0 0 36px;">
+    <section style="display:flex;align-items:center;justify-content:center;">
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-right:16px;"><span leaf=""><br></span></span>
+      <span style="font-size:10px;color:#A1A1AA;letter-spacing:4px;font-weight:500;"><span leaf="">END</span></span>
+      <span style="height:1px;width:48px;background:#E4E4E7;margin-left:16px;"><span leaf=""><br></span></span>
+    </section>
+  </section>
+</section>
+<section style="padding:0 10px 24px;">
+  <section style="border-top:1px solid #E4E4E7;padding-top:28px;">
+    <p style="margin-bottom:16px;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">我是主轩次瀚，在做更多开放世界可靠稳健运行系统的探索。</span></p>
+    <p style="margin-bottom:0;font-size:15px;line-height:1.8;color:#52525B;text-align:justify;"><span leaf="">如果你觉得今天这篇有收获，欢迎</span><strong style="color:#27272A;"><span leaf="">点赞、在看、转发</span></strong><span leaf="">三连，我们下篇见。</span></p>
+  </section>
+</section>
+</section>
+</body></html>

@@ -46,6 +46,7 @@
 | 2026-12-30 | CVPR 2026 荣誉提名 SAM 3D 捞回失败样本 | SAM 3D Team, SAM 3D: 3Dfy Anything in Images（arXiv 2511.16624v2，CVPR 2026 Best Paper Honorable Mention） | 失败样本重新生成五十个候选，经视觉语言模型或 DPO 隐式奖励锦标赛排序与人工复核，可用标注产出从 0% 恢复到 86.8%，食物类别成功标注占比从 4% 升到 36%；Table 12 下游提升有限，SA-3DAO F1 仅从 0.26 到 0.26，Table 7 去掉 MITL-3DO 或 Art-3DO 训练则明显掉分，说明搜索预算该优先寻找训练数据盲区，淘汰规则也是模型能力的一部分 |
 | 2026-12-31 | NeurIPS 2026 最佳论文亚军 相对误差有界仍会发散 | Qian Li、Xinyu Mao、Shang-Hua Teng、Guangxu Yang, Prediction Under Imperfect Compression: A Theory of Approximate MDL（arXiv 2606.04834v3，NeurIPS 2026 Best Paper Runner-Up） | 把最小描述长度的近似分成固定加性 C 比特与乘性 1+ε 两类，定理 3.1 在 λ≥1 时仍给出有限累积期望平方预测误差上界，定理 4.1 证明乘性松弛在任意 λ>0 下都存在公平硬币反例使误差发散，0<λ<1 时确定性过拟合模型每步平方误差恒为 1/2，验收近似优化应优先报绝对比特松弛而非相对误差倍数，长序列会把两种尺度越拉越远 |
 | 2027-01-01 | NeurIPS 2026 最佳论文亚军 评估结论八成翻转仍可预测 | Meister 等, Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening（arXiv 2612.15599v2，NeurIPS 2026 Evaluations and Datasets Track Best Paper Runner-Up） | 40 篇简历筛选审计研究拆成 46 个评估维度、10 个模块与 4 组可交换积木，762 个反事实配置里 Yin 设计仅 19.4% 保住原结论、单模块替换最高让结论翻转 53.3%，而随机噪声底线为 0；Elastic Net 与 CatBoost 交叉验证把预测 R² 做到 0.767，说明评估结论的大面积翻盘并非纯随机，设计选择本身成为可被搜索的变量，反驳换个评估设定只是技术细节 |
+| 2027-01-02 | NeurIPS 2026 最佳论文亚军 HABIT 等线索才让行 | Song 等, HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation（arXiv 2606.31682v2，NeurIPS 2026 Evaluations and Datasets Track Best Paper Runner-Up） | 反应式采集协议禁止操作员凭记忆抢跑，要求触发机器人动作的线索必须落在相机可见输入内，10,563 段双臂示范、164.19 小时、60 个任务里做出让行、同步和手势跟随；同一基座 π0.5 装箱任务从 10% 升到 85%、Waste Sorting 从 40% 升到 95%，角色专属失败率与事件级指标把收益定位到协作时序，附录 H 共训补上无人在场时等待手势导致的掉分，反驳扩大机器人示范规模就能自然学会与人配合 |
 
 **硬规则**：新选题不得与上表任何一行的「核心材料」或「切入角度」重复。同一个会议可以再写，但必须是不同论文、不同角度。
 
@@ -682,3 +683,7 @@ Nature 子刊 | 多模态对齐只取到线性冗余
 - 2027-01-01 MathML 独立公式初版字号 23px 在 700 宽下偏小，调到 28px 重渲染后按 alpha 裁边保持逻辑宽 460 与 194，上下标、括号和希腊字母更清楚且不溢出 500 窄屏。
 - 2027-01-01 Chrome 与 Edge 无头模式在 Windows 下把窗口宽设成 375 时版面仍按约 500px 排，截图右侧会被切掉，窄屏质检统一用 500 宽，不要误判成正文溢出。
 - 2027-01-01 check_prose 的重定语句按句内「的」字密度提示，把「给出的口径是……给出的是……」改成「报……」这类动词短句即可归零，不必大改段落结构。
+- 2027-01-02 arXiv 25MB 级 PDF 直连下载会卡死时，直接用 127.0.0.1:7897 代理 curl -L -s --max-time 150 一次拿全，比后台续传更稳。
+- 2027-01-02 偏方方法图（比例 1.13）按 search_for 与视图边界只裁上半块工作流可把比例提到 3.12，比 w=86 限宽全图更能保住文字可读性与信息密度。
+- 2027-01-02 正文主图与附录表格同一条件成功率不一致时（Waste Sorting 95% 对 65%），跨条件比较统一取正文主图并在边界节写明图号口径，避免读者混引。
+- 2027-01-02 Pexels 返回 403 时改用 images.unsplash.com 已知 photo ID 拼直链批量下载做拼板挑图，星空雪山 1519681393784 提亮 1.18 后接峡谷溪流意象接缝干净。

@@ -1,0 +1,12 @@
+{
+  "date": "2027-01-02",
+  "slug": "habit",
+  "title": "NeurIPS 2026 最佳论文亚军 | 等人类给出线索才学会让行",
+  "source": "NeurIPS 2026 / arXiv 2606.31682v2",
+  "judgment": "反应式采集协议把动作触发线索限制在相机可见输入内，让协作收益与线索依赖同源，必须留出无人数据兜底",
+  "article": "index.html",
+  "pdf": "article.pdf",
+  "cover": "cover.png",
+  "images": 7,
+  "characters": 4390
+}
